@@ -9,16 +9,16 @@ import UIComponentsKit
 import SwiftUI
 import Combine
 final class OnboardingViewModel {
-    var buttonModel: NormalButtonModel
+    var buttonModel: BasicButtonModel
     var roundedImageModel: RoundedImageModel
-    var normalImageModel: NormalImageModel
-    var primarylabelModel: NormalLabelModel
-    var secondarylabelModel: NormalLabelModel
+    var normalImageModel: BasicImageModel
+    var primarylabelModel: BasicLabelModel
+    var secondarylabelModel: BasicLabelModel
 
     private var cancellables = Set<AnyCancellable>()
     
     init() {
-        buttonModel = NormalButtonModel(title: "Get Started", style: .primary)
+        buttonModel = BasicButtonModel(title: "Get Started", style: .primary)
         
         roundedImageModel = .init(image: Tokens.Icons.Leafs.green,
                                   imageSize: CGSize(width: Tokens.Layout.Components.appAvatarSize,
@@ -59,10 +59,3 @@ final class OnboardingViewModel {
         
     }
 }
-
-
-//    .init(image: .flowerPot,
-//                             imageSize: CGSize(width: 200, height: 200),
-//                             cornerRadius: 40,
-//                             backgroundColor: Tokens.Colors.Backgrounds.lightPink))
-//    .setLayout(.init(CGSize(width: content.size.width, height: content.size.height))
