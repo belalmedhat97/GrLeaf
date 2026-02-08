@@ -7,6 +7,7 @@
 
 import SwiftUI
 import UIComponentsKit
+import NetworkKit
 struct RegisterView: View {
     @Bindable private var viewModel: RegisterViewModel
     init(_ viewModel: RegisterViewModel) {
@@ -29,5 +30,12 @@ struct RegisterView: View {
 }
 
 #Preview {
-    RegisterView(.init())
+    let client = ApiClient()
+    let networkManager = RequestManager(client: client)
+    let registerRepo = RegisterRepositoryImpl(provider: networkManager)
+    let authRepo = AuthManagerRepositoryImpl(manager: SessionManagerImpl(tokenManager: SecretsManagerImpl(key: .userToken)))
+    let registerUseCase = RegisterUseCaseImpl(registerRepository: registerRepo)
+    let sessionUseCase = UserSessionUseCaseImpl(authManagerRepository: authRepo)
+    RegisterView(.init(registerUseCase: registerUseCase,
+                       userSessionUseCase: sessionUseCase))
 }

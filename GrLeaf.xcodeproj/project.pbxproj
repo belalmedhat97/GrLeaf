@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		570317CC2EF89BC5006937FA /* UIComponentsKit in Frameworks */ = {isa = PBXBuildFile; productRef = 570317CB2EF89BC5006937FA /* UIComponentsKit */; };
+		57C2632F2F2198F00026618F /* NetworkKit in Frameworks */ = {isa = PBXBuildFile; productRef = 57C2632E2F2198F00026618F /* NetworkKit */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -32,6 +33,7 @@
 		57917FED2EF45552003E85B8 /* GrLeaf.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GrLeaf.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		57917FFA2EF45554003E85B8 /* GrLeafTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = GrLeafTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		579180042EF45555003E85B8 /* GrLeafUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = GrLeafUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		57C2632D2F1E5D860026618F /* NetworkKit */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = NetworkKit; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -70,6 +72,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				57C2632F2F2198F00026618F /* NetworkKit in Frameworks */,
 				570317CC2EF89BC5006937FA /* UIComponentsKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -101,6 +104,7 @@
 		57917FE42EF45552003E85B8 = {
 			isa = PBXGroup;
 			children = (
+				57C2632D2F1E5D860026618F /* NetworkKit */,
 				570317C92EF8238E006937FA /* UIComponentsKit */,
 				57917FEF2EF45552003E85B8 /* GrLeaf */,
 				57917FFD2EF45554003E85B8 /* GrLeafTests */,
@@ -141,6 +145,7 @@
 			name = GrLeaf;
 			packageProductDependencies = (
 				570317CB2EF89BC5006937FA /* UIComponentsKit */,
+				57C2632E2F2198F00026618F /* NetworkKit */,
 			);
 			productName = GrLeaf;
 			productReference = 57917FED2EF45552003E85B8 /* GrLeaf.app */;
@@ -616,6 +621,10 @@
 		570317CB2EF89BC5006937FA /* UIComponentsKit */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = UIComponentsKit;
+		};
+		57C2632E2F2198F00026618F /* NetworkKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = NetworkKit;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

@@ -1,34 +1,16 @@
 //
-//  RegisterViewModel.swift
+//  RegisterViewUIFactory.swift
 //  GrLeaf
 //
-//  Created by belal medhat on 14/01/2026.
+//  Created by belal medhat on 06/02/2026.
 //
 
 import Foundation
 import UIComponentsKit
-import Combine
-@Observable
-final class RegisterViewModel {
-    var header: RegisterHeaderModel { getViewHeader(segmentControls.selected) }
-    var signInForm: SigninFormModel { getSignInForm() }
-    var signUpForm: SignupFormModel { getSignUpForm() }
-    var segmentControls: SegmentControlModel<RegisterSegmentTypes> = SegmentControlModel(selected: .signIn)
-    private var cancellables = Set<AnyCancellable>()
-    
-    init() {
-        bind()
-    }
-    
-    private func handleButtonTap() {
-        print("✅ Parent ViewModel notified")
-    }
-    
-    private func bind() {
-        
-    }
-    
-    private func getViewHeader(_ type: RegisterSegmentTypes) -> RegisterHeaderModel {
+
+enum RegisterViewUIFactory {
+    @MainActor
+    static func getViewHeader(_ type: RegisterSegmentTypes) -> RegisterHeaderModel {
         let roundedImageModel: RoundedImageModel = .init(image: Tokens.Icons.Leafs.green,
                                                          imageSize: CGSize(width: Tokens.Layout.Components.appAvatarSize,
                                                                            height: Tokens.Layout.Components.appAvatarSize),
@@ -59,7 +41,7 @@ final class RegisterViewModel {
         return RegisterHeaderModel(roundedImageModel: roundedImageModel, primarylabelModel: primarylabelModel, secondarylabelModel: secondarylabelModel)
     }
     
-    private func getSignUpForm() -> SignupFormModel {
+    static func getSignUpForm() -> SignupFormModel {
         let nameField: FormInputFieldModel = .init(header: .init(header: "Full name",
                                                                  headerStyle: .primary),
                                                    body: .init(model: .init(placeholder: "Enter your name",
@@ -85,7 +67,7 @@ final class RegisterViewModel {
         return SignupFormModel(nameField: nameField, emailField: emailField, passwordField: passwordField, signButton: signButton)
     }
     
-    private func getSignInForm() -> SigninFormModel {
+    static func getSignInForm() -> SigninFormModel {
         let emailField: FormInputFieldModel = .init(header: .init(header: "Email",
                                                                   headerStyle: .primary),
                                                     body: .init(model: .init(placeholder: "Enter your email",
@@ -99,22 +81,10 @@ final class RegisterViewModel {
                                                                                 style: .primary), style: .secondary),
                                                        type: .secure)
         
-        let signButton: BasicButtonModel = .init(title: "Sign up", style: .primary)
+        let signButton: BasicButtonModel = .init(title: "Sign in", style: .primary)
         
         let forgetButton: NoBackgroundButtonModel = .init(title: "Forget Password?", style: .primary)
         
         return SigninFormModel(emailField: emailField, passwordField: passwordField, forgetButton: forgetButton, signButton: signButton)
     }
 }
-
-//enum RegisterSegmentTypes: String, CaseIterable, Identifiable {
-//    public var id: Self { self }
-//
-//    case signIn
-//    case signUp
-//    
-//    public var title: String {
-//        self.rawValue.capitalized
-//    }
-//}
-
