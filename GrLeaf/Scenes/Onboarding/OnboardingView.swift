@@ -8,39 +8,41 @@
 import SwiftUI
 import UIComponentsKit
 struct OnboardingView: View {
-    private var viewModel = OnboardingViewModel()
-    
+    @Bindable private var viewModel: OnboardingViewModel
+    init(viewModel: OnboardingViewModel) {
+        self.viewModel = viewModel
+    }
     var body: some View {
-        GeometryReader { content in
-            ZStack {
-                VStack {
-                    ZStack {
-                        Atoms.Images.normal(viewModel.normalImageModel)
-                            .frame(width: content.size.width, height: content.size.height/2)
-                            .background(Tokens.Colors.Backgrounds.lightPink)
-                            .cornerRadius(Tokens.Layout.radius(.twenty) * 2, corners: [.bottomLeft, .bottomRight])
-                            .shadow(radius: 5, y: 1)
+            GeometryReader { content in
+                ZStack {
+                    VStack {
+                        ZStack {
+                            Atoms.Images.normal(viewModel.normalImageModel)
+                                .frame(width: content.size.width, height: content.size.height/2)
+                                .background(Tokens.Colors.Backgrounds.lightPink)
+                                .cornerRadius(Tokens.Layout.radius(.twenty) * 2, corners: [.bottomLeft, .bottomRight])
+                                .shadow(radius: 5, y: 1)
+                        }
+                        VStack() {
+                            Atoms.Labels.primary(viewModel.primarylabelModel)
+                            Spacer(minLength: Tokens.Layout.size(.twentyFour) + 2)
+                            Atoms.Labels.primary(viewModel.secondarylabelModel)
+                            Spacer(minLength: Tokens.Layout.size(.sixtyFour) - 4)
+                            Atoms.Buttons.primary(viewModel.buttonModel)
+                        }.padding(EdgeInsets(top: Tokens.Layout.size(.sixtyFour),
+                                             leading: Tokens.Layout.size(.thirtyTwo),
+                                             bottom: Tokens.Layout.size(.eighty),
+                                             trailing: Tokens.Layout.size(.thirtyTwo)))
                     }
-                    VStack() {
-                        Atoms.Labels.primary(viewModel.primarylabelModel)
-                        Spacer(minLength: Tokens.Layout.size(.twentyFour) + 2)
-                        Atoms.Labels.primary(viewModel.secondarylabelModel)
-                        Spacer(minLength: Tokens.Layout.size(.sixtyFour) - 4)
-                        Atoms.Buttons.primary(viewModel.buttonModel)
-                    }.padding(EdgeInsets(top: Tokens.Layout.size(.sixtyFour),
-                                         leading: Tokens.Layout.size(.thirtyTwo),
-                                         bottom: Tokens.Layout.size(.eighty),
-                                         trailing: Tokens.Layout.size(.thirtyTwo)))
-                }
-                Atoms.Images.rounded(viewModel.roundedImageModel)
-            }.frame(width: content.size.width,
-                    height: content.size.height,
-                    alignment: .top)
-        }.ignoresSafeArea()
-        
+                    Atoms.Images.rounded(viewModel.roundedImageModel)
+                }.frame(width: content.size.width,
+                        height: content.size.height,
+                        alignment: .top)
+            }.ignoresSafeArea()
     }
 }
 
 #Preview {
-    OnboardingView()
+    var coordinator = Coordinator()
+    OnboardingView(viewModel: OnboardingViewModel(coordinator: coordinator))
 }

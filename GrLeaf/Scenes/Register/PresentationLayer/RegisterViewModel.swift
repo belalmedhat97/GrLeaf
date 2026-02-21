@@ -9,6 +9,7 @@ import Foundation
 import UIComponentsKit
 import Combine
 import NetworkKit
+import SwiftUI
 @Observable
 final class RegisterViewModel {
     var header: RegisterHeaderModel { RegisterViewUIFactory.getViewHeader(segmentControls.selected) }
@@ -18,12 +19,15 @@ final class RegisterViewModel {
     private var cancellables = Set<AnyCancellable>()
     private let registerUseCase: RegisterUseCase
     private let userSessionUseCase: UserSessionUseCase
-
-    init(registerUseCase: RegisterUseCase, userSessionUseCase: UserSessionUseCase) {
+    private var coordinator: NavigationCoordinator
+    init(registerUseCase: RegisterUseCase,
+         userSessionUseCase: UserSessionUseCase,
+         coordinator: NavigationCoordinator) {
         self.registerUseCase = registerUseCase
         self.userSessionUseCase = userSessionUseCase
         self.signInForm = RegisterViewUIFactory.getSignInForm()
         self.signUpForm = RegisterViewUIFactory.getSignUpForm()
+        self.coordinator = coordinator
         bind()
     }
     
@@ -50,6 +54,12 @@ final class RegisterViewModel {
         signUpForm.signButton.onTap
             .sink { [weak self] in
                 self?.handleSignUpTap()
+            }
+            .store(in: &cancellables)
+        
+        signInForm.forgetButton.onTap
+            .sink { [weak self] in
+                self?.goToForgotPassword()
             }
             .store(in: &cancellables)
     }
@@ -83,6 +93,10 @@ final class RegisterViewModel {
         } catch {
             print("❌ Signup failed:", error)
         }
+    }
+    
+    func goToForgotPassword() {
+        coordinator.presentSheet(.forgotPassword, onDismiss: { _ in })
     }
 }
 

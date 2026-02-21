@@ -9,16 +9,12 @@ import SwiftUI
 import NetworkKit
 @main
 struct GrLeafApp: App {
+    @State private var coordinator = Coordinator()
+
     var body: some Scene {
         WindowGroup {
-            let nc = ApiClient()
-            let rm = RequestManager(client: nc)
-            let repo = RegisterRepositoryImpl(provider: rm)
-            let repo1 = AuthManagerRepositoryImpl(manager: SessionManagerImpl(tokenManager: SecretsManagerImpl(key: .userToken)))
-            let useCase = RegisterUseCaseImpl(registerRepository: repo)
-            let useSessionCase = UserSessionUseCaseImpl(authManagerRepository: repo1)
-            RegisterView(.init(registerUseCase: useCase,
-                               userSessionUseCase: useSessionCase))
+            RootView()
+            .environment(coordinator)
         }
     }
 }

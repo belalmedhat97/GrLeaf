@@ -8,16 +8,18 @@
 import UIComponentsKit
 import SwiftUI
 import Combine
+@Observable
 final class OnboardingViewModel {
     var buttonModel: BasicButtonModel
     var roundedImageModel: RoundedImageModel
     var normalImageModel: BasicImageModel
     var primarylabelModel: BasicLabelModel
     var secondarylabelModel: BasicLabelModel
+    var coordinator: NavigationCoordinator
 
     private var cancellables = Set<AnyCancellable>()
     
-    init() {
+    init(coordinator: NavigationCoordinator) {
         buttonModel = BasicButtonModel(title: "Get Started", style: .primary)
         
         roundedImageModel = .init(image: Tokens.Icons.Leafs.green,
@@ -36,7 +38,7 @@ final class OnboardingViewModel {
         secondarylabelModel = .init(text: "Identify, track, and care for your plants with confidence. Let's grow together.",
                                     style: .secondary,
                                     isMultiline: true)
-        
+        self.coordinator = coordinator
         bind()
         
 
@@ -44,6 +46,7 @@ final class OnboardingViewModel {
     
     private func handleButtonTap() {
         print("✅ Parent ViewModel notified")
+        self.coordinator.push(.home)
     }
     
     private func bind() {
