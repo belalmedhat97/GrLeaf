@@ -9,12 +9,11 @@ import SwiftUI
 import NetworkKit
 @main
 struct GrLeafApp: App {
-    @State private var coordinator = Coordinator()
+    private var coordinator = RootCoordinator(router: Router())
 
     var body: some Scene {
         WindowGroup {
-            RootView()
-            .environment(coordinator)
+            RootView(viewModel: .init(coordinator: coordinator))
         }
     }
 }

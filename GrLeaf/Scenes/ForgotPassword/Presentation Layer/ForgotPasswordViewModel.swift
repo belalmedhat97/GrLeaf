@@ -1,0 +1,47 @@
+//
+//  ForgotPasswordViewModel.swift
+//  GrLeaf
+//
+//  Created by belal medhat on 02/03/2026.
+//
+
+import Foundation
+import UIComponentsKit
+import Combine
+@Observable
+final class ForgotPasswordViewModel {
+    var header: BasicHeaderModel { ForgotPasswordUIFactory.getViewHeader }
+    var emailField: FormInputFieldModel
+    var sendButton: BasicButtonModel
+    private let forgotPasswordUseCase: ForgotPasswordUseCase
+    private var cancellables = Set<AnyCancellable>()
+
+    init(forgotPasswordUseCase: ForgotPasswordUseCase) {
+        emailField = ForgotPasswordUIFactory.getEmailField
+        sendButton = ForgotPasswordUIFactory.getSendLinkButton
+        self.forgotPasswordUseCase = forgotPasswordUseCase
+        bind()
+    }
+    private func bind() {
+        // 🔗 Connect child → parent
+        sendButton.onTap
+            .sink { [weak self] in
+                guard let self = self else { return }
+                Task {
+                    await self.requestPasswordReset()
+                }
+            }
+            .store(in: &cancellables)
+    }
+    
+    private func requestPasswordReset() async {
+        do {
+            let email = emailField.body.model.text.lowercased()
+            let _ = try await forgotPasswordUseCase.requestReset(for: email)
+            print("✅ reset password success:")
+        } catch {
+            print("❌ reset password failed:", error)
+        }
+
+    }
+}

@@ -5,24 +5,22 @@
 //  Created by belal medhat on 14/01/2026.
 //
 
-import Foundation
 import UIComponentsKit
 import Combine
-import NetworkKit
 import SwiftUI
 @Observable
 final class RegisterViewModel {
-    var header: RegisterHeaderModel { RegisterViewUIFactory.getViewHeader(segmentControls.selected) }
+    var header: BasicHeaderModel { RegisterViewUIFactory.getViewHeader(segmentControls.selected) }
     var signInForm: SigninFormModel
     var signUpForm: SignupFormModel
     var segmentControls: SegmentControlModel<RegisterSegmentTypes> = SegmentControlModel(selected: .signIn)
     private var cancellables = Set<AnyCancellable>()
     private let registerUseCase: RegisterUseCase
     private let userSessionUseCase: UserSessionUseCase
-    private var coordinator: NavigationCoordinator
+    var coordinator: RootCoordinator?
     init(registerUseCase: RegisterUseCase,
          userSessionUseCase: UserSessionUseCase,
-         coordinator: NavigationCoordinator) {
+         coordinator: RootCoordinator) {
         self.registerUseCase = registerUseCase
         self.userSessionUseCase = userSessionUseCase
         self.signInForm = RegisterViewUIFactory.getSignInForm()
@@ -67,8 +65,8 @@ final class RegisterViewModel {
     func signup() async {
         do {
             let displayName = signUpForm.nameField.body.model.text
-            let username = signUpForm.emailField.body.model.text
-            let email = signUpForm.emailField.body.model.text
+            let username = signUpForm.emailField.body.model.text.lowercased()
+            let email = signUpForm.emailField.body.model.text.lowercased()
             let password = signUpForm.passwordField.body.model.text
             let userInfo = SignUpRequest(displayName: displayName,
                                          username: username,
@@ -84,7 +82,7 @@ final class RegisterViewModel {
     
     func signin() async {
         do {
-            let email = signInForm.emailField.body.model.text
+            let email = signInForm.emailField.body.model.text.lowercased()
             let password = signInForm.passwordField.body.model.text
             let userInfo = SignInRequest(email: email, password: password)
             let response = try await registerUseCase.signIn(userInfo)
@@ -96,7 +94,7 @@ final class RegisterViewModel {
     }
     
     func goToForgotPassword() {
-        coordinator.presentSheet(.forgotPassword, onDismiss: { _ in })
+        coordinator?.navigate(to: .forgotPassword)
     }
 }
 

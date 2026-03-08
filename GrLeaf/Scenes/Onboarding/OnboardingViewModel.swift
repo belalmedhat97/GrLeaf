@@ -15,11 +15,11 @@ final class OnboardingViewModel {
     var normalImageModel: BasicImageModel
     var primarylabelModel: BasicLabelModel
     var secondarylabelModel: BasicLabelModel
-    var coordinator: NavigationCoordinator
-
+    var coordinator: RootCoordinator?
+    
     private var cancellables = Set<AnyCancellable>()
     
-    init(coordinator: NavigationCoordinator) {
+    init(coordinator: RootCoordinator) {
         buttonModel = BasicButtonModel(title: "Get Started", style: .primary)
         
         roundedImageModel = .init(image: Tokens.Icons.Leafs.green,
@@ -46,7 +46,7 @@ final class OnboardingViewModel {
     
     private func handleButtonTap() {
         print("✅ Parent ViewModel notified")
-        self.coordinator.push(.home)
+        self.coordinator?.navigate(to: .register)
     }
     
     private func bind() {

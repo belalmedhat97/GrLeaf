@@ -11,4 +11,5 @@ struct Endpoints {
     // MARK: - register
     static let signUp = "/users"
     static let signIn = "/login"
+    static let resetPassword = "/requestPasswordReset"
 }

@@ -10,7 +10,7 @@ import UIComponentsKit
 
 enum RegisterViewUIFactory {
     @MainActor
-    static func getViewHeader(_ type: RegisterSegmentTypes) -> RegisterHeaderModel {
+    static func getViewHeader(_ type: RegisterSegmentTypes) -> BasicHeaderModel {
         let roundedImageModel: RoundedImageModel = .init(image: Tokens.Icons.Leafs.green,
                                                          imageSize: CGSize(width: Tokens.Layout.Components.appAvatarSize,
                                                                            height: Tokens.Layout.Components.appAvatarSize),
@@ -38,7 +38,7 @@ enum RegisterViewUIFactory {
                                         isMultiline: true)
         }
         
-        return RegisterHeaderModel(roundedImageModel: roundedImageModel, primarylabelModel: primarylabelModel, secondarylabelModel: secondarylabelModel)
+        return BasicHeaderModel(roundedImageModel: roundedImageModel, primarylabelModel: primarylabelModel, secondarylabelModel: secondarylabelModel)
     }
     
     static func getSignUpForm() -> SignupFormModel {

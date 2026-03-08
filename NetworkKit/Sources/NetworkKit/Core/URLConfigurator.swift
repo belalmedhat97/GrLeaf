@@ -44,7 +44,7 @@ public protocol Service {
 
 enum NetworkError: Error {
     case invalidResponse
-    case decodingError
+    case decodingFailed
     case clientError(Int)
     case serverError(Int)
     case unauthorized

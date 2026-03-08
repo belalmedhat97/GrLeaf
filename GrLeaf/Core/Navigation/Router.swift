@@ -8,8 +8,9 @@
 import Foundation
 import SwiftUI
 @MainActor
-protocol NavigationCoordinator {
+protocol AppRouter {
     var path: NavigationPath { get set }
+    var sheet: SheetScreens? { get set }
     func push(_ screen: Screens)
     func pop()
     func popToRoot()
@@ -25,8 +26,9 @@ enum SheetResult {
 
 }
 enum Screens: Hashable {
-    case home
+    case register
     case onboarding
+    case forgotPassword
 }
 enum SheetScreens: Identifiable, Hashable {
     case forgotPassword
@@ -41,7 +43,7 @@ enum SheetScreens: Identifiable, Hashable {
 
 @MainActor
 @Observable
-final class Coordinator: NavigationCoordinator {
+final class Router: AppRouter {
 
     var path = NavigationPath()
     var sheet: SheetScreens?

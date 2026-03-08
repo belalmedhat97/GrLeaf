@@ -15,7 +15,7 @@ struct RegisterView: View {
     }
     var body: some View {
         VStack() {
-            Molecules.Headers.register(viewModel.header)
+            Molecules.Headers.basic(viewModel.header)
                 .padding(.bottom, Tokens.Layout.padding(.thirtyTwo))
             Molecules.SegmentControls.primary(viewModel.segmentControls)
                 .padding(.bottom, Tokens.Layout.padding(.thirtyTwo))
@@ -36,7 +36,7 @@ struct RegisterView: View {
     let authRepo = AuthManagerRepositoryImpl(manager: SessionManagerImpl(tokenManager: SecretsManagerImpl(key: .userToken)))
     let registerUseCase = RegisterUseCaseImpl(registerRepository: registerRepo)
     let sessionUseCase = UserSessionUseCaseImpl(authManagerRepository: authRepo)
-    let coordinator = Coordinator()
+    let coordinator = Router()
     RegisterView(.init(registerUseCase: registerUseCase,
-                       userSessionUseCase: sessionUseCase, coordinator: coordinator))
+                       userSessionUseCase: sessionUseCase, coordinator: RootCoordinator(router: coordinator)))
 }

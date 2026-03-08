@@ -43,6 +43,7 @@ struct OnboardingView: View {
 }
 
 #Preview {
-    var coordinator = Coordinator()
-    OnboardingView(viewModel: OnboardingViewModel(coordinator: coordinator))
+    var coordinator = Router()
+    var router = RootCoordinator(router: coordinator)
+    OnboardingView(viewModel: OnboardingViewModel(coordinator: router))
 }
