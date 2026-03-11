@@ -22,6 +22,7 @@ struct ForgotPassword: View {
                 Atoms.Buttons.primary(viewModel.sendButton)
             }.padding(.top, Tokens.Layout.padding(.thirtyTwo))
             Spacer()
+            Atoms.Toasts.primary(viewModel.toast)
         }
         .padding(Tokens.Layout.padding(.sixteen))
     }

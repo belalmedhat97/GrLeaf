@@ -40,4 +40,11 @@ enum ForgotPasswordUIFactory {
         return .init(title: "Send Reset Link",
                      style: .primary)
     }
+    
+    static var getToast: BasicToastModel {
+        return .init(icon: Tokens.Icons.Objects.circles.checkmark,
+                     text: "Reset link sent, check your email.",
+                     fontColor: .white,
+                     isShowing: false )
+    }
 }

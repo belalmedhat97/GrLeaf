@@ -13,12 +13,14 @@ final class ForgotPasswordViewModel {
     var header: BasicHeaderModel { ForgotPasswordUIFactory.getViewHeader }
     var emailField: FormInputFieldModel
     var sendButton: BasicButtonModel
+    var toast: BasicToastModel
     private let forgotPasswordUseCase: ForgotPasswordUseCase
     private var cancellables = Set<AnyCancellable>()
 
     init(forgotPasswordUseCase: ForgotPasswordUseCase) {
         emailField = ForgotPasswordUIFactory.getEmailField
         sendButton = ForgotPasswordUIFactory.getSendLinkButton
+        toast = ForgotPasswordUIFactory.getToast
         self.forgotPasswordUseCase = forgotPasswordUseCase
         bind()
     }
@@ -38,6 +40,7 @@ final class ForgotPasswordViewModel {
         do {
             let email = emailField.body.model.text.lowercased()
             let _ = try await forgotPasswordUseCase.requestReset(for: email)
+            self.toast.isShowing = true
             print("✅ reset password success:")
         } catch {
             print("❌ reset password failed:", error)

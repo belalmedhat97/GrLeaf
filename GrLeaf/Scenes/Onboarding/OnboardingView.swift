@@ -17,7 +17,7 @@ struct OnboardingView: View {
                 ZStack {
                     VStack {
                         ZStack {
-                            Atoms.Images.normal(viewModel.normalImageModel)
+                            Atoms.Images.primary(viewModel.normalImageModel)
                                 .frame(width: content.size.width, height: content.size.height/2)
                                 .background(Tokens.Colors.Backgrounds.lightPink)
                                 .cornerRadius(Tokens.Layout.radius(.twenty) * 2, corners: [.bottomLeft, .bottomRight])
