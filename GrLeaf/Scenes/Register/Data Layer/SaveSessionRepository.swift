@@ -7,11 +7,13 @@
 
 import Foundation
 import NetworkKit
-protocol AuthManagerRepository {
+protocol SaveSessionRepository {
     func save(_ token: String) throws
 }
-
-class AuthManagerRepositoryImpl: AuthManagerRepository {
+protocol ReadSessionRepository {
+    func read() throws -> String
+}
+class AuthManagerRepositoryImpl: SaveSessionRepository, ReadSessionRepository {
     private let manager: SessionManager
 
     init(manager: SessionManager) {
@@ -22,4 +24,7 @@ class AuthManagerRepositoryImpl: AuthManagerRepository {
         try manager.save(for: token)
     }
 
+    func read() throws -> String {
+        try manager.getToken()
+    }
 }

@@ -7,8 +7,10 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		570317CC2EF89BC5006937FA /* UIComponentsKit in Frameworks */ = {isa = PBXBuildFile; productRef = 570317CB2EF89BC5006937FA /* UIComponentsKit */; };
-		57C2632F2F2198F00026618F /* NetworkKit in Frameworks */ = {isa = PBXBuildFile; productRef = 57C2632E2F2198F00026618F /* NetworkKit */; };
+		57557FB62F6604D1000590B2 /* UIComponentsKit in Frameworks */ = {isa = PBXBuildFile; productRef = 57557FB52F6604D1000590B2 /* UIComponentsKit */; };
+		57557FB92F66050C000590B2 /* NetworkKit in Frameworks */ = {isa = PBXBuildFile; productRef = 57557FB82F66050C000590B2 /* NetworkKit */; };
+		579C3F402F6EC669007D2C90 /* NetworkKit in Frameworks */ = {isa = PBXBuildFile; productRef = 57C2632E2F2198F00026618F /* NetworkKit */; };
+		579C3F412F6EC669007D2C90 /* UIComponentsKit in Frameworks */ = {isa = PBXBuildFile; productRef = 578209C92F6444AA0092E2B9 /* UIComponentsKit */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -29,7 +31,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		570317C92EF8238E006937FA /* UIComponentsKit */ = {isa = PBXFileReference; lastKnownFileType = wrapper; name = UIComponentsKit; path = ../UIComponentsKit; sourceTree = SOURCE_ROOT; };
+		57557FC02F69F620000590B2 /* UIComponentsKit */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = UIComponentsKit; sourceTree = "<group>"; };
 		57917FED2EF45552003E85B8 /* GrLeaf.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GrLeaf.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		57917FFA2EF45554003E85B8 /* GrLeafTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = GrLeafTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		579180042EF45555003E85B8 /* GrLeafUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = GrLeafUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -72,8 +74,10 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				57C2632F2F2198F00026618F /* NetworkKit in Frameworks */,
-				570317CC2EF89BC5006937FA /* UIComponentsKit in Frameworks */,
+				579C3F412F6EC669007D2C90 /* UIComponentsKit in Frameworks */,
+				579C3F402F6EC669007D2C90 /* NetworkKit in Frameworks */,
+				57557FB92F66050C000590B2 /* NetworkKit in Frameworks */,
+				57557FB62F6604D1000590B2 /* UIComponentsKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -94,22 +98,14 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		570317CA2EF89BC5006937FA /* Frameworks */ = {
-			isa = PBXGroup;
-			children = (
-			);
-			name = Frameworks;
-			sourceTree = "<group>";
-		};
 		57917FE42EF45552003E85B8 = {
 			isa = PBXGroup;
 			children = (
+				57557FC02F69F620000590B2 /* UIComponentsKit */,
 				57C2632D2F1E5D860026618F /* NetworkKit */,
-				570317C92EF8238E006937FA /* UIComponentsKit */,
 				57917FEF2EF45552003E85B8 /* GrLeaf */,
 				57917FFD2EF45554003E85B8 /* GrLeafTests */,
 				579180072EF45555003E85B8 /* GrLeafUITests */,
-				570317CA2EF89BC5006937FA /* Frameworks */,
 				57917FEE2EF45552003E85B8 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -144,8 +140,10 @@
 			);
 			name = GrLeaf;
 			packageProductDependencies = (
-				570317CB2EF89BC5006937FA /* UIComponentsKit */,
 				57C2632E2F2198F00026618F /* NetworkKit */,
+				578209C92F6444AA0092E2B9 /* UIComponentsKit */,
+				57557FB52F6604D1000590B2 /* UIComponentsKit */,
+				57557FB82F66050C000590B2 /* NetworkKit */,
 			);
 			productName = GrLeaf;
 			productReference = 57917FED2EF45552003E85B8 /* GrLeaf.app */;
@@ -205,7 +203,7 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
 				LastSwiftUpdateCheck = 2620;
-				LastUpgradeCheck = 2620;
+				LastUpgradeCheck = 2640;
 				TargetAttributes = {
 					57917FEC2EF45552003E85B8 = {
 						CreatedOnToolsVersion = 26.2;
@@ -229,6 +227,10 @@
 			);
 			mainGroup = 57917FE42EF45552003E85B8;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				57557FB42F6604D1000590B2 /* XCLocalSwiftPackageReference "UIComponentsKit" */,
+				57557FB72F66050C000590B2 /* XCLocalSwiftPackageReference "NetworkKit" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 57917FEE2EF45552003E85B8 /* Products */;
 			projectDirPath = "";
@@ -362,6 +364,7 @@
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 			};
@@ -419,6 +422,7 @@
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				VALIDATE_PRODUCT = YES;
 			};
@@ -617,8 +621,27 @@
 		};
 /* End XCConfigurationList section */
 
+/* Begin XCLocalSwiftPackageReference section */
+		57557FB42F6604D1000590B2 /* XCLocalSwiftPackageReference "UIComponentsKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = UIComponentsKit;
+		};
+		57557FB72F66050C000590B2 /* XCLocalSwiftPackageReference "NetworkKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = NetworkKit;
+		};
+/* End XCLocalSwiftPackageReference section */
+
 /* Begin XCSwiftPackageProductDependency section */
-		570317CB2EF89BC5006937FA /* UIComponentsKit */ = {
+		57557FB52F6604D1000590B2 /* UIComponentsKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = UIComponentsKit;
+		};
+		57557FB82F66050C000590B2 /* NetworkKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = NetworkKit;
+		};
+		578209C92F6444AA0092E2B9 /* UIComponentsKit */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = UIComponentsKit;
 		};

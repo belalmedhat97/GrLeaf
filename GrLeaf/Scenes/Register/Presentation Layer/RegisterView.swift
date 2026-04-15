@@ -35,8 +35,8 @@ struct RegisterView: View {
     let registerRepo = RegisterRepositoryImpl(provider: networkManager)
     let authRepo = AuthManagerRepositoryImpl(manager: SessionManagerImpl(tokenManager: SecretsManagerImpl(key: .userToken)))
     let registerUseCase = RegisterUseCaseImpl(registerRepository: registerRepo)
-    let sessionUseCase = UserSessionUseCaseImpl(authManagerRepository: authRepo)
-    let coordinator = Router()
+    let sessionUseCase = CreateSessionUseCaseImpl(authManagerRepository: authRepo)
+    let coordinator = AuthRouter()
     RegisterView(.init(registerUseCase: registerUseCase,
-                       userSessionUseCase: sessionUseCase, coordinator: RootCoordinator(router: coordinator)))
+                       userSessionUseCase: sessionUseCase, coordinator: AuthCoordinator(router: coordinator), appState: AppState()))
 }

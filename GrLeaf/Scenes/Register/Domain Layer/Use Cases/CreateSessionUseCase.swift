@@ -6,19 +6,18 @@
 //
 
 import Foundation
-protocol UserSessionUseCase {
+protocol CreateSessionUseCase {
     func saveSession(for token: String) throws
 }
 
-class UserSessionUseCaseImpl: UserSessionUseCase {
-    private let authManagerRepository: AuthManagerRepositoryImpl
+class CreateSessionUseCaseImpl: CreateSessionUseCase {
+    private let authManagerRepository: SaveSessionRepository
 
-    init(authManagerRepository: AuthManagerRepositoryImpl) {
+    init(authManagerRepository: SaveSessionRepository) {
         self.authManagerRepository = authManagerRepository
     }
     
     func saveSession(for token: String) throws {
         try authManagerRepository.save(token)
     }
-
 }

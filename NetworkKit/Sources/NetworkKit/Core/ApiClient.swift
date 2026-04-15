@@ -7,8 +7,40 @@
 
 import Foundation
 
+public struct APIError: Decodable, Error, Sendable {
+    public let error: String
+    public let code: Int
+
+    public init(error: String, code: Int) {
+        self.error = error
+        self.code = code
+    }
+}
+public struct EmptyDTO: Decodable {}
+
+public enum APIResponse<T: Decodable>: Decodable {
+    case success(T)
+    case failure(APIError)
+    
+    enum CodingKeys: String, CodingKey {
+        case code, error
+    }
+    
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        
+        if let code = try? container.decode(Int.self, forKey: .code),
+           let message = try? container.decode(String.self, forKey: .error) {
+            self = .failure(APIError(error: message, code: code))
+        } else {
+            let value = try T(from: decoder)
+            self = .success(value)
+        }
+    }
+}
+
 public protocol NetworkClient {
-    func request<T>(_ service: Service) async throws -> T
+    func request<T: Decodable>(_ service: Service) async throws -> APIResponse<T>
 }
 
 public final class ApiClient: NetworkClient {
@@ -30,7 +62,7 @@ public final class ApiClient: NetworkClient {
         self.logger = logger
     }
     
-    public func request<T>(_ service: Service) async throws -> T {
+    public func request<T: Decodable>(_ service: Service) async throws -> APIResponse<T> {
         var request = service.urlRequest
         if let token = authManager.accessToken {
             request.setValue("\(token)", forHTTPHeaderField: HeaderKeys.sessionToken.rawValue)
@@ -52,7 +84,7 @@ public final class ApiClient: NetworkClient {
                     try? authManager.invalidateSession()
                     throw NetworkError.unauthorized
                 case 400..<500:
-                    throw NetworkError.clientError(http.statusCode)
+                    return try decode(data: data, response: http)
                 case 500..<600:
                     throw NetworkError.serverError(http.statusCode)
                 default:
@@ -74,7 +106,7 @@ public final class ApiClient: NetworkClient {
 }
 private extension ApiClient {
     
-    func decode<T>(
+    func decode<T: Decodable>(
         data: Data,
         response: HTTPURLResponse
     ) throws -> T {
@@ -108,20 +140,14 @@ private extension ApiClient {
         if let decoded = try decodeDecodable(data: data, as: T.self) {
             return decoded
         }
-        
         throw NetworkError.decodingFailed
     }
     
-    func decodeDecodable<T>(
+    // ✅ Generic Decodable function (works with APIResponse<T>)
+    func decodeDecodable<T: Decodable>(
         data: Data,
         as type: T.Type
     ) throws -> T? {
-        
-        guard let decodableType = T.self as? Decodable.Type else {
-            return nil
-        }
-        
-        let decoded = try JSONDecoder().decode(decodableType, from: data)
-        return decoded as? T
+        try JSONDecoder().decode(T.self, from: data)
     }
 }

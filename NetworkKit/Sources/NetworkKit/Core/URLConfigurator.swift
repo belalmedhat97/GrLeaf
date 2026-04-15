@@ -42,7 +42,7 @@ public protocol Service {
     var parameters: RequestParams { get }
 }
 
-enum NetworkError: Error {
+public enum NetworkError: Error, Sendable {
     case invalidResponse
     case decodingFailed
     case clientError(Int)
@@ -94,4 +94,3 @@ extension Service {
         return request
     }
 }
-

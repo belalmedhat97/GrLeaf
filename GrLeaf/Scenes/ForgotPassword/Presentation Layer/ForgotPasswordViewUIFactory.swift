@@ -42,9 +42,8 @@ enum ForgotPasswordUIFactory {
     }
     
     static var getToast: BasicToastModel {
-        return .init(icon: Tokens.Icons.Objects.circles.checkmark,
+        return .init(
                      text: "Reset link sent, check your email.",
-                     fontColor: .white,
-                     isShowing: false )
+                     type: .success)
     }
 }

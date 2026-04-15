@@ -6,8 +6,8 @@
 //
 
 import Foundation
-struct SignUpDTO: Decodable {
+struct SignUpDTO: Decodable, Sendable {
     let objectId: String
-    let sessionToken: String
+//    let sessionToken: String?
     let createdAt: String
 }

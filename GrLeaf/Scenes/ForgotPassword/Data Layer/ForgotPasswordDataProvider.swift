@@ -12,6 +12,14 @@ protocol ForgotPasswordDataProvider {
 }
 extension RequestManager: ForgotPasswordDataProvider {
     func reset(for email: String) async throws -> Void {
-        return try await perform(ForgotPasswordRoute.reset(email))
+        let response : APIResponse<EmptyDTO> = try await perform(ForgotPasswordRoute.reset(email))
+        switch response {
+        case .success:
+            return
+        case .failure(let error):
+            throw error
+        }
+        
+        
     }
 }

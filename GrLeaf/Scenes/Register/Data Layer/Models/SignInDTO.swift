@@ -6,11 +6,10 @@
 //
 
 import Foundation
-struct SignInDTO: Decodable {
+struct SignInDTO: Decodable, Sendable {
     let objectId: String
     let username: String
     let createdAt: String
     let updatedAt: String
     let sessionToken: String
 }
-

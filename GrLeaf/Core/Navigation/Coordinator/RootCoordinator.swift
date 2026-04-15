@@ -8,15 +8,26 @@
 import Foundation
 import SwiftUI
 
-enum AppRoute: Hashable {
-    case register
+enum AppRoot {
     case onboarding
+    case home
+}
+
+enum AppRoute: Hashable {
+    case onboarding
+    case register
     case forgotPassword
+    case home
+}
+
+enum AppSheet: Hashable {
+    case emailVerification(email: String)
 }
 
 @MainActor
 @Observable
 final class RootCoordinator {
+    var root: AppRoot = .onboarding
 
     var router: AppRouter
     init(router: AppRouter) {
@@ -25,13 +36,31 @@ final class RootCoordinator {
     
     func navigate(to route: AppRoute) {
         switch route {
+        case .onboarding:
+            router.push(.onboarding)
         case .register:
             router.popToRoot()
             router.push(.register)
-        case .onboarding:
-            router.push(.onboarding)
         case .forgotPassword:
             router.push(.forgotPassword)
+        case .home:
+            router.resetPath()
         }
     }
+    
+    func presnt(screen: AppSheet, onDismiss: (() -> Void)? = nil) {
+        switch screen {
+        case .emailVerification(let email):
+            router.presentSheet(.emailVerification(email: email), onDismiss: onDismiss)
+        }
+    }
+    
+    func dismiss() {
+        self.router.dismissSheet()
+    }
+    
+    func setRoot(_ newRoot: AppRoot) {
+            root = newRoot
+            router.resetPath()
+        }
 }

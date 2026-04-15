@@ -11,7 +11,6 @@ protocol RegisterRepository {
     func signUp(_ info: SignUpRequest) async throws -> SignUpDTO
     func signIn(_ info: SignInRequest) async throws -> SignInDTO
 }
-
 class RegisterRepositoryImpl: RegisterRepository {
     private let provider: RegisterDataProvider
 
@@ -20,10 +19,12 @@ class RegisterRepositoryImpl: RegisterRepository {
     }
 
     func signUp(_ info: SignUpRequest) async throws -> SignUpDTO {
-        try await provider.signUp(with: info)
+        let response = try await provider.signUp(with: info)
+        return response
     }
     
     func signIn(_ info: SignInRequest) async throws -> SignInDTO {
-        try await provider.signIn(with: info)
+        let response = try await provider.signIn(with: info)
+        return response
     }
 }

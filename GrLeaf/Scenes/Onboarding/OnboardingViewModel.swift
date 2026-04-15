@@ -15,17 +15,20 @@ final class OnboardingViewModel {
     var normalImageModel: BasicImageModel
     var primarylabelModel: BasicLabelModel
     var secondarylabelModel: BasicLabelModel
-    var coordinator: RootCoordinator?
-    
+    var coordinator: AuthCoordinator
+    var factory: OnboardingUIViewFactory
+    var preferences: AppPreferences = UserDefaultsPreferences()
     private var cancellables = Set<AnyCancellable>()
     
-    init(coordinator: RootCoordinator) {
+    init(coordinator: AuthCoordinator, factory: OnboardingUIViewFactory) {
         buttonModel = BasicButtonModel(title: "Get Started", style: .primary)
         
         roundedImageModel = .init(image: Tokens.Icons.Leafs.green,
-                                  imageSize: CGSize(width: Tokens.Layout.Components.appAvatarSize,
-                                                    height: Tokens.Layout.Components.appAvatarSize),
+                                  imageSize: CGSize(width: Tokens.Layout.size(.sixteen),
+                                                    height: Tokens.Layout.size(.sixteen)),
                                   cornerRadius: Tokens.Layout.Components.appAvatarCornerRadius,
+                                  backgroundSize: CGSize(width: Tokens.Layout.Components.appAvatarSize,
+                                                         height: Tokens.Layout.Components.appAvatarSize),
                                   backgroundColor: Tokens.Colors.Backgrounds.lightGreen)
         
         normalImageModel = .init(image: Tokens.Icons.Flowers.pot,
@@ -39,6 +42,7 @@ final class OnboardingViewModel {
                                     style: .secondary,
                                     isMultiline: true)
         self.coordinator = coordinator
+        self.factory = factory
         bind()
         
 
@@ -46,19 +50,24 @@ final class OnboardingViewModel {
     
     private func handleButtonTap() {
         print("✅ Parent ViewModel notified")
-        self.coordinator?.navigate(to: .register)
+        self.preferences.isOnboarded = true
+        self.coordinator.navigate(to: .register)
     }
     
     private func bind() {
-
-        
         // 🔗 Connect child → parent
         buttonModel.onTap
             .sink { [weak self] in
                 self?.handleButtonTap()
             }
             .store(in: &cancellables)
-        
-        
+    }
+    
+    func getScreen(_ screen: Screens) -> some View {
+        return factory.makeScreen(screen)
+    }
+    
+    func getSheet(_ sheet: Sheets) -> some View {
+        return factory.makeSheet(sheet)
     }
 }

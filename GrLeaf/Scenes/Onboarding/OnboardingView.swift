@@ -13,6 +13,7 @@ struct OnboardingView: View {
         self.viewModel = viewModel
     }
     var body: some View {
+        NavigationStack(path: $viewModel.coordinator.router.path) {
             GeometryReader { content in
                 ZStack {
                     VStack {
@@ -38,12 +39,21 @@ struct OnboardingView: View {
                 }.frame(width: content.size.width,
                         height: content.size.height,
                         alignment: .top)
+                .navigationDestination(for: Screens.self) { screen in
+                    viewModel.getScreen(screen)
+                }
+                .fullScreenCover(item: $viewModel.coordinator.router.sheet) { sheet in
+                    viewModel.getSheet(sheet)
+                }
             }.ignoresSafeArea()
+                
+        }
     }
 }
 
 #Preview {
-    var coordinator = Router()
-    var router = RootCoordinator(router: coordinator)
-    OnboardingView(viewModel: OnboardingViewModel(coordinator: router))
+    var router = AuthRouter()
+    var coordinator = AuthCoordinator(router: router)
+    OnboardingView(viewModel: OnboardingViewModel(coordinator: coordinator,
+                                                  factory: OnboardingUIViewFactory(authCoordinator: coordinator)))
 }

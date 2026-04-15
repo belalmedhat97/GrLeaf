@@ -9,11 +9,11 @@ import Foundation
 
 struct SignUpEntity: Decodable {
     let objectId: String
-    let sessionToken: String
+//    let sessionToken: String?
     let createdAt: String
     init(_ dto: SignUpDTO) {
         self.objectId = dto.objectId
-        self.sessionToken = dto.sessionToken
+//        self.sessionToken = dto.sessionToken
         self.createdAt = dto.createdAt
     }
 }

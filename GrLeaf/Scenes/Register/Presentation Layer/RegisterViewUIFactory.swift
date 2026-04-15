@@ -12,9 +12,10 @@ enum RegisterViewUIFactory {
     @MainActor
     static func getViewHeader(_ type: RegisterSegmentTypes) -> BasicHeaderModel {
         let roundedImageModel: RoundedImageModel = .init(image: Tokens.Icons.Leafs.green,
-                                                         imageSize: CGSize(width: Tokens.Layout.Components.appAvatarSize,
-                                                                           height: Tokens.Layout.Components.appAvatarSize),
-                                                         cornerRadius: Tokens.Layout.Components.appAvatarCornerRadius,
+                                                         imageSize: CGSize(width: Tokens.Layout.size(.sixteen),
+                                                                           height: Tokens.Layout.size(.sixteen)),
+                                                         cornerRadius: Tokens.Layout.Components.appAvatarCornerRadius, backgroundSize: CGSize(width: Tokens.Layout.Components.appAvatarSize,
+                                                                                                                                              height: Tokens.Layout.Components.appAvatarSize),
                                                          backgroundColor: Tokens.Colors.Backgrounds.lightGreen)
         let primarylabelModel: BasicLabelModel
         let secondarylabelModel: BasicLabelModel

@@ -1,0 +1,12 @@
+{
+  "images" : [
+    {
+      "filename" : "ICONIFY-ICON.text-4xl.svg",
+      "idiom" : "universal"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}

@@ -7,9 +7,12 @@
 
 import Foundation
 struct Endpoints {
-    static let baseURL = "https://parseapi.back4app.com"
+    static let baseURL = "https://grleaf.b4a.io"
+    static let functions = "/functions"
     // MARK: - register
     static let signUp = "/users"
     static let signIn = "/login"
     static let resetPassword = "/requestPasswordReset"
+    static let verificationStatus = "/verificationStatus"
+    static let verificationRequest = "/verificationEmailRequest"
 }

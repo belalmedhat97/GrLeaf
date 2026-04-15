@@ -28,13 +28,24 @@ extension RequestManager: RegisterDataProvider {
                          "username": info.username,
                          "email": info.email,
                          "password": info.password]
-        return try await perform(RegisterRoute.signUp(paramters))
-    }
+        let response: APIResponse<SignUpDTO> = try await perform(RegisterRoute.signUp(paramters))
+        switch response {
+        case .success(let dto):
+            return dto
+        case .failure(let error):
+            throw error
+        }
+        }
     
     func signIn(with info: SignInRequest) async throws -> SignInDTO {
         let paramters = ["email": info.email,
                          "password": info.password]
-        return try await perform(RegisterRoute.signIn(paramters))
+        let response: APIResponse<SignInDTO> = try await perform(RegisterRoute.signIn(paramters))
+        switch response {
+        case .success(let dto):
+            return dto
+        case .failure(let error):
+            throw error
+        }
     }
 }
-

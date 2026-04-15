@@ -12,20 +12,26 @@ struct RootView: View {
     @Bindable var viewModel: RootViewModel
     
     var body: some View {
-        NavigationStack(path: $viewModel.coordinator.router.path) {
-            viewModel.getScreen(.register)
-                .navigationDestination(for: Screens.self) { screen in
-                    viewModel.getScreen(screen)
-                }
-                .sheet(item: $viewModel.coordinator.router.sheet) { sheet in
-                    viewModel.getScreen(.onboarding)
-                }
+        Group {
+            switch viewModel.appState.currentFlow {
+            case .onboarding:
+                viewModel.factory.makeScreen(.onboarding)
+            case .auth:
+                viewModel.factory.makeScreen(.register)
+            case .home:
+                viewModel.factory.makeScreen(.home)
+            }
         }
+        .animation(.default, value: viewModel.appState.currentFlow)
     }
 }
 
 
 #Preview {
-    RootView(viewModel: RootViewModel(coordinator: RootCoordinator(router: Router())))
+    let repo1 = AuthManagerRepositoryImpl(manager: SessionManagerImpl(tokenManager: SecretsManagerImpl(key: .userToken)))
+    let readSessionUseCase = ReadSessionUseCaseImpl(authManagerRepository: repo1)
+    RootView(viewModel: RootViewModel(authCoordinator: AuthCoordinator(router: AuthRouter()),
+                                      homeCoordinator: HomeCoordinator(router: HomeRouter()),
+                                      readSessionUseCase: readSessionUseCase, appState: AppState()))
 }
 

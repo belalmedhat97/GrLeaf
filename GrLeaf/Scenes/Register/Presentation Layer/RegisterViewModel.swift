@@ -16,16 +16,20 @@ final class RegisterViewModel {
     var segmentControls: SegmentControlModel<RegisterSegmentTypes> = SegmentControlModel(selected: .signIn)
     private var cancellables = Set<AnyCancellable>()
     private let registerUseCase: RegisterUseCase
-    private let userSessionUseCase: UserSessionUseCase
-    var coordinator: RootCoordinator?
+    private let userSessionUseCase: CreateSessionUseCase
+    var coordinator: AuthCoordinator?
+    private var appState: AppState
+
     init(registerUseCase: RegisterUseCase,
-         userSessionUseCase: UserSessionUseCase,
-         coordinator: RootCoordinator) {
+         userSessionUseCase: CreateSessionUseCase,
+         coordinator: AuthCoordinator,
+         appState: AppState) {
         self.registerUseCase = registerUseCase
         self.userSessionUseCase = userSessionUseCase
         self.signInForm = RegisterViewUIFactory.getSignInForm()
         self.signUpForm = RegisterViewUIFactory.getSignUpForm()
         self.coordinator = coordinator
+        self.appState = appState
         bind()
     }
     
@@ -63,38 +67,65 @@ final class RegisterViewModel {
     }
     
     func signup() async {
+        let displayName = signUpForm.nameField.body.model.text
+        let username = signUpForm.emailField.body.model.text.lowercased()
+        let email = signUpForm.emailField.body.model.text.lowercased()
+        let password = signUpForm.passwordField.body.model.text
+        let userInfo = SignUpRequest(displayName: displayName,
+                                     username: username,
+                                     email: email,
+                                     password: password)
         do {
-            let displayName = signUpForm.nameField.body.model.text
-            let username = signUpForm.emailField.body.model.text.lowercased()
-            let email = signUpForm.emailField.body.model.text.lowercased()
-            let password = signUpForm.passwordField.body.model.text
-            let userInfo = SignUpRequest(displayName: displayName,
-                                         username: username,
-                                         email: email,
-                                         password: password)
             let response = try await registerUseCase.signUp(userInfo)
-            try userSessionUseCase.saveSession(for: response.sessionToken)
+            self.goToEmailVerification(for: email)
             print("✅ Signup success:", response)
         } catch {
-            print("❌ Signup failed:", error)
+            let ApError = ErrorMapper.map(error)
+            switch ErrorMapper.category {
+            case .userNotFound:
+                print("here is the code \(ErrorMapper.category?.rawValue)")
+            default:
+                print(ApError.errorDescription)
+            }
         }
     }
     
     func signin() async {
+        let email = signInForm.emailField.body.model.text.lowercased()
+        let password = signInForm.passwordField.body.model.text
+        let userInfo = SignInRequest(email: email, password: password)
         do {
-            let email = signInForm.emailField.body.model.text.lowercased()
-            let password = signInForm.passwordField.body.model.text
-            let userInfo = SignInRequest(email: email, password: password)
             let response = try await registerUseCase.signIn(userInfo)
             try userSessionUseCase.saveSession(for: response.sessionToken)
+            self.appState.isAuthenticated = true
+            self.goToHome()
             print("✅ Signup success:", response)
         } catch {
-            print("❌ Signup failed:", error)
+            let _ = ErrorMapper.map(error)
+            switch ErrorMapper.category {
+            case .userNotFound:
+                self.goToEmailVerification(for: email)
+            default:
+                break
+            }
         }
     }
     
-    func goToForgotPassword() {
+    private func goToForgotPassword() {
         coordinator?.navigate(to: .forgotPassword)
+    }
+    
+    private func goToHome() {
+        coordinator?.navigate(to: .home)
+    }
+    
+    private func goToEmailVerification(for email: String) {
+        coordinator?.presnt(screen: .emailVerification(email: email),
+                            onDismiss: { 
+            Task {
+                await self.signin()
+            }
+        })
     }
 }
 

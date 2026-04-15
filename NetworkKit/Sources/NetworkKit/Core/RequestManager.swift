@@ -15,7 +15,7 @@ public final class RequestManager {
         self.client = client
     }
     
-    public func perform<T>(_ service: Service) async throws -> T {
+    public func perform<T>(_ service: Service) async throws -> APIResponse<T> {
         try await client.request(service)
     }
 }

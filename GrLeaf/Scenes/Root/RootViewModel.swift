@@ -6,18 +6,28 @@
 //
 
 import Foundation
-import SwiftUI
 @Observable
 final class RootViewModel {
-    var coordinator: RootCoordinator
     var factory: RootViewFactory
-
-    init(coordinator: RootCoordinator) {
-        self.coordinator = coordinator
-        self.factory = RootViewFactory(coordinator: coordinator)
+    private let readSessionUseCase: ReadSessionUseCase
+    var preferences: AppPreferences = UserDefaultsPreferences()
+    var appState: AppState
+    init(authCoordinator: AuthCoordinator,
+         homeCoordinator: HomeCoordinator,
+         readSessionUseCase: ReadSessionUseCase,
+         appState: AppState) {
+        self.factory = RootViewFactory(authCoordinator: authCoordinator, homeCoordinator: homeCoordinator, appState: appState)
+        self.readSessionUseCase = readSessionUseCase
+        self.appState = appState
+        getRoot()
     }
-
-    func getScreen(_ screen: Screens) -> some View {
-        return factory.makeScreen(screen)
-    }
+    
+    func getRoot() {
+            do {
+                let _ = try readSessionUseCase.get()
+                appState.isAuthenticated = true
+            } catch {
+                appState.isOnboarded = preferences.isOnboarded ? true : false
+            }
+        }
 }
