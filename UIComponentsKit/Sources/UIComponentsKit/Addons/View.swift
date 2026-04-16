@@ -72,3 +72,9 @@ extension View {
         modifier(ToastModifier(model: model))
     }
 }
+
+extension View {
+    public func loader(_ isLoading: Bool) -> some View {
+        self.modifier(LoaderModifier(isLoading: isLoading))
+    }
+}

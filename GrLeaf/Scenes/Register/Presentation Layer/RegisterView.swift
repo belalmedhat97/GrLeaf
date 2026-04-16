@@ -26,6 +26,7 @@ struct RegisterView: View {
                 Organisms.Forms.signUp(viewModel.signUpForm)
             }
         }.padding(Tokens.Layout.padding(.sixteen))
+            .loader(viewModel.isLoading)
     }
 }
 

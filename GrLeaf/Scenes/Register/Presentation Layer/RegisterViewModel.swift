@@ -19,6 +19,7 @@ final class RegisterViewModel {
     private let userSessionUseCase: CreateSessionUseCase
     var coordinator: AuthCoordinator?
     private var appState: AppState
+    var isLoading: Bool = false
 
     init(registerUseCase: RegisterUseCase,
          userSessionUseCase: CreateSessionUseCase,
@@ -67,6 +68,7 @@ final class RegisterViewModel {
     }
     
     func signup() async {
+        isLoading = true
         let displayName = signUpForm.nameField.body.model.text
         let username = signUpForm.emailField.body.model.text.lowercased()
         let email = signUpForm.emailField.body.model.text.lowercased()
@@ -88,9 +90,11 @@ final class RegisterViewModel {
                 print(ApError.errorDescription)
             }
         }
+        isLoading = false
     }
     
     func signin() async {
+        isLoading = true
         let email = signInForm.emailField.body.model.text.lowercased()
         let password = signInForm.passwordField.body.model.text
         let userInfo = SignInRequest(email: email, password: password)
@@ -109,6 +113,7 @@ final class RegisterViewModel {
                 break
             }
         }
+        isLoading = false
     }
     
     private func goToForgotPassword() {
