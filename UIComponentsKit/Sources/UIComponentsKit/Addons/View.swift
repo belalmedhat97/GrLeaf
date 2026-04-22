@@ -54,21 +54,26 @@ struct MultiLine: ViewModifier {
 }
 
 struct ToastModifier: ViewModifier {
-    @Bindable var model: BasicToastModel
+    var model: BasicToastModel?
+    init(model: BasicToastModel? = nil) {
+        self.model = model
+    }
 
     func body(content: Content) -> some View {
         ZStack {
             content
             VStack {
                 Spacer()
-                BasicToast(model)
-                    .padding(.bottom, 40)
+                if let taostInfo = model {
+                    BasicToast(taostInfo)
+                        .padding(.bottom, 40)
+                }
             }
         }
     }
 }
 extension View {
-    public func toast(_ model: BasicToastModel) -> some View {
+    public func toast(_ model: BasicToastModel?) -> some View {
         modifier(ToastModifier(model: model))
     }
 }

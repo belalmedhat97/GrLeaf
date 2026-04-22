@@ -21,6 +21,7 @@ final class RegisterViewModel {
     private var appState: AppState
     var isLoading: Bool = false
     var factory: RegisterViewUIFactory
+    var toast: BasicToastModel?
 
     init(registerUseCase: RegisterUseCase,
          userSessionUseCase: CreateSessionUseCase,
@@ -85,13 +86,10 @@ final class RegisterViewModel {
             self.goToEmailVerification(for: email)
             print("✅ Signup success:", response)
         } catch {
-            let ApError = ErrorMapper.map(error)
-            switch ErrorMapper.category {
-            case .userNotFound:
-                print("here is the code \(ErrorMapper.category?.rawValue)")
-            default:
-                print(ApError.errorDescription)
-            }
+            self.toast = .init(
+                text: error.localizedDescription,
+                type: .error)
+            self.toast?.isShowing = true
         }
         isLoading = false
     }
@@ -106,13 +104,16 @@ final class RegisterViewModel {
             try userSessionUseCase.saveSession(for: response.sessionToken)
             self.appState.isAuthenticated = true
             self.goToHome()
-            print("✅ Signup success:", response)
         } catch {
             let _ = ErrorMapper.map(error)
             switch ErrorMapper.category {
             case .userNotFound:
                 self.goToEmailVerification(for: email)
             default:
+                self.toast = .init(
+                    text: error.localizedDescription,
+                    type: .error)
+                self.toast?.isShowing = true
                 break
             }
         }

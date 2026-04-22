@@ -33,6 +33,7 @@ struct RegisterView: View {
                 .fullScreenCover(item: $viewModel.coordinator.router.sheet) { sheet in
                     viewModel.factory.makeSheet(sheet)
                 }
+                .toast(viewModel.toast)
                 .loader(viewModel.isLoading)
         }
         
