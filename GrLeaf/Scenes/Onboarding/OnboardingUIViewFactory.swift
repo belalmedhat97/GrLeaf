@@ -25,6 +25,7 @@ struct OnboardingUIViewFactory {
             RegisterView(.init(registerUseCase: useCase,
                                userSessionUseCase: useSessionCase,
                                coordinator: authCoordinator,
+                               factory: RegisterViewUIFactory(authCoordinator: AuthCoordinator(router: AuthRouter())),
                                appState: AppState()))
 
         case .onboarding:
@@ -36,7 +37,6 @@ struct OnboardingUIViewFactory {
             let networkManager = RequestManager(client: client)
             let registerRepo = ForgotPasswordRepositoryImpl(provider: networkManager)
             let forgotPasswordUseCase = ForgotPasswordUseCaseImpl(forgotPasswordRepository: registerRepo)
-            let coordinator = Router()
             ForgotPassword(.init(forgotPasswordUseCase: forgotPasswordUseCase))
             
         case .home:

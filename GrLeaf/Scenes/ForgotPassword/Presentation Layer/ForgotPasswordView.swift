@@ -24,6 +24,7 @@ struct ForgotPassword: View {
             Spacer()
         }.toast(viewModel.toast)
         .padding(Tokens.Layout.padding(.sixteen))
+        .loader(viewModel.isLoading)
     }
 }
 

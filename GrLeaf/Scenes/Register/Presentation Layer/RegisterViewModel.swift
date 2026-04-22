@@ -17,19 +17,22 @@ final class RegisterViewModel {
     private var cancellables = Set<AnyCancellable>()
     private let registerUseCase: RegisterUseCase
     private let userSessionUseCase: CreateSessionUseCase
-    var coordinator: AuthCoordinator?
+    var coordinator: AuthCoordinator
     private var appState: AppState
     var isLoading: Bool = false
+    var factory: RegisterViewUIFactory
 
     init(registerUseCase: RegisterUseCase,
          userSessionUseCase: CreateSessionUseCase,
          coordinator: AuthCoordinator,
+         factory: RegisterViewUIFactory,
          appState: AppState) {
         self.registerUseCase = registerUseCase
         self.userSessionUseCase = userSessionUseCase
         self.signInForm = RegisterViewUIFactory.getSignInForm()
         self.signUpForm = RegisterViewUIFactory.getSignUpForm()
         self.coordinator = coordinator
+        self.factory = factory
         self.appState = appState
         bind()
     }
@@ -117,15 +120,15 @@ final class RegisterViewModel {
     }
     
     private func goToForgotPassword() {
-        coordinator?.navigate(to: .forgotPassword)
+        coordinator.navigate(to: .forgotPassword)
     }
     
     private func goToHome() {
-        coordinator?.navigate(to: .home)
+        coordinator.navigate(to: .home)
     }
     
     private func goToEmailVerification(for email: String) {
-        coordinator?.presnt(screen: .emailVerification(email: email),
+        coordinator.presnt(screen: .emailVerification(email: email),
                             onDismiss: { 
             Task {
                 await self.signin()

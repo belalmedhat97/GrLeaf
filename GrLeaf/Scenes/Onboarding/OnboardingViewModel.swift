@@ -62,12 +62,4 @@ final class OnboardingViewModel {
             }
             .store(in: &cancellables)
     }
-    
-    func getScreen(_ screen: Screens) -> some View {
-        return factory.makeScreen(screen)
-    }
-    
-    func getSheet(_ sheet: Sheets) -> some View {
-        return factory.makeSheet(sheet)
-    }
 }

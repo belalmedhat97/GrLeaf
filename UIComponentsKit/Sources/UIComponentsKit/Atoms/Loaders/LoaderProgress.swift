@@ -9,10 +9,6 @@ import SwiftUI
 
 struct LoaderProgress: View {
     var body: some View {
-        ZStack {
-            Rectangle()
-                .fill(.ultraThinMaterial)
-                .ignoresSafeArea()
             ProgressView()
                 .padding(50)
                 .tint(.green)
@@ -22,7 +18,6 @@ struct LoaderProgress: View {
                 .controlSize(.large)
                 .progressViewStyle(.circular)
                 .shadow(radius: 5)
-        }
     }
 }
 
@@ -36,13 +31,15 @@ struct LoaderModifier: ViewModifier {
     func body(content: Content) -> some View {
         ZStack {
             content
+                .blur(radius: isLoading ? 5 : 0)
                 .disabled(isLoading)
-
             if isLoading {
                     LoaderProgress()
                 .transition(.opacity)
             }
         }
         .animation(.easeInOut(duration: 0.3), value: isLoading)
+        .allowsHitTesting(!isLoading)
+
     }
 }

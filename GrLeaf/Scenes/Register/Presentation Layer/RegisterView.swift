@@ -14,19 +14,28 @@ struct RegisterView: View {
         self.viewModel = viewModel
     }
     var body: some View {
-        VStack() {
-            Molecules.Headers.basic(viewModel.header)
-                .padding(.bottom, Tokens.Layout.padding(.thirtyTwo))
-            Molecules.SegmentControls.primary(viewModel.segmentControls)
-                .padding(.bottom, Tokens.Layout.padding(.thirtyTwo))
-            switch viewModel.segmentControls.selected {
-            case .signIn:
-                Organisms.Forms.signIn(viewModel.signInForm)
-            case .signUp:
-                Organisms.Forms.signUp(viewModel.signUpForm)
-            }
-        }.padding(Tokens.Layout.padding(.sixteen))
-            .loader(viewModel.isLoading)
+        NavigationStack(path: $viewModel.coordinator.router.path) {
+            VStack() {
+                Molecules.Headers.basic(viewModel.header)
+                    .padding(.bottom, Tokens.Layout.padding(.thirtyTwo))
+                Molecules.SegmentControls.primary(viewModel.segmentControls)
+                    .padding(.bottom, Tokens.Layout.padding(.thirtyTwo))
+                switch viewModel.segmentControls.selected {
+                case .signIn:
+                    Organisms.Forms.signIn(viewModel.signInForm)
+                case .signUp:
+                    Organisms.Forms.signUp(viewModel.signUpForm)
+                }
+            }.padding(Tokens.Layout.padding(.sixteen))
+                .navigationDestination(for: Screens.self) { screen in
+                    viewModel.factory.makeScreen(screen)
+                }
+                .fullScreenCover(item: $viewModel.coordinator.router.sheet) { sheet in
+                    viewModel.factory.makeSheet(sheet)
+                }
+                .loader(viewModel.isLoading)
+        }
+        
     }
 }
 
@@ -39,5 +48,5 @@ struct RegisterView: View {
     let sessionUseCase = CreateSessionUseCaseImpl(authManagerRepository: authRepo)
     let coordinator = AuthRouter()
     RegisterView(.init(registerUseCase: registerUseCase,
-                       userSessionUseCase: sessionUseCase, coordinator: AuthCoordinator(router: coordinator), appState: AppState()))
+                       userSessionUseCase: sessionUseCase, coordinator: AuthCoordinator(router: coordinator), factory: RegisterViewUIFactory(authCoordinator: AuthCoordinator(router: AuthRouter())), appState: AppState()))
 }

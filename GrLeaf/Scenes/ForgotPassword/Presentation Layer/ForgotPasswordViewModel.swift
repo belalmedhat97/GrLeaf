@@ -16,6 +16,7 @@ final class ForgotPasswordViewModel {
     var toast: BasicToastModel
     private let forgotPasswordUseCase: ForgotPasswordUseCase
     private var cancellables = Set<AnyCancellable>()
+    var isLoading: Bool = false
 
     init(forgotPasswordUseCase: ForgotPasswordUseCase) {
         emailField = ForgotPasswordUIFactory.getEmailField
@@ -37,14 +38,18 @@ final class ForgotPasswordViewModel {
     }
     
     private func requestPasswordReset() async {
+        isLoading = true
         do {
             let email = emailField.body.model.text.lowercased()
             let _ = try await forgotPasswordUseCase.requestReset(for: email)
             self.toast.isShowing = true
             print("✅ reset password success:")
         } catch {
+            self.toast = .init(text: error.localizedDescription, type: .error)
+            self.toast.isShowing = true
+
             print("❌ reset password failed:", error)
         }
-
+        isLoading = false 
     }
 }

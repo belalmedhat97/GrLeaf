@@ -33,6 +33,7 @@ struct RootViewFactory {
             RegisterView(.init(registerUseCase: useCase,
                                userSessionUseCase: useSessionCase,
                                coordinator: authCoordinator,
+                               factory: RegisterViewUIFactory(authCoordinator: AuthCoordinator(router: AuthRouter())),
                                appState: appState))
 
         case .onboarding:

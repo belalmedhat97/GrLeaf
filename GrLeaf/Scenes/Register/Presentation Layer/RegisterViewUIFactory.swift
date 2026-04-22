@@ -5,10 +5,15 @@
 //  Created by belal medhat on 06/02/2026.
 //
 
-import Foundation
+import SwiftUI
 import UIComponentsKit
-
-enum RegisterViewUIFactory {
+import NetworkKit
+struct RegisterViewUIFactory {
+    let authCoordinator: AuthCoordinator
+    init(authCoordinator: AuthCoordinator) {
+        self.authCoordinator = authCoordinator
+    }
+    
     @MainActor
     static func getViewHeader(_ type: RegisterSegmentTypes) -> BasicHeaderModel {
         let roundedImageModel: RoundedImageModel = .init(image: Tokens.Icons.Leafs.green,
@@ -87,5 +92,52 @@ enum RegisterViewUIFactory {
         let forgetButton: NoBackgroundButtonModel = .init(title: "Forget Password?", style: .primary)
         
         return SigninFormModel(emailField: emailField, passwordField: passwordField, forgetButton: forgetButton, signButton: signButton)
+    }
+
+    @ViewBuilder
+    func makeScreen(_ screen: Screens) -> some View {
+        switch screen {
+        case .register:
+            let nc = ApiClient()
+            let rm = RequestManager(client: nc)
+            let repo = RegisterRepositoryImpl(provider: rm)
+            let repo1 = AuthManagerRepositoryImpl(manager: SessionManagerImpl(tokenManager: SecretsManagerImpl(key: .userToken)))
+            let useCase = RegisterUseCaseImpl(registerRepository: repo)
+            let useSessionCase = CreateSessionUseCaseImpl(authManagerRepository: repo1)
+            RegisterView(.init(registerUseCase: useCase,
+                               userSessionUseCase: useSessionCase,
+                               coordinator: authCoordinator,
+                               factory: RegisterViewUIFactory(authCoordinator: AuthCoordinator(router: AuthRouter())),
+                               appState: AppState()))
+
+        case .onboarding:
+            OnboardingView(viewModel: OnboardingViewModel(coordinator: authCoordinator,
+                                                          factory: OnboardingUIViewFactory(authCoordinator: authCoordinator)))
+            
+        case .forgotPassword:
+            let client = ApiClient()
+            let networkManager = RequestManager(client: client)
+            let registerRepo = ForgotPasswordRepositoryImpl(provider: networkManager)
+            let forgotPasswordUseCase = ForgotPasswordUseCaseImpl(forgotPasswordRepository: registerRepo)
+            ForgotPassword(.init(forgotPasswordUseCase: forgotPasswordUseCase))
+            
+        case .home:
+            HomeView()
+        }
+    }
+
+    @ViewBuilder
+    func makeSheet(_ sheet: Sheets) -> some View {
+        switch sheet {
+        case .emailVerification(let email):
+            let client = ApiClient()
+            let networkManager = RequestManager(client: client)
+            let repository = EmailVerificationRepositoryImpl(provider: networkManager)
+            let verificationUseCase = EmailVerificationUseCaseImpl(repository: repository)
+            let viewModel = EmailVerificationViewModel(coordinator: authCoordinator,
+                                                       emailVerificationUseCase: verificationUseCase,
+                                                       email: email)
+            EmailVerificationView(viewModel)
+        }
     }
 }

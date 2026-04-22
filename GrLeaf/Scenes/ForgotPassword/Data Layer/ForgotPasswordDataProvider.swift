@@ -17,7 +17,7 @@ extension RequestManager: ForgotPasswordDataProvider {
         case .success:
             return
         case .failure(let error):
-            throw error
+            throw ErrorMapper.map(error)
         }
         
         

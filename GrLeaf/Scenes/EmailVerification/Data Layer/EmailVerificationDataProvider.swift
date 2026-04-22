@@ -17,7 +17,7 @@ extension RequestManager: EmailVerificationDataProvider {
         case .success(let dto):
             return dto
         case .failure(let error):
-            throw error
+            throw ErrorMapper.map(error)
         }
     }
     

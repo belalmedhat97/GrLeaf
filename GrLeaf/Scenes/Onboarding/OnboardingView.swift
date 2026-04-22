@@ -40,10 +40,10 @@ struct OnboardingView: View {
                         height: content.size.height,
                         alignment: .top)
                 .navigationDestination(for: Screens.self) { screen in
-                    viewModel.getScreen(screen)
+                    viewModel.factory.makeScreen(screen)
                 }
                 .fullScreenCover(item: $viewModel.coordinator.router.sheet) { sheet in
-                    viewModel.getSheet(sheet)
+                    viewModel.factory.makeSheet(sheet)
                 }
             }.ignoresSafeArea()
                 
