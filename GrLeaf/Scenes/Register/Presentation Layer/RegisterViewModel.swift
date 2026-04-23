@@ -21,7 +21,7 @@ final class RegisterViewModel {
     private var appState: AppState
     var isLoading: Bool = false
     var factory: RegisterViewUIFactory
-    var toast: BasicToastModel?
+    var toast: BasicToastModel
 
     init(registerUseCase: RegisterUseCase,
          userSessionUseCase: CreateSessionUseCase,
@@ -35,6 +35,7 @@ final class RegisterViewModel {
         self.coordinator = coordinator
         self.factory = factory
         self.appState = appState
+        self.toast = .init()
         bind()
     }
     
@@ -86,10 +87,7 @@ final class RegisterViewModel {
             self.goToEmailVerification(for: email)
             print("✅ Signup success:", response)
         } catch {
-            self.toast = .init(
-                text: error.localizedDescription,
-                type: .error)
-            self.toast?.isShowing = true
+            showToast(message: error.localizedDescription, type: .error)
         }
         isLoading = false
     }
@@ -110,10 +108,7 @@ final class RegisterViewModel {
             case .userNotFound:
                 self.goToEmailVerification(for: email)
             default:
-                self.toast = .init(
-                    text: error.localizedDescription,
-                    type: .error)
-                self.toast?.isShowing = true
+                showToast(message: error.localizedDescription, type: .error)
                 break
             }
         }
@@ -135,6 +130,19 @@ final class RegisterViewModel {
                 await self.signin()
             }
         })
+    }
+    
+    private func showToast(message: String, type: ToastType) {
+        toast.set(text: message, type: type)
+        toast.isShowing = true
+
+        Task {
+            try? await Task.sleep(nanoseconds: 2_000_000_000)
+
+            await MainActor.run {
+                self.toast.isShowing = false
+            }
+        }
     }
 }
 

@@ -21,7 +21,7 @@ final class ForgotPasswordViewModel {
     init(forgotPasswordUseCase: ForgotPasswordUseCase) {
         emailField = ForgotPasswordUIFactory.getEmailField
         sendButton = ForgotPasswordUIFactory.getSendLinkButton
-        toast = ForgotPasswordUIFactory.getToast
+        toast = .init()
         self.forgotPasswordUseCase = forgotPasswordUseCase
         bind()
     }
@@ -42,14 +42,23 @@ final class ForgotPasswordViewModel {
         do {
             let email = emailField.body.model.text.lowercased()
             let _ = try await forgotPasswordUseCase.requestReset(for: email)
-            self.toast.isShowing = true
-            print("✅ reset password success:")
+            showToast(message: "Reset link sent, check your email.", type: .success)
         } catch {
-            self.toast = .init(text: error.localizedDescription, type: .error)
-            self.toast.isShowing = true
-
-            print("❌ reset password failed:", error)
+            showToast(message: error.localizedDescription, type: .error)
         }
         isLoading = false 
+    }
+    
+    private func showToast(message: String, type: ToastType) {
+        toast.set(text: message, type: type)
+        toast.isShowing = true
+
+        Task {
+            try? await Task.sleep(nanoseconds: 2_000_000_000)
+
+            await MainActor.run {
+                self.toast.isShowing = false
+            }
+        }
     }
 }

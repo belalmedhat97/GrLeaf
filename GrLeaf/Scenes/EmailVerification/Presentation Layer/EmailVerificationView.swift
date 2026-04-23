@@ -31,9 +31,12 @@ struct EmailVerificationView: View {
                     Atoms.Buttons.primary(viewModel.sendButton)
                 }
                 .padding(.bottom)
-            }.toast(viewModel.toast ?? EmailVerificationViewUIFactory.buildToast(message: "", type: .error))
+            }
             .padding(.all, Tokens.Layout.size(.twentyFour))
-        }.onChange(of: scenePhase) { _, newPhase in
+        }
+        .toast(viewModel.toast)
+        .loader(viewModel.isLoading)
+        .onChange(of: scenePhase) { _, newPhase in
             viewModel.handleScenePhase(newPhase)
         }
     }

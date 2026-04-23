@@ -14,7 +14,12 @@ public class BasicToastModel {
     var type: ToastType
     public var isShowing: Bool = false
 
-    public init(text: String, type: ToastType) {
+    public init(text: String = "", type: ToastType = .success) {
+        self.text = text
+        self.type = type
+    }
+    
+    public func set(text: String, type: ToastType) {
         self.text = text
         self.type = type
     }

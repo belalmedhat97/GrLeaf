@@ -38,12 +38,6 @@ struct BasicToast: View {
             .transition(.move(edge: .bottom).combined(with: .opacity))
             .onAppear {
                 triggerHaptic()
-
-                DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
-                    withAnimation {
-                        model.isShowing = false
-                    }
-                }
             }
         }
     }

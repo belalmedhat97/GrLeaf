@@ -30,6 +30,7 @@ struct BasicHeader: View {
             Atoms.Labels.primary(model.secondarylabelModel)
                 .multilineTextAlignment(model.secondaryLabelAlignment.textAlignment)
                 .frame(maxWidth: .infinity, alignment: model.secondaryLabelAlignment.horizontalAlignment)
+                .fixedSize(horizontal: false, vertical: true)
         }
     }
 }

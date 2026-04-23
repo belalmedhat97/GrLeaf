@@ -20,8 +20,9 @@ final class EmailVerificationViewModel {
     let sendButton: BasicButtonModel
     @ObservationIgnored
     let openEmailButton: BasicButtonModel
-    var toast: BasicToastModel?
+    var toast: BasicToastModel
     var coordinator: AuthCoordinator
+    var isLoading: Bool = false
 
     private var resendTask: Task<Void, Never>? // Using "private var task"
     private var checkTask: Task<Void, Never>? // Using "private var task"
@@ -34,6 +35,7 @@ final class EmailVerificationViewModel {
         self.emailVerificationUseCase = emailVerificationUseCase
         sendButton = EmailVerificationViewUIFactory.getEmailButton(.sendEmail)
         openEmailButton = EmailVerificationViewUIFactory.getEmailButton(.openEmailApp)
+        toast = .init()
         self.bind()
     }
     
@@ -56,19 +58,17 @@ final class EmailVerificationViewModel {
     }
     
     private func resendVerification() {
+        isLoading = true
         resendTask?.cancel()
         resendTask = Task {
             do {
                 let _ = try await emailVerificationUseCase.requestVerification(for: email)
-                self.toast = EmailVerificationViewUIFactory.buildToast(message: "Reset link sent, check your email.", type: .success)
-                self.toast?.isShowing = true
+                showToast(message: "Reset link sent, check your email.", type: .success)
             } catch {
-                self.toast = EmailVerificationViewUIFactory.buildToast(message: error.localizedDescription, type: .error)
-                self.toast?.isShowing = true
+                showToast(message: error.localizedDescription, type: .error)
             }
+            isLoading = false
         }
-        
-        
     }
     
     func checkStatus() {
@@ -77,7 +77,7 @@ final class EmailVerificationViewModel {
             do {
                 let response = try await emailVerificationUseCase.checkStatus(for: email)
                 guard response.result.emailVerified else { return }
-                self.toast = EmailVerificationViewUIFactory.buildToast(message: "Your email was verified successfully", type: .success)
+                showToast(message: "Your email was verified successfully", type: .success)
                 self.coordinator.dismiss()
                 print("go to home screen")
             } catch {
@@ -121,4 +121,17 @@ final class EmailVerificationViewModel {
                 break
             }
         }
+    
+    private func showToast(message: String, type: ToastType) {
+        toast.set(text: message, type: type)
+        toast.isShowing = true
+
+        Task {
+            try? await Task.sleep(nanoseconds: 2_000_000_000)
+
+            await MainActor.run {
+                self.toast.isShowing = false
+            }
+        }
+    }
 }
