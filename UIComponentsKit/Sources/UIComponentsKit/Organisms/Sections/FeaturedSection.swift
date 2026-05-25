@@ -1,18 +1,18 @@
 //
-//  HomeView.swift
-//  GrLeaf
+//  SwiftUIView.swift
+//  UIComponentsKit
 //
-//  Created by belal medhat on 25/03/2026.
+//  Created by belal medhat on 25/05/2026.
 //
 
 import SwiftUI
 
-struct HomeView: View {
+struct FeaturedSection: View {
     var body: some View {
         Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
     }
 }
 
 #Preview {
-    HomeView()
+    FeaturedSection()
 }

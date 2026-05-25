@@ -690,36 +690,6 @@
             endingLineNumber = "39"
             landmarkName = "body"
             landmarkType = "24">
-            <Locations>
-               <Location
-                  uuid = "3BF6CD9E-4B31-48E0-A66D-E51D82C3C03D - 23403e3326391680"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "UIComponentsKit.BasicToast.body.getter : some"
-                  moduleName = "GrLeaf.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/belalmedhat/Desktop/GrLeaf/UIComponentsKit/Sources/UIComponentsKit/Atoms/Toasts/BasicToast.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "39"
-                  endingLineNumber = "39">
-               </Location>
-               <Location
-                  uuid = "3BF6CD9E-4B31-48E0-A66D-E51D82C3C03D - c1715d0a788b3f33"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "closure #2 () -&gt; () in UIComponentsKit.BasicToast.body.getter : some"
-                  moduleName = "GrLeaf.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/belalmedhat/Desktop/GrLeaf/UIComponentsKit/Sources/UIComponentsKit/Atoms/Toasts/BasicToast.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "39"
-                  endingLineNumber = "39">
-               </Location>
-            </Locations>
          </BreakpointContent>
       </BreakpointProxy>
    </Breakpoints>

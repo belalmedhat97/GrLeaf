@@ -31,6 +31,10 @@ public enum Atoms {
         @MainActor public static func rounded(_ model: RoundedImageModel) -> some View {
             return RoundedImage(model)
         }
+        
+        @MainActor public static func circular(_ model: CircularImageModel) -> some View {
+            return CircularImage(model)
+        }
     }
     
     public enum Textfields {
@@ -40,6 +44,10 @@ public enum Atoms {
         
         @MainActor public static func secure(_ model: BasicInputFieldModel) -> some View {
             return SecureInputField(model)
+        }
+        
+        @MainActor public static func search(_ model: SearchInputFieldModel) -> some View {
+            return SearchInputField(model)
         }
     }
     

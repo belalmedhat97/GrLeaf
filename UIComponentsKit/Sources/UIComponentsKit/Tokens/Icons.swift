@@ -30,6 +30,7 @@ extension Tokens {
                 public static let inbox = ImageResource.inboxGreen
                 public static let sentEmail = ImageResource.sendMailGreen
                 public static let error = ImageResource.xmarkOctagon
+                public static let filter = ImageResource.filtersGreen
 
             }
         }

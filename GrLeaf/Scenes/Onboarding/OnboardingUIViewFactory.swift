@@ -40,7 +40,7 @@ struct OnboardingUIViewFactory {
             ForgotPassword(.init(forgotPasswordUseCase: forgotPasswordUseCase))
             
         case .home:
-            HomeView()
+            FeedsView()
         }
     }
 

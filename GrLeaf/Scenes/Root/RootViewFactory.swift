@@ -47,7 +47,7 @@ struct RootViewFactory {
             let forgotPasswordUseCase = ForgotPasswordUseCaseImpl(forgotPasswordRepository: registerRepo)
             ForgotPassword(.init(forgotPasswordUseCase: forgotPasswordUseCase))
         case .home:
-            HomeView()
+            FeedsView()
         }
     }
 

@@ -7,8 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		57557FB62F6604D1000590B2 /* UIComponentsKit in Frameworks */ = {isa = PBXBuildFile; productRef = 57557FB52F6604D1000590B2 /* UIComponentsKit */; };
-		57557FB92F66050C000590B2 /* NetworkKit in Frameworks */ = {isa = PBXBuildFile; productRef = 57557FB82F66050C000590B2 /* NetworkKit */; };
+		574F2C642F9C1A780095F44B /* UIComponentsKit in Frameworks */ = {isa = PBXBuildFile; productRef = 57557FB52F6604D1000590B2 /* UIComponentsKit */; };
+		574F2C652F9C1A780095F44B /* NetworkKit in Frameworks */ = {isa = PBXBuildFile; productRef = 57557FB82F66050C000590B2 /* NetworkKit */; };
 		579C3F402F6EC669007D2C90 /* NetworkKit in Frameworks */ = {isa = PBXBuildFile; productRef = 57C2632E2F2198F00026618F /* NetworkKit */; };
 		579C3F412F6EC669007D2C90 /* UIComponentsKit in Frameworks */ = {isa = PBXBuildFile; productRef = 578209C92F6444AA0092E2B9 /* UIComponentsKit */; };
 /* End PBXBuildFile section */
@@ -74,10 +74,10 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				574F2C652F9C1A780095F44B /* NetworkKit in Frameworks */,
+				574F2C642F9C1A780095F44B /* UIComponentsKit in Frameworks */,
 				579C3F412F6EC669007D2C90 /* UIComponentsKit in Frameworks */,
 				579C3F402F6EC669007D2C90 /* NetworkKit in Frameworks */,
-				57557FB92F66050C000590B2 /* NetworkKit in Frameworks */,
-				57557FB62F6604D1000590B2 /* UIComponentsKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

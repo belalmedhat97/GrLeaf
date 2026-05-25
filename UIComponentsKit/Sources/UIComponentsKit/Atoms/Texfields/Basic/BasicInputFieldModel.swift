@@ -5,7 +5,7 @@
 //  Created by belal medhat on 06/01/2026.
 //
 
-import SwiftUI
+import Foundation
 
 @Observable
 public final class BasicInputFieldModel {

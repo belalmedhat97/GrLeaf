@@ -122,7 +122,7 @@ struct RegisterViewUIFactory {
             ForgotPassword(.init(forgotPasswordUseCase: forgotPasswordUseCase))
             
         case .home:
-            HomeView()
+            FeedsView()
         }
     }
 
