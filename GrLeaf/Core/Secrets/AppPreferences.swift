@@ -21,7 +21,6 @@ protocol AppPreferences {
 }
 
 // MARK: - Implementation
-@Observable
 final class UserDefaultsPreferences: AppPreferences {
     
     private let defaults: UserDefaults

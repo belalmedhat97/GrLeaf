@@ -9,8 +9,12 @@ import SwiftUI
 import UIComponentsKit
 struct OnboardingView: View {
     @Bindable private var viewModel: OnboardingViewModel
-    init(viewModel: OnboardingViewModel) {
+    private let factory: OnboardingUIViewFactory
+
+    init(_ viewModel: OnboardingViewModel,
+         factory: OnboardingUIViewFactory) {
         self.viewModel = viewModel
+        self.factory = factory
     }
     var body: some View {
         NavigationStack(path: $viewModel.coordinator.router.path) {
@@ -29,7 +33,9 @@ struct OnboardingView: View {
                             Spacer(minLength: Tokens.Layout.size(.twentyFour) + 2)
                             Atoms.Labels.primary(viewModel.secondarylabelModel)
                             Spacer(minLength: Tokens.Layout.size(.sixtyFour) - 4)
-                            Atoms.Buttons.primary(viewModel.buttonModel)
+                            Atoms.Buttons.primary(viewModel.buttonModel) {
+                                viewModel.handleButtonTap()
+                            }
                         }.padding(EdgeInsets(top: Tokens.Layout.size(.sixtyFour),
                                              leading: Tokens.Layout.size(.thirtyTwo),
                                              bottom: Tokens.Layout.size(.eighty),
@@ -40,10 +46,10 @@ struct OnboardingView: View {
                         height: content.size.height,
                         alignment: .top)
                 .navigationDestination(for: Screens.self) { screen in
-                    viewModel.factory.makeScreen(screen)
+                    factory.makeScreen(screen)
                 }
                 .fullScreenCover(item: $viewModel.coordinator.router.sheet) { sheet in
-                    viewModel.factory.makeSheet(sheet)
+                    factory.makeSheet(sheet)
                 }
             }.ignoresSafeArea()
                 
@@ -52,8 +58,5 @@ struct OnboardingView: View {
 }
 
 #Preview {
-    var router = AuthRouter()
-    var coordinator = AuthCoordinator(router: router)
-    OnboardingView(viewModel: OnboardingViewModel(coordinator: coordinator,
-                                                  factory: OnboardingUIViewFactory(authCoordinator: coordinator)))
+    OnboardingView(OnboardingViewModel(OnboardingDependenciesImpl(appState: AppState())), factory: OnboardingUIViewFactory(appContainer: AppContainer()))
 }

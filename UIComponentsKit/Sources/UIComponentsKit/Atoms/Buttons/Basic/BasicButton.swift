@@ -10,12 +10,15 @@ import Combine
 
 public struct BasicButton: View {
     private let model: BasicButtonModel
-    public init(_ model: BasicButtonModel) {
+    private var onTap: () -> Void
+    public init(_ model: BasicButtonModel,
+                _ onTap: @escaping () -> Void) {
         self.model = model
+        self.onTap = onTap
     }
     public var body: some View {
         Button {
-            model.onTap.send()
+            onTap()
         } label: {
             Text(model.title)
                 .frame(maxWidth: .infinity, minHeight: 60)
@@ -30,14 +33,8 @@ public struct BasicButton: View {
 #Preview {
     var cancellables = Set<AnyCancellable>()
     let model: BasicButtonModel = .init(title: "Get Started", style: .primary)
-    BasicButton(model)
+    BasicButton(model) {
+        print("got tapped")
+    }
         .padding(.horizontal, 30)
-        .onAppear {
-            model.onTap
-                .sink { _ in
-                    print("got tapped")
-                }
-                .store(in: &cancellables)
-        }
-    
 }

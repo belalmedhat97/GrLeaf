@@ -40,7 +40,7 @@ final class RootCoordinator {
             router.push(.onboarding)
         case .register:
             router.popToRoot()
-            router.push(.register)
+            router.push(.auth)
         case .forgotPassword:
             router.push(.forgotPassword)
         case .home:

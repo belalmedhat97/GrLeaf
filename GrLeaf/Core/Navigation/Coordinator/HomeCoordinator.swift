@@ -28,7 +28,7 @@ final class HomeCoordinator {
             router.push(.onboarding)
         case .explore:
             router.popToRoot()
-            router.push(.register)
+            router.push(.auth)
         case .scan:
             router.push(.forgotPassword)
         case .favorites:

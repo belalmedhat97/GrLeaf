@@ -8,8 +8,8 @@
 import SwiftUI
 public enum Atoms {
     public enum Buttons {
-        @MainActor public static func primary(_ model: BasicButtonModel) -> BasicButton {
-            return BasicButton(model)
+        @MainActor public static func primary(_ model: BasicButtonModel, _ onTap: @escaping () -> Void) -> BasicButton {
+            return BasicButton(model, onTap)
         }
         
         @MainActor public static func noBackground(_ model: NoBackgroundButtonModel) -> some View {

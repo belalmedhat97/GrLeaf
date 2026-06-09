@@ -7,7 +7,6 @@
 
 import Foundation
 import UIComponentsKit
-import Combine
 @Observable
 final class ForgotPasswordViewModel {
     var header: BasicHeaderModel { ForgotPasswordUIFactory.getViewHeader }
@@ -15,7 +14,6 @@ final class ForgotPasswordViewModel {
     var sendButton: BasicButtonModel
     var toast: BasicToastModel
     private let forgotPasswordUseCase: ForgotPasswordUseCase
-    private var cancellables = Set<AnyCancellable>()
     var isLoading: Bool = false
 
     init(forgotPasswordUseCase: ForgotPasswordUseCase) {
@@ -23,21 +21,10 @@ final class ForgotPasswordViewModel {
         sendButton = ForgotPasswordUIFactory.getSendLinkButton
         toast = .init()
         self.forgotPasswordUseCase = forgotPasswordUseCase
-        bind()
     }
-    private func bind() {
-        // 🔗 Connect child → parent
-        sendButton.onTap
-            .sink { [weak self] in
-                guard let self = self else { return }
-                Task {
-                    await self.requestPasswordReset()
-                }
-            }
-            .store(in: &cancellables)
-    }
+
     
-    private func requestPasswordReset() async {
+    func requestPasswordReset() async {
         isLoading = true
         do {
             let email = emailField.body.model.text.lowercased()

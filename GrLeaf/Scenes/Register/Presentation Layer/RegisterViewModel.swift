@@ -10,60 +10,53 @@ import Combine
 import SwiftUI
 @Observable
 final class RegisterViewModel {
+    enum RegisterOperation {
+        case signIn
+        case signUp
+    }
     var header: BasicHeaderModel { RegisterViewUIFactory.getViewHeader(segmentControls.selected) }
     var signInForm: SigninFormModel
     var signUpForm: SignupFormModel
     var segmentControls: SegmentControlModel<RegisterSegmentTypes> = SegmentControlModel(selected: .signIn)
     private var cancellables = Set<AnyCancellable>()
-    private let registerUseCase: RegisterUseCase
-    private let userSessionUseCase: CreateSessionUseCase
-    var coordinator: AuthCoordinator
-    private var appState: AppState
+    
     var isLoading: Bool = false
-    var factory: RegisterViewUIFactory
     var toast: BasicToastModel
+    private let dependencies: RegisterDependencies
+    var coordinator: AuthCoordinator
 
-    init(registerUseCase: RegisterUseCase,
-         userSessionUseCase: CreateSessionUseCase,
-         coordinator: AuthCoordinator,
-         factory: RegisterViewUIFactory,
-         appState: AppState) {
-        self.registerUseCase = registerUseCase
-        self.userSessionUseCase = userSessionUseCase
+    
+    init(_ dependecies: RegisterDependencies) {
+        self.dependencies = dependecies
+        self.coordinator = dependecies.authCoordinator
         self.signInForm = RegisterViewUIFactory.getSignInForm()
         self.signUpForm = RegisterViewUIFactory.getSignUpForm()
-        self.coordinator = coordinator
-        self.factory = factory
-        self.appState = appState
         self.toast = .init()
         bind()
     }
     
-    private func handleSignUpTap() {
+    func handleTap(for operation: RegisterOperation) {
         Task {
-            await signup()
-        }
-    }
-    
-    private func handleSignInTap() {
-        Task {
-            await signin()
+            switch operation {
+            case .signIn: await signup()
+            case .signUp: await signin()
+            }
         }
     }
     
     private func bind() {
-        // 🔗 Connect child → parent
-        signInForm.signButton.onTap
-            .sink { [weak self] in
-                self?.handleSignInTap()
-            }
-            .store(in: &cancellables)
+//        // 🔗 Connect child → parent
+//        signInForm.signButton.onTap
+//            .sink { [weak self] in
+//                self?.handleSignInTap()
+//            }
+//            .store(in: &cancellables)
         
-        signUpForm.signButton.onTap
-            .sink { [weak self] in
-                self?.handleSignUpTap()
-            }
-            .store(in: &cancellables)
+//        signUpForm.signButton.onTap
+//            .sink { [weak self] in
+//                self?.handleSignUpTap()
+//            }
+//            .store(in: &cancellables)
         
         signInForm.forgetButton.onTap
             .sink { [weak self] in
@@ -83,7 +76,7 @@ final class RegisterViewModel {
                                      email: email,
                                      password: password)
         do {
-            let response = try await registerUseCase.signUp(userInfo)
+            let response = try await dependencies.registerUseCase.signUp(userInfo)
             self.goToEmailVerification(for: email)
             print("✅ Signup success:", response)
         } catch {
@@ -98,9 +91,9 @@ final class RegisterViewModel {
         let password = signInForm.passwordField.body.model.text
         let userInfo = SignInRequest(email: email, password: password)
         do {
-            let response = try await registerUseCase.signIn(userInfo)
-            try userSessionUseCase.saveSession(for: response.sessionToken)
-            self.appState.isAuthenticated = true
+            let response = try await dependencies.registerUseCase.signIn(userInfo)
+            try dependencies.userSessionUseCase.saveSession(for: response.sessionToken)
+            self.dependencies.appState.isAuthenticated = true
             self.goToHome()
         } catch {
             let _ = ErrorMapper.map(error)
@@ -116,16 +109,16 @@ final class RegisterViewModel {
     }
     
     private func goToForgotPassword() {
-        coordinator.navigate(to: .forgotPassword)
+        dependencies.authCoordinator.navigate(to: .forgotPassword)
     }
     
     private func goToHome() {
-        coordinator.navigate(to: .home)
+        dependencies.authCoordinator.navigate(to: .home)
     }
     
     private func goToEmailVerification(for email: String) {
-        coordinator.presnt(screen: .emailVerification(email: email),
-                            onDismiss: { 
+        dependencies.authCoordinator.presnt(screen: .emailVerification(email: email),
+                            onDismiss: {
             Task {
                 await self.signin()
             }

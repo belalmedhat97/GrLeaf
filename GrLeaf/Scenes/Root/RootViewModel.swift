@@ -8,26 +8,21 @@
 import Foundation
 @Observable
 final class RootViewModel {
-    var factory: RootViewFactory
-    private let readSessionUseCase: ReadSessionUseCase
-    var preferences: AppPreferences = UserDefaultsPreferences()
+    private let dependencies: RootDependencies
     var appState: AppState
-    init(authCoordinator: AuthCoordinator,
-         homeCoordinator: HomeCoordinator,
-         readSessionUseCase: ReadSessionUseCase,
-         appState: AppState) {
-        self.factory = RootViewFactory(authCoordinator: authCoordinator, homeCoordinator: homeCoordinator, appState: appState)
-        self.readSessionUseCase = readSessionUseCase
-        self.appState = appState
+    init(_ dependecies: RootDependencies) {
+        self.dependencies = dependecies
+        self.appState = dependecies.appState
         getRoot()
     }
     
     func getRoot() {
+        self.appState.isOnboarded = dependencies.preferences.isOnboarded ? true : false
             do {
-                let _ = try readSessionUseCase.get()
-                appState.isAuthenticated = true
+                let _ = try dependencies.readSessionUseCase.get()
+                self.appState.isAuthenticated = true
             } catch {
-                appState.isOnboarded = preferences.isOnboarded ? true : false
+                self.appState.isAuthenticated = false
             }
         }
 }

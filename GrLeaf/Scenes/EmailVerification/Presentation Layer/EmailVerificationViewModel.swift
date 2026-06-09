@@ -6,7 +6,6 @@
 //
 
 import UIComponentsKit
-import Combine
 import Foundation
 import UIKit
 import SwiftUI
@@ -17,7 +16,7 @@ final class EmailVerificationViewModel {
     @ObservationIgnored
     let emailVerificationUseCase: EmailVerificationUseCase
     @ObservationIgnored
-    let sendButton: BasicButtonModel
+    let resendButton: BasicButtonModel
     @ObservationIgnored
     let openEmailButton: BasicButtonModel
     var toast: BasicToastModel
@@ -27,37 +26,17 @@ final class EmailVerificationViewModel {
     private var resendTask: Task<Void, Never>? // Using "private var task"
     private var checkTask: Task<Void, Never>? // Using "private var task"
     
-    private var cancellables = Set<AnyCancellable>()
     
     init(coordinator: AuthCoordinator, emailVerificationUseCase: EmailVerificationUseCase, email: String) {
         self.coordinator = coordinator
         self.email = email
         self.emailVerificationUseCase = emailVerificationUseCase
-        sendButton = EmailVerificationViewUIFactory.getEmailButton(.sendEmail)
+        resendButton = EmailVerificationViewUIFactory.getEmailButton(.sendEmail)
         openEmailButton = EmailVerificationViewUIFactory.getEmailButton(.openEmailApp)
         toast = .init()
-        self.bind()
     }
     
-    private func bind() {
-        // 🔗 Connect child → parent
-        sendButton.onTap
-            .sink { [weak self] in
-                guard let self = self else { return }
-                self.resendVerification()
-            }
-            .store(in: &cancellables)
-        
-        // 🔗 Connect child → parent
-        openEmailButton.onTap
-            .sink { [weak self] in
-                guard let self = self else { return }
-                self.openEmailApp()
-            }
-            .store(in: &cancellables)
-    }
-    
-    private func resendVerification() {
+    func resendVerification() {
         isLoading = true
         resendTask?.cancel()
         resendTask = Task {
@@ -88,7 +67,7 @@ final class EmailVerificationViewModel {
     }
     
     
-    private func openEmailApp() {
+    func openEmailApp() {
         if let url = URL(string: "message://") {
             if UIApplication.shared.canOpenURL(url) {
                 UIApplication.shared.open(url)

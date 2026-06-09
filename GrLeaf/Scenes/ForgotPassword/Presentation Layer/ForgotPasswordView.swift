@@ -19,7 +19,11 @@ struct ForgotPassword: View {
                 .padding(.bottom, Tokens.Layout.padding(.thirtyTwo))
             VStack(spacing: Tokens.Layout.padding(.thirtyTwo)) {
                 Molecules.FormInput.primary(viewModel.emailField)
-                Atoms.Buttons.primary(viewModel.sendButton)
+                Atoms.Buttons.primary(viewModel.sendButton) {
+                    Task {
+                        await viewModel.requestPasswordReset()
+                    }
+                }
             }.padding(.top, Tokens.Layout.padding(.thirtyTwo))
             Spacer()
         }

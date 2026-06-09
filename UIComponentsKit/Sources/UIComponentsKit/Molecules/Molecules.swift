@@ -30,5 +30,11 @@ public enum Molecules {
             return InfoList(model)
         }
     }
+    
+    public enum Cards {
+        @MainActor public static func featured(_ model: FeaturedCardModel) -> some View {
+            return FeaturedCard(model)
+        }
+    }
 
 }

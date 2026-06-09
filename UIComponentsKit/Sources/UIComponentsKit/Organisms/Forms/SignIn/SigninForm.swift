@@ -9,8 +9,10 @@ import SwiftUI
 
 struct SigninForm: View {
     @Bindable private var model: SigninFormModel
-    init(_ model: SigninFormModel) {
+    private var onTapSign: () -> Void
+    init(_ model: SigninFormModel, onTapSign: @escaping () -> Void) {
         self.model = model
+        self.onTapSign = onTapSign
     }
     var body: some View {
         VStack(spacing: Tokens.Layout.size(.twenty)) {
@@ -20,7 +22,7 @@ struct SigninForm: View {
                 Spacer()
                 Atoms.Buttons.noBackground(model.forgetButton)
             }.padding(.top, Tokens.Layout.size(.twelve))
-            Atoms.Buttons.primary(model.signButton)
+            Atoms.Buttons.primary(model.signButton) { onTapSign() }
                 .padding(.top, Tokens.Layout.size(.thirtyTwo))
             Spacer()
         }
@@ -47,6 +49,7 @@ struct SigninForm: View {
     SigninForm(.init(emailField: emailField,
                      passwordField: passwordField,
                      forgetButton: forgetButton,
-                     signButton: signButton))
+                     signButton: signButton),
+               onTapSign: {})
 }
 

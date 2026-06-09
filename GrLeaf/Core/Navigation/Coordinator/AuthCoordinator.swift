@@ -13,8 +13,6 @@ enum AuthRoutes: Hashable {
     case home
 }
 
-@MainActor
-@Observable
 final class AuthCoordinator {
     var router: AuthRouter
     init(router: AuthRouter) {
@@ -26,7 +24,7 @@ final class AuthCoordinator {
         case .onboarding:
             router.push(.onboarding)
         case .register:
-            router.push(.register)
+            router.push(.auth)
         case .forgotPassword:
             router.push(.forgotPassword)
         case .home:

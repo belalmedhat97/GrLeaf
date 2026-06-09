@@ -9,15 +9,17 @@ import SwiftUI
 
 struct SignupForm: View {
     private let model: SignupFormModel
-    init(_ model: SignupFormModel) {
+    private var onTapSign: () -> Void
+    init(_ model: SignupFormModel, onTapSign: @escaping () -> Void) {
         self.model = model
+        self.onTapSign = onTapSign
     }
     var body: some View {
         VStack(spacing: Tokens.Layout.size(.twenty)) {
             Molecules.FormInput.primary(model.nameField)
             Molecules.FormInput.primary(model.emailField)
             Molecules.FormInput.primary(model.passwordField)
-            Atoms.Buttons.primary(model.signButton)
+            Atoms.Buttons.primary(model.signButton) { onTapSign() }
                 .padding(.top, Tokens.Layout.padding(.thirtyTwo))
             Spacer()
         }
@@ -49,5 +51,6 @@ struct SignupForm: View {
     SignupForm(.init(nameField: nameField,
                      emailField: emailField,
                      passwordField: passwordField,
-                     signButton: signButton))
+                     signButton: signButton),
+               onTapSign: {})
 }

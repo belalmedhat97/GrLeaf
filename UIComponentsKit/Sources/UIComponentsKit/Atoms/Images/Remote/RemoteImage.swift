@@ -23,7 +23,7 @@ struct RemoteImage: View {
             case .success(let image):
                 image
                     .resizable()
-                    .scaledToFit()
+                    .scaledToFill()
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             case .failure:
                 Image(systemName: "photo.fill")
@@ -31,6 +31,7 @@ struct RemoteImage: View {
                     .scaledToFit()
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .foregroundColor(.gray)
+                    .padding(20)
             @unknown default:
                 EmptyView()
             }

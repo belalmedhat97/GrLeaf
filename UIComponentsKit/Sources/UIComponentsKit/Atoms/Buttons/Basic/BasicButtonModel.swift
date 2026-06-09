@@ -6,11 +6,9 @@
 //
 
 import SwiftUI
-import Combine
 public final class BasicButtonModel {
     let title: String
     let style: ButtonStyles
-    public let onTap = PassthroughSubject<Void, Never>()
     public init(title: String,
                 style: ButtonStyles) {
         self.title = title

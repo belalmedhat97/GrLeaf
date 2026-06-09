@@ -16,6 +16,8 @@ struct FeaturedCard: View {
         GeometryReader { innerSpace in
             ZStack(alignment: .bottom) {
                 RemoteImage(.init(url: model.iconUrl))
+                    .frame(width: innerSpace.size.width,
+                            height: innerSpace.size.height)
                 .zIndex(0)
                 VStack() {
                     BasicLabel(.init(text: model.title,
@@ -46,4 +48,5 @@ struct FeaturedCard: View {
 #Preview {
     FeaturedCard(.init(iconUrl: URL(string: "https://gravatar.com/avatar/230a8a612ced284312914275ba00eb15?s=400&d=robohash&r=x")!,
                        title: "Monstera Deliciosa"))
+    .frame(width: 200, height: 300, alignment: .center)
 }

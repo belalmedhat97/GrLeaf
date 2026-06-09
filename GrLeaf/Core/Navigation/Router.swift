@@ -37,7 +37,7 @@ protocol AppRouter {
 }
 
 enum Screens: Hashable {
-    case register
+    case auth
     case onboarding
     case forgotPassword
     case home

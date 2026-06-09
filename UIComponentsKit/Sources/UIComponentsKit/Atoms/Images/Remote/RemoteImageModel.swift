@@ -8,10 +8,10 @@
 import Foundation
 import SwiftUI
 public final class RemoteImageModel {
-    let url: URL
+    let url: URL?
     let size: CGSize
 
-    public init(url: URL, size: CGSize = .zero) {
+    public init(url: URL?, size: CGSize = .zero) {
         self.url = url
         self.size = size
     }

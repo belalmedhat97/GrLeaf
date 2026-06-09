@@ -9,17 +9,30 @@ import SwiftUI
 import NetworkKit
 @main
 struct GrLeafApp: App {
-    private var authCoordinator = AuthCoordinator(router: AuthRouter())
-    private var homeCoordinator = HomeCoordinator(router: HomeRouter())
-    @State var appState = AppState()
+    @State var appContainer = AppContainer()
     var body: some Scene {
         WindowGroup {
-            let repo1 = AuthManagerRepositoryImpl(manager: SessionManagerImpl(tokenManager: SecretsManagerImpl(key: .userToken)))
-            let readSessionUseCase = ReadSessionUseCaseImpl(authManagerRepository: repo1)
-            RootView(viewModel: .init(authCoordinator: authCoordinator,
-                                      homeCoordinator: homeCoordinator,
-                                      readSessionUseCase: readSessionUseCase,
-                                      appState: appState))
+            RootView(.init(RootDependenciesImpl(appState: appContainer.appState)),
+                     factory: RootViewFactory(appContainer: appContainer))
         }
     }
+}
+
+final class AppContainer: AppDependencies {
+    let appState = AppState()
+    let authCoordinator: AuthCoordinator
+    let homeCoordinator: HomeCoordinator
+    let client: NetworkClient
+
+    init() {
+        self.authCoordinator = AuthCoordinator(router: AuthRouter())
+        self.homeCoordinator = HomeCoordinator(router: HomeRouter())
+        self.client = ApiClient()
+    }
+}
+protocol AppDependencies {
+    var appState: AppState { get }
+    var authCoordinator: AuthCoordinator { get }
+    var homeCoordinator: HomeCoordinator { get }
+    var client: NetworkClient { get }
 }

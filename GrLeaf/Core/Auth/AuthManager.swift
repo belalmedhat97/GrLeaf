@@ -16,11 +16,11 @@ final class SessionManagerImpl: SessionManager {
     private let tokenManager: SecretsManager
     init(tokenManager: SecretsManager) {
         self.tokenManager = tokenManager
-        do {
-            try self.invalidate()
-        } catch {
-            print(error)
-        }
+//        do {
+//            try self.invalidate()
+//        } catch {
+//            print(error)
+//        }
     }
     
     func save(for token: String) throws {

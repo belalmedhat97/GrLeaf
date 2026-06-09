@@ -6,11 +6,11 @@
 //
 
 import Foundation
-public final class FeaturedCardModel {
-    let iconUrl: URL
+public struct FeaturedCardModel: Hashable {    
+    let iconUrl: URL?
     let title: String
 
-    public init(iconUrl: URL, title: String) {
+    public init(iconUrl: URL?, title: String) {
         self.iconUrl = iconUrl
         self.title = title
     }

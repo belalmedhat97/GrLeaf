@@ -7,7 +7,6 @@
 
 import UIComponentsKit
 import SwiftUI
-import Combine
 @Observable
 final class OnboardingViewModel {
     var buttonModel: BasicButtonModel
@@ -16,11 +15,14 @@ final class OnboardingViewModel {
     var primarylabelModel: BasicLabelModel
     var secondarylabelModel: BasicLabelModel
     var coordinator: AuthCoordinator
-    var factory: OnboardingUIViewFactory
-    var preferences: AppPreferences = UserDefaultsPreferences()
-    private var cancellables = Set<AnyCancellable>()
+
+    private var dependencies: OnboardingDependencies
     
-    init(coordinator: AuthCoordinator, factory: OnboardingUIViewFactory) {
+    init(_ dependecnies: OnboardingDependencies) {
+        self.dependencies = dependecnies
+        self.coordinator = dependecnies.authCoordinator
+        
+        
         buttonModel = BasicButtonModel(title: "Get Started", style: .primary)
         
         roundedImageModel = .init(image: Tokens.Icons.Leafs.green,
@@ -41,25 +43,10 @@ final class OnboardingViewModel {
         secondarylabelModel = .init(text: "Identify, track, and care for your plants with confidence. Let's grow together.",
                                     style: .secondary,
                                     isMultiline: true)
-        self.coordinator = coordinator
-        self.factory = factory
-        bind()
-        
-
     }
     
-    private func handleButtonTap() {
-        print("✅ Parent ViewModel notified")
-        self.preferences.isOnboarded = true
-        self.coordinator.navigate(to: .register)
-    }
-    
-    private func bind() {
-        // 🔗 Connect child → parent
-        buttonModel.onTap
-            .sink { [weak self] in
-                self?.handleButtonTap()
-            }
-            .store(in: &cancellables)
+    func handleButtonTap() {
+        self.dependencies.preferences.isOnboarded = true
+        self.dependencies.appState.isOnboarded = true
     }
 }

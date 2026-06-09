@@ -27,8 +27,12 @@ struct EmailVerificationView: View {
                     .background(RoundedRectangle(cornerRadius: Tokens.Layout.radius(.sixteen))
                         .stroke(Color(Tokens.Colors.Borders.lightGray), lineWidth: 1))
                 VStack(spacing: Tokens.Layout.size(.twelve)) {
-                    Atoms.Buttons.primary(viewModel.openEmailButton)
-                    Atoms.Buttons.primary(viewModel.sendButton)
+                    Atoms.Buttons.primary(viewModel.openEmailButton) {
+                        viewModel.openEmailApp()
+                    }
+                    Atoms.Buttons.primary(viewModel.resendButton) {
+                        viewModel.resendVerification()
+                    }
                 }
                 .padding(.bottom)
             }

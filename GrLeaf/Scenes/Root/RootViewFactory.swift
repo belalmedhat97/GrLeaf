@@ -9,60 +9,27 @@ import SwiftUI
 import NetworkKit
 @MainActor
 struct RootViewFactory {
-    let authCoordinator: AuthCoordinator
-    let homeCoordinator: HomeCoordinator
-    var appState: AppState
-
-    init(authCoordinator: AuthCoordinator,
-         homeCoordinator: HomeCoordinator,
-         appState: AppState) {
-        self.authCoordinator = authCoordinator
-        self.homeCoordinator = homeCoordinator
-        self.appState = appState
+    
+    private let appContainer: AppContainer
+    init(appContainer: AppContainer) {
+        self.appContainer = appContainer
     }
+    
     @ViewBuilder
-    func makeScreen(_ screen: Screens) -> some View {
+    func makeScreen(_ screen: AppState.AppFlow) -> some View {
         switch screen {
-        case .register:
-            let nc = ApiClient()
-            let rm = RequestManager(client: nc)
-            let repo = RegisterRepositoryImpl(provider: rm)
-            let repo1 = AuthManagerRepositoryImpl(manager: SessionManagerImpl(tokenManager: SecretsManagerImpl(key: .userToken)))
-            let useCase = RegisterUseCaseImpl(registerRepository: repo)
-            let useSessionCase = CreateSessionUseCaseImpl(authManagerRepository: repo1)
-            RegisterView(.init(registerUseCase: useCase,
-                               userSessionUseCase: useSessionCase,
-                               coordinator: authCoordinator,
-                               factory: RegisterViewUIFactory(authCoordinator: AuthCoordinator(router: AuthRouter())),
-                               appState: appState))
-
+        case .auth:
+            RegisterView(.init(RegisterDependenciesImpl(appContainer: appContainer)),
+                         factory: RegisterViewUIFactory(appContainer: appContainer))
         case .onboarding:
-            OnboardingView(viewModel: OnboardingViewModel(coordinator: authCoordinator,
-                                                          factory: OnboardingUIViewFactory(authCoordinator: authCoordinator)))
-            
-        case .forgotPassword:
-            let client = ApiClient()
-            let networkManager = RequestManager(client: client)
-            let registerRepo = ForgotPasswordRepositoryImpl(provider: networkManager)
-            let forgotPasswordUseCase = ForgotPasswordUseCaseImpl(forgotPasswordRepository: registerRepo)
-            ForgotPassword(.init(forgotPasswordUseCase: forgotPasswordUseCase))
+            OnboardingView(.init(OnboardingDependenciesImpl(appState: appContainer.appState)),
+                           factory: OnboardingUIViewFactory(appContainer: appContainer))
         case .home:
-            FeedsView()
-        }
-    }
-
-    @ViewBuilder
-    func makeSheet(_ sheet: Sheets) -> some View {
-        switch sheet {
-        case .emailVerification(let email):
             let client = ApiClient()
-            let networkManager = RequestManager(client: client)
-            let repository = EmailVerificationRepositoryImpl(provider: networkManager)
-            let verificationUseCase = EmailVerificationUseCaseImpl(repository: repository)
-            let viewModel = EmailVerificationViewModel(coordinator: authCoordinator,
-                                                       emailVerificationUseCase: verificationUseCase,
-                                                       email: email)
-            EmailVerificationView(viewModel)
+            let networkProvider = RequestManager(client: client)
+            let plantsFeedRepository = PlantsFeedRepositoryImpl(provider: networkProvider)
+            let plantsFeedUseCase = PlantsFeedUseCaseImpl(plantsFeedRepository: plantsFeedRepository)
+            FeedsView(.init(plantsFeedsUseCase: plantsFeedUseCase))
         }
     }
 }
