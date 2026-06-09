@@ -41,7 +41,7 @@ struct RegisterView: View {
                 .fullScreenCover(item: $viewModel.coordinator.router.sheet) { sheet in
                     factory.makeSheet(sheet)
                 }
-                .toast(viewModel.toast)
+                .toast(ToastManager.shared.toast)
                 .loader(viewModel.isLoading)
         }
         

@@ -7,7 +7,8 @@
 
 import SwiftUI
 @Observable
-public class BasicToastModel {
+public class BasicToastModel: Identifiable {
+    public let id = UUID()
     @ObservationIgnored
     var text: String
     @ObservationIgnored
@@ -25,39 +26,4 @@ public class BasicToastModel {
     }
 }
 
-public enum ToastType {
-    case success
-    case error
-    case info
 
-    var icon: ImageResource {
-        switch self {
-        case .success: return .checkmarkCircleFill // replace with your assets
-        case .error: return .xmarkOctagon
-        case .info: return .inboxGreen
-        }
-    }
-
-    var fontColor: Color {
-        switch self {
-        case .success, .info: return .white
-        case .error: return .red
-        }
-    }
-    
-    var iconColor: Color {
-        switch self {
-        case .success: return .green
-        case .info: return .yellow
-        case .error: return .red
-        }
-    }
-
-    var haptic: UINotificationFeedbackGenerator.FeedbackType {
-        switch self {
-        case .success: return .success
-        case .error: return .error
-        case .info: return .warning
-        }
-    }
-}

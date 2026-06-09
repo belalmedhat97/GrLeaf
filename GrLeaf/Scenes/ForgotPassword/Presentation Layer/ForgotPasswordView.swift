@@ -7,7 +7,6 @@
 
 import SwiftUI
 import UIComponentsKit
-import NetworkKit
 struct ForgotPassword: View {
     @Bindable private var viewModel: ForgotPasswordViewModel
     init(_ viewModel: ForgotPasswordViewModel) {
@@ -28,16 +27,13 @@ struct ForgotPassword: View {
             Spacer()
         }
         .padding(Tokens.Layout.padding(.sixteen))
-        .toast(viewModel.toast)
+        .toast(ToastManager.shared.toast)
         .loader(viewModel.isLoading)
     }
 }
 
 #Preview {
-    let client = ApiClient()
-    let networkManager = RequestManager(client: client)
-    let registerRepo = ForgotPasswordRepositoryImpl(provider: networkManager)
-    let forgotPasswordUseCase = ForgotPasswordUseCaseImpl(forgotPasswordRepository: registerRepo)
-    let coordinator = Router()
-    ForgotPassword(ForgotPasswordViewModel(forgotPasswordUseCase: forgotPasswordUseCase))
+    let container = AppContainer()
+    let client = container.client
+    ForgotPassword(.init(ForgotPasswordDependenciesImpl(client: client)))
 }

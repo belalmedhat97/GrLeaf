@@ -38,7 +38,7 @@ struct EmailVerificationView: View {
             }
             .padding(.all, Tokens.Layout.size(.twentyFour))
         }
-        .toast(viewModel.toast)
+        .toast(ToastManager.shared.toast)
         .loader(viewModel.isLoading)
         .onChange(of: scenePhase) { _, newPhase in
             viewModel.handleScenePhase(newPhase)

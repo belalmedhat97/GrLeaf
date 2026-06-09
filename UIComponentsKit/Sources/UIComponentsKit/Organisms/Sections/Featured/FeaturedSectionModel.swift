@@ -9,7 +9,7 @@ import SwiftUI
 public final class FeaturedSectionModel<Item: Hashable> {
     let sectionTitle: String
     let buttonTitle: String?
-    let items: [Item]
+    public var items: [Item]
     let rows: [GridItem]
     let spacing: CGFloat
     public init(sectionTitle: String,

@@ -25,11 +25,7 @@ struct RootViewFactory {
             OnboardingView(.init(OnboardingDependenciesImpl(appState: appContainer.appState)),
                            factory: OnboardingUIViewFactory(appContainer: appContainer))
         case .home:
-            let client = ApiClient()
-            let networkProvider = RequestManager(client: client)
-            let plantsFeedRepository = PlantsFeedRepositoryImpl(provider: networkProvider)
-            let plantsFeedUseCase = PlantsFeedUseCaseImpl(plantsFeedRepository: plantsFeedRepository)
-            FeedsView(.init(plantsFeedsUseCase: plantsFeedUseCase))
+            FeedsView(.init(FeedsDependenciesImpl(client: appContainer.client)))
         }
     }
 }

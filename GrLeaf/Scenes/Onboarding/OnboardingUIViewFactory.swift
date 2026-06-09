@@ -23,18 +23,9 @@ struct OnboardingUIViewFactory {
             OnboardingView(.init(OnboardingDependenciesImpl(appState: appContainer.appState)),
                            factory: self)
         case .forgotPassword:
-            let client = ApiClient()
-            let networkManager = RequestManager(client: client)
-            let registerRepo = ForgotPasswordRepositoryImpl(provider: networkManager)
-            let forgotPasswordUseCase = ForgotPasswordUseCaseImpl(forgotPasswordRepository: registerRepo)
-            ForgotPassword(.init(forgotPasswordUseCase: forgotPasswordUseCase))
-            
+            ForgotPassword(.init(ForgotPasswordDependenciesImpl(client: appContainer.client)))
         case .home:
-            let client = ApiClient()
-            let networkManager = RequestManager(client: client)
-            let repo = PlantsFeedRepositoryImpl(provider: networkManager)
-            let useCase = PlantsFeedUseCaseImpl(plantsFeedRepository: repo)
-            FeedsView(.init(plantsFeedsUseCase: useCase))
+            FeedsView(.init(FeedsDependenciesImpl(client: appContainer.client)))
         }
     }
 

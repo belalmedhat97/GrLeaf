@@ -12,40 +12,31 @@ final class ForgotPasswordViewModel {
     var header: BasicHeaderModel { ForgotPasswordUIFactory.getViewHeader }
     var emailField: FormInputFieldModel
     var sendButton: BasicButtonModel
-    var toast: BasicToastModel
-    private let forgotPasswordUseCase: ForgotPasswordUseCase
     var isLoading: Bool = false
-
-    init(forgotPasswordUseCase: ForgotPasswordUseCase) {
+    private var resetTask: Task<Void, Never>? // Using "private var task"
+    private var dependencies: ForgotPasswordDependencies
+    init(_ dependencies: ForgotPasswordDependencies) {
         emailField = ForgotPasswordUIFactory.getEmailField
         sendButton = ForgotPasswordUIFactory.getSendLinkButton
-        toast = .init()
-        self.forgotPasswordUseCase = forgotPasswordUseCase
+        self.dependencies = dependencies
     }
 
-    
     func requestPasswordReset() async {
+        resetTask?.cancel()
         isLoading = true
-        do {
-            let email = emailField.body.model.text.lowercased()
-            let _ = try await forgotPasswordUseCase.requestReset(for: email)
-            showToast(message: "Reset link sent, check your email.", type: .success)
-        } catch {
-            showToast(message: error.localizedDescription, type: .error)
-        }
-        isLoading = false 
-    }
-    
-    private func showToast(message: String, type: ToastType) {
-        toast.set(text: message, type: type)
-        toast.isShowing = true
-
-        Task {
-            try? await Task.sleep(nanoseconds: 2_000_000_000)
-
-            await MainActor.run {
-                self.toast.isShowing = false
+        resetTask = Task {
+            do {
+                let email = emailField.body.model.text.lowercased()
+                let _ = try await dependencies.forgotPasswordUseCase.requestReset(for: email)
+                try Task.checkCancellation()
+                ToastManager.shared.show(message: "Reset link sent, check your email.", type: .success)
+            } catch {
+                ToastManager.shared.show(message: error.localizedDescription, type: .error)
             }
+            if !Task.isCancelled {
+                self.isLoading = false
+            }
+//            isLoading = false
         }
     }
 }
