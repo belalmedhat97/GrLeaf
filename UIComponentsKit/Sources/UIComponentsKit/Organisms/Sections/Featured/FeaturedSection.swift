@@ -56,5 +56,5 @@ struct FeaturedSection<Item: Hashable, Content: View>: View {
                            title: "Monstera Deliciosa"))
         .frame(width: 200, height: 300)
     }
-                    ,)
+                    )
 }

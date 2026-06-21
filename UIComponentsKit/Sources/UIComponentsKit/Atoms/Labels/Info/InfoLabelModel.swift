@@ -8,12 +8,12 @@
 import SwiftUI
 public struct InfoLabelModel: Identifiable {
     public var id = UUID()
-    let icon: RoundedImageModel
+    let icon: RoundedImageModel?
     let title: String
     let subtitle: String
     let titleStyle: LabelStyles
     let subtitleStyle: LabelStyles
-    public init(icon: RoundedImageModel, title: String, subtitle: String, titleStyle: LabelStyles, subtitleStyle: LabelStyles) {
+    public init(icon: RoundedImageModel? = nil, title: String, subtitle: String, titleStyle: LabelStyles, subtitleStyle: LabelStyles) {
         self.icon = icon
         self.title = title
         self.subtitle = subtitle

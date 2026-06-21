@@ -83,3 +83,9 @@ extension View {
         self.modifier(LoaderModifier(isLoading: isLoading))
     }
 }
+
+extension View {
+    public func skelton(_ isLoading: Bool) -> some View {
+        self.modifier(SkeltonModifier(isLoading: isLoading))
+    }
+}

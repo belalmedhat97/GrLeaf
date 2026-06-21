@@ -7,6 +7,12 @@
 
 import SwiftUI
 public enum Organisms {
+    public enum Cards {
+        @MainActor public static func info(_ model: PerDaySectionModel) -> some View {
+            PerDaySection(model)
+        }
+    }
+    
     public enum Forms {
         @MainActor public static func signIn(_ model: SigninFormModel, onTapSignIn: @escaping () -> Void) -> some View {
             return SigninForm(model, onTapSign: onTapSignIn)
@@ -24,5 +30,18 @@ public enum Organisms {
                 ) -> some View {
                     FeaturedSection(model, cell: cell)
                 }
+        
+        @MainActor public static func family<Item: Hashable, Content: View>(
+                    _ model: FamilySectionModel<Item>,
+                    @ViewBuilder cell: @escaping (Item) -> Content
+                ) -> some View {
+                    FamilySection(model, cell: cell)
+                }
+        
+        @MainActor public static func plant(_ model: PerDaySectionModel) -> some View {
+            PerDaySection(model)
+        }
+
+        
     }
 }

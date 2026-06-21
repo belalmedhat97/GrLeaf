@@ -15,7 +15,7 @@ struct FeaturedCard: View {
     var body: some View {
         GeometryReader { innerSpace in
             ZStack(alignment: .bottom) {
-                RemoteImage(.init(url: model.iconUrl))
+                RemoteImage(.init(url: model.iconUrl, placeholder: Image(systemName: "leaf")))
                     .frame(width: innerSpace.size.width,
                             height: innerSpace.size.height)
                 .zIndex(0)

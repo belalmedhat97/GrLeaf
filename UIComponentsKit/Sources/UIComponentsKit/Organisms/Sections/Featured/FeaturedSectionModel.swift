@@ -6,7 +6,7 @@
 //
 
 import SwiftUI
-public final class FeaturedSectionModel<Item: Hashable> {
+public struct FeaturedSectionModel<Item: Hashable> {
     let sectionTitle: String
     let buttonTitle: String?
     public var items: [Item]

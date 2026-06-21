@@ -19,10 +19,8 @@ struct HomeTabView: View {
                 FeedsView(.init(FeedsDependenciesImpl(client: container.client)))
 
             }
-            // You can use integers:
             Tab("Settings", systemImage: "gear") {
                 FeedsView(.init(FeedsDependenciesImpl(client: container.client)))
-
             }
         }
     }

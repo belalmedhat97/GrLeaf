@@ -32,7 +32,7 @@ extension Tokens {
             case .InterBoldItalic: "Inter-BoldItalic"
             case .InterExtraBold: "Inter-ExtraBold"
             case .InterExtraBoldItalic: "Inter-ExtraBoldItalic"
-            case .InterItalic: "Inte-Italic"
+            case .InterItalic: "Inter-Italic"
             case .InterBlackLight: "Inter-BlackLight"
             case .InterLightItalic: "Inter-LightItalic"
             case .InterMedium: "Inter-Medium"

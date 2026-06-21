@@ -17,5 +17,6 @@ struct Endpoints {
     static let verificationStatus = "/verificationStatus"
     static let verificationRequest = "/verificationEmailRequest"
     // MARK: - plants
-    static let plantsList = "/plants3123213123"
+    static let plantsList = "/plants"
+    static let families = "/families"
 }

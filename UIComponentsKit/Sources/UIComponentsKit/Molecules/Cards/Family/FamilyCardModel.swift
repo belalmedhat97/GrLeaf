@@ -1,0 +1,22 @@
+//
+//  FamilyCardModel.swift
+//  UIComponentsKit
+//
+//  Created by belal medhat on 11/06/2026.
+//
+
+import Foundation
+public struct FamilyCardModel: Hashable {
+    let id: Int
+    let name: String
+    let commonName: String?
+    let slug: String
+    let division: String?
+    public init(id: Int, name: String, commonName: String?, slug: String, division: String?) {
+        self.id = id
+        self.name = name
+        self.commonName = commonName
+        self.slug = slug
+        self.division = division
+    }
+}

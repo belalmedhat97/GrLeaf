@@ -13,14 +13,46 @@ struct FeedsView: View {
         self.viewModel = viewModel
     }
     var body: some View {
-        Organisms.Sections.featured(viewModel.featuredSection) { item in
-            Molecules.Cards.featured(item)
-                .frame(width: 200, height: 300)
+        ScrollView(.vertical, showsIndicators: false) {
+            LazyVStack(spacing: Tokens.Layout.size(.sixteen)) {
+                if let plant = viewModel.plantPerDaySection {
+                    Organisms.Sections.plant(plant)
+                        .frame(maxWidth: .infinity, minHeight: 200)
+                }
+                if let featured = viewModel.featuredSection {
+                    Organisms.Sections.featured(featured) { item in
+                        Molecules.Cards.featured(item)
+                            .frame(width: 200, height: 300)
+                    }
+                }
+                if let family = viewModel.familySection {
+                    Organisms.Sections.family(family) { item in
+                        Molecules.Cards.family(item)
+                            .frame(maxWidth: .infinity, minHeight: 200)
+                    }
+                }
+                if let family = viewModel.familySection {
+                    Organisms.Sections.family(family) { item in
+                        Molecules.Cards.family(item)
+                            .frame(maxWidth: .infinity, minHeight: 200)
+                    }
+                }
+                if let family = viewModel.familySection {
+                    Organisms.Sections.family(family) { item in
+                        Molecules.Cards.family(item)
+                            .frame(maxWidth: .infinity, minHeight: 200)
+                    }
+                }
+            }
+        }.padding(.top, Tokens.Layout.size(.sixteen))
+            .toast(ToastManager.shared.toast)
+
+        .refreshable {
+            await viewModel.loadFeeds()
         }
-        .loader(viewModel.isLoading)
-        .toast(ToastManager.shared.toast)
+        .skelton(viewModel.isLoading)
         .task {
-                await viewModel.loadFeed()
+            viewModel.loadFeedsIfNeeded()
         }
     }
 }

@@ -107,7 +107,7 @@ struct RegisterViewUIFactory {
         case .forgotPassword:
             ForgotPassword(.init(ForgotPasswordDependenciesImpl(client: appContainer.client)))
         case .home:
-            FeedsView(.init(FeedsDependenciesImpl(client: appContainer.client)))
+            HomeTabView()
         }
     }
 

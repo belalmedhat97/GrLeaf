@@ -7,23 +7,38 @@
 
 import Foundation
 import NetworkKit
-//struct SignUpRequest: Encodable {
-//    let displayName: String
-//    let username: String
-//    let email: String
-//    let password: String
-//}
-//struct SignInRequest: Encodable {
-//    let email: String
-//    let password: String
-//}
 protocol PlantsFeedProvider {
-    func getPlants() async throws -> PlantsFeedDTO
+    func getPlants(page: Int) async throws -> PlantsFeedDTO
+    func getFamilies(page: Int) async throws -> PlantsFamilyDTO
+    func getPlantDetails(by id: Int) async throws -> PlantDetailsDTO
 }
 extension RequestManager: PlantsFeedProvider {
-    func getPlants() async throws -> PlantsFeedDTO
+    
+    func getPlantDetails(by id: Int) async throws -> PlantDetailsDTO
     {
-        let response: APIResponse<PlantsFeedDTO> = try await perform(PlantsRoute.species)
+        let response: APIResponse<PlantDetailsDTO> = try await perform(PlantsRoute.plant(id))
+        switch response {
+        case .success(let dto):
+            return dto
+        case .failure(let error):
+            throw ErrorMapper.map(error)
+        }
+    }
+    
+    func getPlants(page: Int) async throws -> PlantsFeedDTO
+    {
+        let response: APIResponse<PlantsFeedDTO> = try await perform(PlantsRoute.species(page))
+        switch response {
+        case .success(let dto):
+            return dto
+        case .failure(let error):
+            throw ErrorMapper.map(error)
+        }
+    }
+    
+    func getFamilies(page: Int) async throws -> PlantsFamilyDTO
+    {
+        let response: APIResponse<PlantsFamilyDTO> = try await perform(PlantsRoute.families(page))
         switch response {
         case .success(let dto):
             return dto

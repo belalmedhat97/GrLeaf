@@ -90,6 +90,10 @@ public final class ApiClient: NetworkClient {
                 default:
                     throw NetworkError.unknown
                 }
+            } catch is CancellationError {
+                throw CancellationError()
+            } catch let error as URLError where error.code == .cancelled {
+                throw CancellationError()
             } catch {
                 logger.logError(error)
                 if attempt < retryPolicy.maxRetries {

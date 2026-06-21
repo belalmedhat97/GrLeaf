@@ -10,6 +10,8 @@ public enum LabelStyles {
     case primary
     case secondary
     // MARK: Body text
+    case headline3
+    case subtitle
     case body        // Standard paragraph text
     case caption     // Small auxiliary text
     
@@ -19,6 +21,10 @@ public enum LabelStyles {
             return Tokens.Colors.Texts.primary
         case .secondary, .caption:
             return Tokens.Colors.Texts.secondary
+        case .headline3:
+            return .white
+        case .subtitle:
+            return .white.opacity(0.9)
         }
     }
     
@@ -27,7 +33,10 @@ public enum LabelStyles {
         case .primary:
             return .setCustom(.InterBold,
                               size: Tokens.Layout.size(.thirtyTwo))
-        case .secondary, .body:
+        case .headline3:
+            return .setCustom(.InterBold,
+                              size: Tokens.Layout.size(.twentyFour) + 4)
+        case .secondary, .body, .subtitle:
             return .setCustom(.InterRegular,
                               size: Tokens.Layout.size(.sixteen))
         case .caption:

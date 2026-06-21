@@ -14,7 +14,9 @@ struct InfoLabel: View {
     
     var body: some View {
         HStack(alignment: .top, spacing: Tokens.Layout.size(.sixteen)) {
-            RoundedImage(model.icon)
+            if let icon = model.icon {
+                RoundedImage(icon)
+            }
             VStack(alignment: .leading, spacing: 4) {
                 BasicLabel(.init(text: model.title,
                                  style: model.titleStyle,

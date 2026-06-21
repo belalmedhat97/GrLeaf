@@ -10,9 +10,11 @@ import SwiftUI
 public final class RemoteImageModel {
     let url: URL?
     let size: CGSize
+    let placeholder: Image
 
-    public init(url: URL?, size: CGSize = .zero) {
+    public init(url: URL?, size: CGSize = .zero, placeholder: Image) {
         self.url = url
         self.size = size
+        self.placeholder = placeholder
     }
 }

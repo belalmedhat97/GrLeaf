@@ -14,32 +14,34 @@ struct RemoteImage: View {
         self.model = model
     }
     var body: some View {
-        
-        AsyncImage(url: model.url) { phase in
-            switch phase {
-            case .empty:
-                ProgressView()
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-            case .success(let image):
-                image
-                    .resizable()
-                    .scaledToFill()
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-            case .failure:
-                Image(systemName: "photo.fill")
-                    .resizable()
-                    .scaledToFit()
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .foregroundColor(.gray)
-                    .padding(20)
-            @unknown default:
-                EmptyView()
+        Group {
+            if let url = model.url {
+                AsyncImage(url: url) { phase in
+                    switch phase {
+                    case .success(let image):
+                        image
+                            .resizable()
+                            .scaledToFill()
+                    case .empty:
+                        ProgressView()
+                        
+                    default:
+                        model.placeholder
+                            .resizable()
+                            .scaledToFit()
+                            .padding(20)
+                    }
+                }
+            } else {
+                model.placeholder
             }
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 }
 
 #Preview {
-    RemoteImage(.init(url: URL(string: "https://gravatar.com/avatar/230a8a612ced284312914275ba00eb15?s=400&d=robohash&r=x")!,
-                          size: CGSize(width: 100, height: 100)))
+    RemoteImage(.init(url: URL(string: "https://gr12avatar.com/avatar/230a8a612ced284312914275ba00eb15?s=400&d=robohash&r=x")!,
+                      size: CGSize(width: 100, height: 100),
+                      placeholder: Image(systemName: "leaf")))
 }
