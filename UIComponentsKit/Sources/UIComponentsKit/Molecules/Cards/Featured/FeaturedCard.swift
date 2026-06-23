@@ -15,9 +15,19 @@ struct FeaturedCard: View {
     var body: some View {
         GeometryReader { innerSpace in
             ZStack(alignment: .bottom) {
-                RemoteImage(.init(url: model.iconUrl, placeholder: Image(systemName: "leaf")))
-                    .frame(width: innerSpace.size.width,
-                            height: innerSpace.size.height)
+                RemoteCachedImage(
+                    url: model.iconUrl!,
+                    content: { image in
+                        image
+                            .resizable()
+                            .scaledToFill()
+                    },
+                    placeholder: {
+                        Image(systemName: "leaf")
+                    }
+                )
+                .frame(width: innerSpace.size.width,
+                        height: innerSpace.size.height)
                 .zIndex(0)
                 VStack() {
                     BasicLabel(.init(text: model.title,
