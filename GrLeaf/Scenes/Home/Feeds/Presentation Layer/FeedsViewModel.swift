@@ -29,25 +29,39 @@ final class FeedsViewModel {
     private let dependencies: FeedsDependencies
     init(_ dependencies: FeedsDependencies) {
         self.dependencies = dependencies
-//        featuredSection = self.dependencies.featuredSection
-//        familySection = self.dependencies.familySection
-//        plantPerDaySection = self.dependencies.plantPerDaySection
+        //        featuredSection = self.dependencies.featuredSection
+        //        familySection = self.dependencies.familySection
+        //        plantPerDaySection = self.dependencies.plantPerDaySection
         
     }
     // MARK: - Public
     
     private func loadFeatured() async throws -> [FeaturedCardModel] {
-        let response = try await dependencies.plantsFeedsUseCase.getPlants(page: 1)
+        let weekOfYear = Calendar.current.component(.weekOfYear, from: Date())
+        let response = try await dependencies.plantsFeedsUseCase.getPlants(page: weekOfYear)
         let featuredPlantCards: [FeaturedCardModel] = response.plants.map { plant in
             let url = URL(string: plant.imageUrl)
-            return FeaturedCardModel(iconUrl: url, title: plant.commonName ?? "")
+            let title = plant.commonName
+            let scientificName = plant.scientificName
+            let family = plant.family
+            let genus = plant.genus
+            let year = plant.year
+            let rank = plant.rank
+            return FeaturedCardModel(iconUrl: url,
+                                     title: title ?? "",
+                                     scientificName: scientificName,
+                                     family: family,
+                                     genus: genus,
+                                     year: year,
+                                     rank: rank)
         }
         return featuredPlantCards
     }
     
     
     private func loadFamilies() async throws -> [FamilyCardModel] {
-        let response = try await dependencies.plantsFeedsUseCase.getFamilies(page: 1)
+        let specificPage = Int.random(in: 1...35)
+        let response = try await dependencies.plantsFeedsUseCase.getFamilies(page: specificPage)
         let familyCards: [FamilyCardModel] = response.data.map { family in
             return FamilyCardModel(id: family.id, name: family.name, commonName: family.commonName, slug: family.slug, division: family.divisionOrder?.name)
         }
@@ -60,14 +74,18 @@ final class FeedsViewModel {
             in: .year,
             for: Date()
         )
-
-        print(dayOfYear ?? 1)
         let response = try await dependencies.plantsFeedsUseCase.getPlantDetails(by: dayOfYear ?? 1)
         let plantDetails = response.plant
         let plantImage = URL(string: plantDetails.imageUrl ?? "")
+        var originPlaces: String = ""
+        if plantDetails.mainSpecies.distribution.native.count > 3 {
+            originPlaces = "\(plantDetails.mainSpecies.distribution.native.prefix(3).joined(separator: ", "))"
+        } else {
+            originPlaces = plantDetails.mainSpecies.distribution.native.joined(separator: ", ")
+        }
         let informaticList = [InformaticHeaderModel(label: "Family", value: plantDetails.family.name),
                               InformaticHeaderModel(label: "Genus", value: plantDetails.genus.name),
-                              InformaticHeaderModel(label: "Origin", value: plantDetails.mainSpecies.distribution.native.joined(separator: ", ")),
+                              InformaticHeaderModel(label: "Origin", value: originPlaces),
                               InformaticHeaderModel(label: "Edible", value: plantDetails.mainSpecies.edible.description)]
         let plantInformation = PlantInfoCardModel(id: 100,
                                                   imageUrl: plantImage,
@@ -82,34 +100,34 @@ final class FeedsViewModel {
         guard familySection == nil,
               featuredSection == nil,
               plantPerDaySection == nil else { return }
-
+        
         startLoadingFeeds()
     }
-
+    
     func loadFeeds() async {
         startLoadingFeeds()
         await feedTask?.value
     }
-
+    
     private func startLoadingFeeds() {
         guard feedTask == nil else { return }
-
+        
         feedTask = Task { [weak self] in
             guard let self else { return }
-
+            
             await MainActor.run {
                 self.isLoading = true
             }
-
+            
             await self.performLoadFeeds()
-
+            
             await MainActor.run {
                 self.isLoading = false
                 self.feedTask = nil
             }
         }
     }
-
+    
     private func performLoadFeeds() async {
         await withTaskGroup(of: FeedsResult.self) { group in
             group.addTask {
@@ -157,7 +175,7 @@ final class FeedsViewModel {
                         featuredSection = .init(sectionTitle: "Featured",
                                                 buttonTitle: "See All",
                                                 items: value,
-                                                rows: [GridItem(.fixed(150))],
+                                                rows: [GridItem(.fixed(500))],
                                                 spacing: 16)
                     }
                 case .plantPerDay(let value):

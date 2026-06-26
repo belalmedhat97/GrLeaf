@@ -33,17 +33,17 @@ struct FamilyCard: View {
                         .background(.white)
                         .clipShape(Capsule())
                 }
-            }.padding()
+            }.padding(32)
             .background(.green.opacity(0.1))
                 .clipShape(RoundedRectangle(
-                    cornerRadius: Tokens.Layout.radius(.eight)
+                    cornerRadius: Tokens.Layout.radius(.thirtyTwo)
                 ))
         }
-        .padding()
+        .padding(16)
         .background(.white)
         .clipShape(
             RoundedRectangle(
-                cornerRadius: Tokens.Layout.radius(.eight)
+                cornerRadius: Tokens.Layout.radius(.thirtyTwo)
             )
         )
         .shadow(

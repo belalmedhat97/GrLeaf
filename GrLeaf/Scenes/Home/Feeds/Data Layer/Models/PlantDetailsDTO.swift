@@ -33,7 +33,7 @@ struct PlantDetailsDataDTO: Decodable, Sendable {
     let familyCommonName: String?
     let genusId: Int?
     let observations: String?
-    let vegetable: Bool
+    let vegetable: Bool?
     let links: PlantDetailsLinksDTO
     let mainSpecies: PlantDetailsSpeciesDTO
     let genus: PlantDetailsGenusDTO
@@ -107,13 +107,13 @@ struct PlantDetailsSpeciesDTO: Decodable, Sendable {
     let familyCommonName: String?
     let genusId: Int?
     let observations: String?
-    let vegetable: Bool
+    let vegetable: Bool?
     let imageUrl: String?
     let genus: String?
     let family: String?
     let duration: String?
     let ediblePart: [String]?
-    let edible: Bool
+    let edible: Bool?
     let commonNames: [String: [String]]
     let distribution: PlantDetailsStringDistributionDTO
     let distributions: PlantDetailsCollectionDistributionDTO
@@ -161,10 +161,10 @@ struct PlantDetailsSpeciesDTO: Decodable, Sendable {
 }
 
 struct PlantDetailsStringDistributionDTO: Decodable, Sendable {
-    let native: [String]
+    let native: [String]?
 }
 struct PlantDetailsCollectionDistributionDTO: Decodable, Sendable {
-    let native: [PlantDetailsDistributionDTO]
+    let native: [PlantDetailsDistributionDTO]?
 }
 
 struct PlantDetailsDistributionDTO: Decodable, Sendable {
@@ -174,7 +174,7 @@ struct PlantDetailsDistributionDTO: Decodable, Sendable {
     let tdwgCode: String?
     let tdwgLevel: Int?
     let speciesCount: Int?
-    let links: PlantDetailsLinksDTO
+    let links: PlantDetailsLinksDTO?
 
     enum CodingKeys: String, CodingKey {
         case id
@@ -416,7 +416,7 @@ extension PlantDetailsDataDTO {
             familyCommonName: familyCommonName,
             genusId: genusId,
             observations: observations,
-            vegetable: vegetable,
+            vegetable: vegetable ?? false,
             links: links.toEntity(),
             mainSpecies: mainSpecies.toEntity(),
             genus: genus.toEntity(),
@@ -461,13 +461,13 @@ extension PlantDetailsSpeciesDTO {
             familyCommonName: familyCommonName,
             genusId: genusId,
             observations: observations,
-            vegetable: vegetable,
+            vegetable: vegetable ?? false,
             imageUrl: imageUrl,
             genus: genus,
             family: family,
             duration: duration,
             ediblePart: ediblePart,
-            edible: edible,
+            edible: edible ?? false,
             commonNames: commonNames,
             distribution: distribution.toEntity(),
             distributions: distributions.toEntity(),
@@ -485,12 +485,13 @@ extension PlantDetailsSpeciesDTO {
 
 extension PlantDetailsStringDistributionDTO {
     func toEntity() -> PlantDetailsStringDistributionEntity {
-        PlantDetailsStringDistributionEntity(native: native)
+        PlantDetailsStringDistributionEntity(native: native ?? ["no specific origin"])
     }
 }
 extension PlantDetailsCollectionDistributionDTO {
     func toEntity() -> PlantDetailsCollectionDistributionEntity {
-        PlantDetailsCollectionDistributionEntity(native: native.map({ $0.toEntity() }))
+        guard let distributions = native else { return PlantDetailsCollectionDistributionEntity.init(native: [.init(id: 0, name: "no specific origin", slug: "", tdwgCode: nil, tdwgLevel: nil, speciesCount: nil, links: nil)]) }
+        return PlantDetailsCollectionDistributionEntity(native: distributions.map({ $0.toEntity() }))
     }
 }
 extension PlantDetailsDistributionDTO {
@@ -502,7 +503,7 @@ extension PlantDetailsDistributionDTO {
             tdwgCode: tdwgCode,
             tdwgLevel: tdwgLevel,
             speciesCount: speciesCount,
-            links: links.toEntity()
+            links: links?.toEntity()
         )
     }
 }

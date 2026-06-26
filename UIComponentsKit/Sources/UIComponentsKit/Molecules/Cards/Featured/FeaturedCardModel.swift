@@ -6,12 +6,34 @@
 //
 
 import Foundation
-public struct FeaturedCardModel: Hashable {    
+public struct FeaturedCardModel: Hashable {
     let iconUrl: URL?
     let title: String
+    let scientificName: String?
 
-    public init(iconUrl: URL?, title: String) {
+    let family: String?
+    let genus: String?
+    let year: Int?
+    let rank: String?
+    let synonyms: [String]?
+
+    public init(
+        iconUrl: URL?,
+        title: String,
+        scientificName: String? = nil,
+        family: String? = nil,
+        genus: String? = nil,
+        year: Int? = nil,
+        rank: String? = nil,
+        synonyms: [String]? = nil
+    ) {
         self.iconUrl = iconUrl
         self.title = title
+        self.scientificName = scientificName
+        self.family = family
+        self.genus = genus
+        self.year = year
+        self.rank = rank
+        self.synonyms = synonyms
     }
 }

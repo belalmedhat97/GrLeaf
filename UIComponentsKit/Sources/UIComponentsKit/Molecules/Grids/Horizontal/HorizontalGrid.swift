@@ -36,10 +36,10 @@ struct HorizontalGrid<Item: Hashable, Cell: View>: View {
 
 #Preview {
     HorizontalGrid(items: Array(1...20),
-                   rows: [GridItem(.fixed(150))],
+                   rows: [GridItem(.fixed(450))],
                    spacing: 16) { item in
         FeaturedCard(.init(iconUrl: URL(string: "https://gravatar.com/avatar/230a8a612ced284312914275ba00eb15?s=400&d=robohash&r=x")!,
                            title: "Monstera Deliciosa"))
-        .frame(width: 200, height: 300)
+        .frame(width: 300, height: 420)
     }
 }

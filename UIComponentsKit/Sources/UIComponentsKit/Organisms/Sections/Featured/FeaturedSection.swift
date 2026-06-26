@@ -39,7 +39,7 @@ struct FeaturedSection<Item: Hashable, Content: View>: View {
                 spacing: model.spacing,
                 cell: cell
             )
-            .frame(height: 320)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
         
     }
@@ -54,7 +54,7 @@ struct FeaturedSection<Item: Hashable, Content: View>: View {
                     cell: { item in
         FeaturedCard(.init(iconUrl: URL(string: "https://gravatar.com/avatar/230a8a612ced284312914275ba00eb15?s=400&d=robohash&r=x")!,
                            title: "Monstera Deliciosa"))
-        .frame(width: 200, height: 300)
+        .frame(minWidth: 350, minHeight: 400, maxHeight: .infinity)
     }
                     )
 }

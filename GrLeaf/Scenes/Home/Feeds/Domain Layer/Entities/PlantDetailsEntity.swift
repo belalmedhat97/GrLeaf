@@ -96,7 +96,7 @@ struct PlantDetailsDistributionEntity: Sendable {
     let tdwgCode: String?
     let tdwgLevel: Int?
     let speciesCount: Int?
-    let links: PlantDetailsLinksEntity
+    let links: PlantDetailsLinksEntity?
 }
 
 struct PlantDetailsFlowerEntity: Sendable {

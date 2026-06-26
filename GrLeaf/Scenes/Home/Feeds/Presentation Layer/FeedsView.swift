@@ -22,19 +22,7 @@ struct FeedsView: View {
                 if let featured = viewModel.featuredSection {
                     Organisms.Sections.featured(featured) { item in
                         Molecules.Cards.featured(item)
-                            .frame(width: 200, height: 300)
-                    }
-                }
-                if let family = viewModel.familySection {
-                    Organisms.Sections.family(family) { item in
-                        Molecules.Cards.family(item)
-                            .frame(maxWidth: .infinity, minHeight: 200)
-                    }
-                }
-                if let family = viewModel.familySection {
-                    Organisms.Sections.family(family) { item in
-                        Molecules.Cards.family(item)
-                            .frame(maxWidth: .infinity, minHeight: 200)
+                            .frame(width: 300, height: 460)
                     }
                 }
                 if let family = viewModel.familySection {
@@ -46,11 +34,10 @@ struct FeedsView: View {
             }
         }.padding(.top, Tokens.Layout.size(.sixteen))
             .toast(ToastManager.shared.toast)
-
+            .skelton(viewModel.isLoading)
         .refreshable {
             await viewModel.loadFeeds()
         }
-        .skelton(viewModel.isLoading)
         .task {
             viewModel.loadFeedsIfNeeded()
         }
