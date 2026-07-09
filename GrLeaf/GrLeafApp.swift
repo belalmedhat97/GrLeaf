@@ -27,7 +27,12 @@ final class AppContainer: AppDependencies {
     init() {
         self.authCoordinator = AuthCoordinator(router: AuthRouter())
         self.homeCoordinator = HomeCoordinator(router: HomeRouter())
-        self.client = ApiClient()
+        let enviroment = APIEnvironmentBuilder()
+        let loggerInterceptor = LoggerInterceptor(logger: ConsoleLogger())
+        let authenticationManager = AuthenticationManagerImpl(tokenProvider: TokenManager(secrets: SecretsManagerImpl(key: .userToken)))
+        self.client = ApiClient(builder: URLRequestBuilder(environment: enviroment),
+                                authentication: authenticationManager,
+                                interceptors: [loggerInterceptor])
     }
 }
 protocol AppDependencies {

@@ -1,0 +1,65 @@
+//
+//  PlantsFeedProvider.swift
+//  GrLeaf
+//
+//  Created by belal medhat on 25/05/2026.
+//
+
+import Foundation
+import NetworkKit
+protocol PlantsFeedProvider {
+    func getPlants(page: Int) async throws -> PlantsFeedDTO
+    func getFamilies(page: Int) async throws -> PlantsFamilyDTO
+    func getPlantDetails(by id: Int) async throws -> PlantDetailsDTO
+}
+struct PlantDetailsRequest: APIRequest {
+    typealias Response = PlantDetailsDTO
+
+    let endpoint: String = APIHost.plant.rawValue
+    var path: String { "/plants/\(id)" }
+    let method: HTTPMethod = .get
+    let id: Int
+    var queryItems: [URLQueryItem] { [URLQueryItem(name: "token", value: "usr-X8EzbAGpRSHuiDPrX8yUJL_pGJquo9zEAE8hX8BFu5k")] }
+
+}
+
+struct PlantsFeedRequest: APIRequest {
+    typealias Response = PlantsFeedDTO
+
+    let endpoint: String = APIHost.plant.rawValue
+    var path: String { "/plants" }
+    let method: HTTPMethod = .get
+    let authentication: AuthenticationMethod = .query(parameterName: "token")
+    let page: Int
+    var queryItems: [URLQueryItem] { [URLQueryItem(name: "page", value: String(page))] }
+}
+
+struct PlantsFamilyRequest: APIRequest {
+    typealias Response = PlantsFamilyDTO
+
+    let endpoint: String = APIHost.plant.rawValue
+    var path: String { "/families" }
+    let method: HTTPMethod = .get
+    let authentication: AuthenticationMethod = .query(parameterName: "token")
+    let page: Int
+    var queryItems: [URLQueryItem] { [URLQueryItem(name: "page", value: String(page))] }
+}
+struct PlantsFeedProviderImpl: PlantsFeedProvider {
+    
+    let client: NetworkClient
+    init(client: NetworkClient) {
+        self.client = client
+    }
+    
+    func getPlantDetails(by id: Int) async throws -> PlantDetailsDTO {
+        return try await client.send(PlantDetailsRequest(id: id))
+    }
+    
+    func getPlants(page: Int) async throws -> PlantsFeedDTO {
+        return try await client.send(PlantsFeedRequest(page: page))
+    }
+    
+    func getFamilies(page: Int) async throws -> PlantsFamilyDTO {
+        return try await client.send(PlantsFamilyRequest(page: page))
+    }
+}

@@ -38,6 +38,13 @@ public enum Organisms {
                     FamilySection(model, cell: cell)
                 }
         
+        @MainActor public static func familyDetails<Item: Hashable, Content: View>(
+                    _ model: FamilyDetailsSectionModel<Item>,
+                    @ViewBuilder cell: @escaping (Item) -> Content
+                ) -> some View {
+                    FamilyDetailsSection(model, cell: cell)
+                }
+        
         @MainActor public static func plant(_ model: PerDaySectionModel) -> some View {
             PerDaySection(model)
         }

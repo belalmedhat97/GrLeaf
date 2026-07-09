@@ -23,9 +23,9 @@ struct OnboardingUIViewFactory {
             OnboardingView(.init(OnboardingDependenciesImpl(appState: appContainer.appState)),
                            factory: self)
         case .forgotPassword:
-            ForgotPassword(.init(ForgotPasswordDependenciesImpl(client: appContainer.client)))
+            ForgotPassword(.init(ForgotPasswordDependenciesImpl(appContainer: appContainer)))
         case .home:
-            HomeTabView()
+            HomeTabView(container: appContainer)
         }
     }
 
@@ -33,9 +33,7 @@ struct OnboardingUIViewFactory {
     func makeSheet(_ sheet: Sheets) -> some View {
         switch sheet {
         case .emailVerification(let email):
-            let client = ApiClient()
-            let networkManager = RequestManager(client: client)
-            let repository = EmailVerificationRepositoryImpl(provider: networkManager)
+            let repository = EmailVerificationRepositoryImpl(provider: EmailVerificationDataProviderImpl(client: appContainer.client))
             let verificationUseCase = EmailVerificationUseCaseImpl(repository: repository)
             let viewModel = EmailVerificationViewModel(coordinator: appContainer.authCoordinator,
                                                        emailVerificationUseCase: verificationUseCase,

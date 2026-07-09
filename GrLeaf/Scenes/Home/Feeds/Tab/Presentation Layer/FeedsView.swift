@@ -46,6 +46,6 @@ struct FeedsView: View {
 
 #Preview {
     let container = AppContainer()
-    FeedsView(.init(FeedsDependenciesImpl(client: container.client)))
+    FeedsView(.init(FeedsDependenciesImpl(appContainer: container)))
     
 }

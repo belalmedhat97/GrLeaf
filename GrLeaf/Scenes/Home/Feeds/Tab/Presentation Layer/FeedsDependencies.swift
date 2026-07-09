@@ -18,6 +18,7 @@ protocol FeedsDependencies {
 
 struct FeedsDependenciesImpl: FeedsDependencies {
     var plantsFeedsUseCase: PlantsFeedUseCase {
+        let provider = PlantsFeedProviderImpl(client: client)
         let repo = PlantsFeedRepositoryImpl(provider: provider)
         return PlantsFeedUseCaseImpl(plantsFeedRepository: repo)
     }
@@ -47,8 +48,8 @@ struct FeedsDependenciesImpl: FeedsDependencies {
                                       informaticList: [],
                                      addToFavAction: {})))
     }
-    private var provider: RequestManager
-    init(client: NetworkClient) {
-        self.provider = .init(client: client)
+    var client: NetworkClient
+    init(appContainer: AppContainer) {
+        self.client = appContainer.client
     }
 }

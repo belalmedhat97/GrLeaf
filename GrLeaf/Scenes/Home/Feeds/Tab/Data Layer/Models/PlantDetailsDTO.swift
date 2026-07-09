@@ -485,12 +485,12 @@ extension PlantDetailsSpeciesDTO {
 
 extension PlantDetailsStringDistributionDTO {
     func toEntity() -> PlantDetailsStringDistributionEntity {
-        PlantDetailsStringDistributionEntity(native: native ?? ["no specific origin"])
+        PlantDetailsStringDistributionEntity(native: native ?? ["No specific origin"])
     }
 }
 extension PlantDetailsCollectionDistributionDTO {
     func toEntity() -> PlantDetailsCollectionDistributionEntity {
-        guard let distributions = native else { return PlantDetailsCollectionDistributionEntity.init(native: [.init(id: 0, name: "no specific origin", slug: "", tdwgCode: nil, tdwgLevel: nil, speciesCount: nil, links: nil)]) }
+        guard let distributions = native else { return PlantDetailsCollectionDistributionEntity.init(native: [.init(id: 0, name: "No specific origin", slug: "", tdwgCode: nil, tdwgLevel: nil, speciesCount: nil, links: nil)]) }
         return PlantDetailsCollectionDistributionEntity(native: distributions.map({ $0.toEntity() }))
     }
 }

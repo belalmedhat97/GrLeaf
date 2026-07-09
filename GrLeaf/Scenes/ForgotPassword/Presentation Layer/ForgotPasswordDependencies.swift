@@ -14,11 +14,12 @@ protocol ForgotPasswordDependencies {
 
 struct ForgotPasswordDependenciesImpl: ForgotPasswordDependencies {
     var forgotPasswordUseCase: ForgotPasswordUseCase {
-        let forgotPasswordRepository = ForgotPasswordRepositoryImpl(provider: provider)
+        let forgotPasswordRepository = ForgotPasswordRepositoryImpl(provider: ForgotPasswordDataProviderImpl(client: appContainer.client))
         return ForgotPasswordUseCaseImpl(forgotPasswordRepository: forgotPasswordRepository)
     }
-    private var provider: RequestManager
-    init(client: NetworkClient) {
-        self.provider = .init(client: client)
+    
+    let appContainer: AppDependencies
+    init(appContainer: AppDependencies) {
+        self.appContainer = appContainer
     }
 }

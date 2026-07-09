@@ -105,9 +105,9 @@ struct RegisterViewUIFactory {
             OnboardingView(.init(OnboardingDependenciesImpl(appState: appContainer.appState)),
                            factory: OnboardingUIViewFactory(appContainer: appContainer))
         case .forgotPassword:
-            ForgotPassword(.init(ForgotPasswordDependenciesImpl(client: appContainer.client)))
+            ForgotPassword(.init(ForgotPasswordDependenciesImpl(appContainer: appContainer)))
         case .home:
-            HomeTabView()
+            HomeTabView(container: appContainer)
         }
     }
 
@@ -115,9 +115,8 @@ struct RegisterViewUIFactory {
     func makeSheet(_ sheet: Sheets) -> some View {
         switch sheet {
         case .emailVerification(let email):
-            let client = ApiClient()
-            let networkManager = RequestManager(client: client)
-            let repository = EmailVerificationRepositoryImpl(provider: networkManager)
+            let provider = EmailVerificationDataProviderImpl(client: appContainer.client)
+            let repository = EmailVerificationRepositoryImpl(provider: provider)
             let verificationUseCase = EmailVerificationUseCaseImpl(repository: repository)
             let viewModel = EmailVerificationViewModel(coordinator: appContainer.authCoordinator,
                                                        emailVerificationUseCase: verificationUseCase,

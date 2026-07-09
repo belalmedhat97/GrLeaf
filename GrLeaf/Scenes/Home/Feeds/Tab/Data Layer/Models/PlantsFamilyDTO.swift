@@ -6,13 +6,13 @@
 //
 
 import Foundation
-struct PlantsFamilyDTO: Decodable {
+struct PlantsFamilyDTO: Decodable, Sendable {
     let data: [FamilyInfoDTO]
     let links: PaginationLinksDTO
     let meta: MetaDTO
 }
 
-struct FamilyInfoDTO: Decodable {
+struct FamilyInfoDTO: Decodable, Sendable {
     let id: Int
     let name: String
     let commonName: String?
@@ -30,7 +30,7 @@ struct FamilyInfoDTO: Decodable {
     }
 }
 
-struct FamilyLinksDTO: Decodable {
+struct FamilyLinksDTO: Decodable, Sendable {
     let divisionOrder: String?
     let genus: String
 
@@ -40,7 +40,7 @@ struct FamilyLinksDTO: Decodable {
     }
 }
 
-struct DivisionOrderDTO: Decodable {
+struct DivisionOrderDTO: Decodable, Sendable {
     let id: Int
     let name: String
     let slug: String
@@ -56,7 +56,7 @@ struct DivisionOrderDTO: Decodable {
     }
 }
 
-struct DivisionOrderLinksDTO: Decodable {
+struct DivisionOrderLinksDTO: Decodable, Sendable {
     let divisionClass: String
 
     enum CodingKeys: String, CodingKey {
@@ -64,7 +64,7 @@ struct DivisionOrderLinksDTO: Decodable {
     }
 }
 
-struct DivisionClassDTO: Decodable {
+struct DivisionClassDTO: Decodable, Sendable {
     let id: Int
     let name: String
     let slug: String
@@ -72,11 +72,11 @@ struct DivisionClassDTO: Decodable {
     let division: DivisionDTO
 }
 
-struct DivisionClassLinksDTO: Decodable {
+struct DivisionClassLinksDTO: Decodable, Sendable {
     let division: String
 }
 
-struct DivisionDTO: Decodable {
+struct DivisionDTO: Decodable, Sendable {
     let id: Int
     let name: String
     let slug: String
@@ -84,11 +84,11 @@ struct DivisionDTO: Decodable {
     let subkingdom: SubkingdomDTO
 }
 
-struct DivisionLinksDTO: Decodable {
+struct DivisionLinksDTO: Decodable, Sendable {
     let subkingdom: String
 }
 
-struct SubkingdomDTO: Decodable {
+struct SubkingdomDTO: Decodable, Sendable {
     let id: Int
     let name: String
     let slug: String
@@ -96,11 +96,11 @@ struct SubkingdomDTO: Decodable {
     let kingdom: KingdomDTO
 }
 
-struct SubkingdomLinksDTO: Decodable {
+struct SubkingdomLinksDTO: Decodable, Sendable {
     let kingdom: String
 }
 
-struct KingdomDTO: Decodable {
+struct KingdomDTO: Decodable, Sendable {
     let id: Int
     let name: String
     let slug: String

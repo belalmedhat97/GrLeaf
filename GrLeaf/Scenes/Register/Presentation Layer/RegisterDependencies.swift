@@ -16,6 +16,7 @@ protocol RegisterDependencies {
 
 struct RegisterDependenciesImpl: RegisterDependencies {
     var registerUseCase: RegisterUseCase {
+        let provider = RegisterDataProviderImpl(client: appContainer.client)
         let registerRepository = RegisterRepositoryImpl(provider: provider)
         return RegisterUseCaseImpl(registerRepository: registerRepository)
     }
@@ -30,11 +31,12 @@ struct RegisterDependenciesImpl: RegisterDependencies {
     }
     
     var appState: AppState
-    private var provider: RequestManager
-    
-    init(appContainer: AppContainer) {
+    private var provider: RegisterDataProvider
+    let appContainer: AppDependencies
+    init(appContainer: AppDependencies) {
         self.appState = appContainer.appState
-        self.provider = .init(client: appContainer.client)
+        self.provider = RegisterDataProviderImpl(client: appContainer.client)
+        self.appContainer = appContainer
     }
 
 }

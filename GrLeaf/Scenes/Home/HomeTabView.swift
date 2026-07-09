@@ -8,24 +8,27 @@
 import SwiftUI
 import NetworkKit
 struct HomeTabView: View {
-    private var container: AppContainer = AppContainer()
+    private var container: AppContainer
+    init(container: AppContainer) {
+        self.container = container
+    }
     var body: some View {
         TabView {
             Tab("Home", systemImage: "house") {
-                FeedsView(.init(FeedsDependenciesImpl(client: container.client)))
+                FeedsView(.init(FeedsDependenciesImpl(appContainer: container)))
 
             }
             Tab("Messages", systemImage: "message") {
-                FeedsView(.init(FeedsDependenciesImpl(client: container.client)))
+                FeedsView(.init(FeedsDependenciesImpl(appContainer: container)))
 
             }
             Tab("Settings", systemImage: "gear") {
-                FeedsView(.init(FeedsDependenciesImpl(client: container.client)))
+                FeedsView(.init(FeedsDependenciesImpl(appContainer: container)))
             }
         }
     }
 }
 
 #Preview {
-    HomeTabView()
+    HomeTabView(container: AppContainer())
 }

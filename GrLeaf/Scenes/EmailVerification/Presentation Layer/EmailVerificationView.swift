@@ -47,9 +47,8 @@ struct EmailVerificationView: View {
 }
 
 #Preview {
-    let client = ApiClient()
-    let networkManager = RequestManager(client: client)
-    let repository = EmailVerificationRepositoryImpl(provider: networkManager)
+    let container = AppContainer()
+    let repository = EmailVerificationRepositoryImpl(provider: EmailVerificationDataProviderImpl(client: container.client))
     let verificationUseCase = EmailVerificationUseCaseImpl(repository: repository)
-    EmailVerificationView(.init(coordinator: AuthCoordinator(router: AuthRouter()), emailVerificationUseCase: verificationUseCase,                                email: "belal1997medhatt@gmail.con"))
+    EmailVerificationView(.init(coordinator: AuthCoordinator(router: AuthRouter()), emailVerificationUseCase: verificationUseCase, email: "belal1997medhatt@gmail.con"))
 }

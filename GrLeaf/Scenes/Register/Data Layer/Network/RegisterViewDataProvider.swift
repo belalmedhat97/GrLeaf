@@ -22,30 +22,47 @@ protocol RegisterDataProvider {
     func signUp(with info: SignUpRequest) async throws -> SignUpDTO
     func signIn(with info: SignInRequest) async throws -> SignInDTO
 }
-extension RequestManager: RegisterDataProvider {
+
+struct UserSignInRequest: APIRequest {
+    typealias Response = SignInDTO
+
+    let endpoint: String = APIHost.user.rawValue
+    var path: String { "/login/" }
+    let method: HTTPMethod = .post
+}
+
+struct UserSignUpRequest: APIRequest {
+    typealias Response = SignUpDTO
+
+    let endpoint: String = APIHost.user.rawValue
+    var path: String { "/users/" }
+    let method: HTTPMethod = .post
+}
+
+struct RegisterDataProviderImpl: RegisterDataProvider {
+    
+    let client: NetworkClient
+    init(client: NetworkClient) {
+        self.client = client
+    }
+    
     func signUp(with info: SignUpRequest) async throws -> SignUpDTO {
         let paramters = ["displayName": info.displayName,
                          "username": info.username,
                          "email": info.email,
                          "password": info.password]
-        let response: APIResponse<SignUpDTO> = try await perform(RegisterRoute.signUp(paramters))
-        switch response {
-        case .success(let dto):
-            return dto
-        case .failure(let error):
-            throw ErrorMapper.map(error)
-        }
+        return try await client.send(UserSignUpRequest())
+//        switch response {
+//        case .success(let dto):
+//            return dto
+//        case .failure(let error):
+//            throw ErrorMapper.map(error)
+//        }
         }
     
     func signIn(with info: SignInRequest) async throws -> SignInDTO {
         let paramters = ["email": info.email,
                          "password": info.password]
-        let response: APIResponse<SignInDTO> = try await perform(RegisterRoute.signIn(paramters))
-        switch response {
-        case .success(let dto):
-            return dto
-        case .failure(let error):
-            throw ErrorMapper.map(error)
-        }
+        return  try await client.send(UserSignInRequest())
     }
 }

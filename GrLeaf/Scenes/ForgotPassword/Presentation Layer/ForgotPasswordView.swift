@@ -33,7 +33,6 @@ struct ForgotPassword: View {
 }
 
 #Preview {
-    let container = AppContainer()
-    let client = container.client
-    ForgotPassword(.init(ForgotPasswordDependenciesImpl(client: client)))
+    let container: AppDependencies = AppContainer()
+    ForgotPassword(.init(ForgotPasswordDependenciesImpl(appContainer: container)))
 }

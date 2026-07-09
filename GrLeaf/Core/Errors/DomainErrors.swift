@@ -8,6 +8,16 @@
 import Foundation
 import NetworkKit
 
+public struct APIError: Decodable, Error, Sendable {
+    public let error: String
+    public let code: Int
+    
+    public init(error: String, code: Int) {
+        self.error = error
+        self.code = code
+    }
+}
+
 enum ParseErrorCode: Int {
     case unknown = -1
 
@@ -214,6 +224,24 @@ struct NetworkErrorMapper {
 
         case .unknown:
             return .system(message: "Unknown error")
+        case .invalidURL:
+            return .network(message: "Invalid url")
+
+        case .transport(_):
+            return .network(message: "Invalid response")
+
+        case .encodingFailed(_):
+            return .network(message: "Invalid response")
+
+        case .forbidden:
+            return .network(message: "Invalid response")
+
+        case .cancelled:
+            return .network(message: "Invalid response")
+
+        case .emptyResponse:
+            return .network(message: "Invalid response")
+
         }
     }
 }
