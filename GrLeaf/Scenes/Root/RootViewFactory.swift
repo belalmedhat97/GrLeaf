@@ -25,7 +25,8 @@ struct RootViewFactory {
             OnboardingView(.init(OnboardingDependenciesImpl(appState: appContainer.appState)),
                            factory: OnboardingUIViewFactory(appContainer: appContainer))
         case .home:
-            HomeTabView(container: appContainer)
+            HomeTabView(.init(HomeTabDependenciesImpl(appContainer: appContainer)),
+                        factory: HomeTabViewUIFactory(appContainer: appContainer))
         }
     }
 }

@@ -26,11 +26,11 @@ enum AppSheet: Hashable {
 
 @MainActor
 @Observable
-final class RootCoordinator {
+final class RootCoordinator<RouterType: AppRouter> where RouterType.screens == Screens, RouterType.sheets == Sheets {
     var root: AppRoot = .onboarding
 
-    var router: AppRouter
-    init(router: AppRouter) {
+    var router: RouterType
+    init(router: RouterType) {
         self.router = router
     }
     

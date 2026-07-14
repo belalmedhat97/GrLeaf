@@ -9,30 +9,36 @@ import SwiftUI
 import UIComponentsKit
 struct FeedsView: View {
     @Bindable private var viewModel: FeedsViewModel
-    init(_ viewModel: FeedsViewModel) {
+    private let factory: FeedsUIViewFactory
+
+    init(_ viewModel: FeedsViewModel, factory: FeedsUIViewFactory) {
         self.viewModel = viewModel
+        self.factory = factory
     }
     var body: some View {
-        ScrollView(.vertical, showsIndicators: false) {
-            LazyVStack(spacing: Tokens.Layout.size(.sixteen)) {
-                if let plant = viewModel.plantPerDaySection {
-                    Organisms.Sections.plant(plant)
-                        .frame(maxWidth: .infinity, minHeight: 200)
-                }
-                if let featured = viewModel.featuredSection {
-                    Organisms.Sections.featured(featured) { item in
-                        Molecules.Cards.featured(item)
-                            .frame(width: 300, height: 460)
-                    }
-                }
-                if let family = viewModel.familySection {
-                    Organisms.Sections.family(family) { item in
-                        Molecules.Cards.family(item)
+            ScrollView(.vertical, showsIndicators: false) {
+                LazyVStack(spacing: Tokens.Layout.size(.sixteen)) {
+                    if let plant = viewModel.plantPerDaySection {
+                        Organisms.Sections.plant(plant)
                             .frame(maxWidth: .infinity, minHeight: 200)
+                    }
+                    if let featured = viewModel.featuredSection {
+                        Organisms.Sections.featured(featured) { item in
+                            Molecules.Cards.featured(item)
+                                .frame(width: 300, height: 460)
+                                .onTapGesture { viewModel.openDetails(.plant, for: item.id) }
+                        }
+                    }
+                    if let family = viewModel.familySection {
+                        Organisms.Sections.family(family) { item in
+                            Molecules.Cards.family(item)
+                                .frame(maxWidth: .infinity, minHeight: 200)
+                                .onTapGesture { viewModel.openDetails(.family, for: item.id) }
+                        }
                     }
                 }
             }
-        }.padding(.top, Tokens.Layout.size(.sixteen))
+        .padding(.top, Tokens.Layout.size(.sixteen))
             .toast(ToastManager.shared.toast)
             .skelton(viewModel.isLoading)
         .refreshable {
@@ -46,6 +52,6 @@ struct FeedsView: View {
 
 #Preview {
     let container = AppContainer()
-    FeedsView(.init(FeedsDependenciesImpl(appContainer: container)))
+    FeedsView(.init(FeedsDependenciesImpl(appContainer: container)), factory: FeedsUIViewFactory(appContainer: container))
     
 }

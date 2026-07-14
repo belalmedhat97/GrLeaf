@@ -14,9 +14,12 @@ protocol FeedsDependencies {
     var featuredSection: FeaturedSectionModel<FeaturedCardModel> { get }
     var familySection: FamilySectionModel<FamilyCardModel> { get }
     var plantPerDaySection: PerDaySectionModel { get }
+    var router: MainTabViewRouter { get set }
 }
 
 struct FeedsDependenciesImpl: FeedsDependencies {
+    var router: MainTabViewRouter
+    
     var plantsFeedsUseCase: PlantsFeedUseCase {
         let provider = PlantsFeedProviderImpl(client: client)
         let repo = PlantsFeedRepositoryImpl(provider: provider)
@@ -48,8 +51,10 @@ struct FeedsDependenciesImpl: FeedsDependencies {
                                       informaticList: [],
                                      addToFavAction: {})))
     }
+    
     var client: NetworkClient
-    init(appContainer: AppContainer) {
+    init(appContainer: AppDependencies) {
         self.client = appContainer.client
+        self.router = appContainer.tabRouter
     }
 }

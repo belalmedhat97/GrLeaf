@@ -38,7 +38,8 @@ struct VerticalGrid<Item: Hashable, Cell: View>: View {
     VerticalGrid(items: Array(1...20),
                  columns: [GridItem(.adaptive(minimum: 250, maximum: 350), spacing: 16)],
                    spacing: 32) { item in
-        FeaturedCard(.init(iconUrl: URL(string: "https://gravatar.com/avatar/230a8a612ced284312914275ba00eb15?s=400&d=robohash&r=x")!,
+        FeaturedCard(.init(id: 1,
+                           iconUrl: URL(string: "https://gravatar.com/avatar/230a8a612ced284312914275ba00eb15?s=400&d=robohash&r=x")!,
                            title: "Monstera Deliciosa"))
         .frame(height: 450)
     }

@@ -8,7 +8,7 @@
 import Foundation
 protocol PlantsFeedRepository {
     func getPlantDetails(by id: Int) async throws -> PlantDetailsDTO
-    func getPlants(page: Int) async throws -> PlantsFeedDTO
+    func getPlants(query: PlantsFeedQuery) async throws -> PlantsFeedDTO
     func getFamilies(page: Int) async throws -> PlantsFamilyDTO
 
 }
@@ -25,9 +25,9 @@ class PlantsFeedRepositoryImpl: PlantsFeedRepository {
         return response
     }
     
-    func getPlants(page: Int) async throws -> PlantsFeedDTO
+    func getPlants(query: PlantsFeedQuery) async throws -> PlantsFeedDTO
     {
-        let response = try await provider.getPlants(page: page)
+        let response = try await provider.getPlants(query: query)
         return response
     }
     

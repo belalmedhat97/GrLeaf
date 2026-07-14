@@ -8,19 +8,19 @@
 import Foundation
 
 protocol FamilyDetailsRepository {
-    func getPlantsInFamily(by id: Int) async throws -> PlantsFeedDTO
+    func getPlantsInFamily(by id: String) async throws -> PlantsFeedDTO
 }
 
 // MARK: - Implementation
 final class FamilyDetailsRepositoryImpl: FamilyDetailsRepository {
     
-    private let provider: PlantsFeedProvider
-    init(provider: PlantsFeedProvider) {
+    private let provider: FamilyDetailsProvider
+    init(provider: FamilyDetailsProvider) {
         self.provider = provider
     }
     
-    func getPlantsInFamily(by id: Int) async throws -> PlantsFeedDTO {
-        let response = try await provider.getPlants(page: id)
+    func getPlantsInFamily(by id: String) async throws -> PlantsFeedDTO {
+        let response = try await provider.getPlantsForFamily(by: id)
         return response
     }
 }

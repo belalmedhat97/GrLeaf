@@ -107,7 +107,8 @@ struct RegisterViewUIFactory {
         case .forgotPassword:
             ForgotPassword(.init(ForgotPasswordDependenciesImpl(appContainer: appContainer)))
         case .home:
-            HomeTabView(container: appContainer)
+            HomeTabView(.init(HomeTabDependenciesImpl(appContainer: appContainer)),
+                        factory: HomeTabViewUIFactory(appContainer: appContainer))
         }
     }
 

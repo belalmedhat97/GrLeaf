@@ -14,25 +14,30 @@ struct FamilyDetailsView: View {
     }
     var body: some View {
         VStack(spacing: 32) {
-            Molecules.Headers.basic(viewModel.header)
-                .padding(.horizontal, Tokens.Layout.padding(.thirtyTwo))
+            if let header = viewModel.header {
+                Molecules.Headers.basic(header)
+            }
+            Divider().padding(0)
             if let family = viewModel.familyDetails {
                 Organisms.Sections.familyDetails(family) { item in
-                    Molecules.Cards.family(item)
-                        .frame(maxWidth: .infinity, minHeight: 200)
+                    Molecules.Cards.featured(item)
+                        .frame(maxWidth: .infinity, minHeight: 450)
+                        .padding(.horizontal, Tokens.Layout.size(.sixteen))
                 }
             }
             
+        }.padding(.horizontal, Tokens.Layout.padding(.sixteen))
+            .task {
+            await viewModel.getDetails()
         }
         
     }
 }
 
 #Preview {
-    FamilyDetailsView(.init(id: 0,
-                            header: .init(primarylabelModel: .init(text: "family name",
-                                                                   style: .primary,
-                                                                   isMultiline: true, multilineTextAlignment: .leading), primaryLabelAlignment: .leading, secondarylabelModel: .init(text: "slug name",
-                                                                                                                                                                                     style: .secondary,
-                                                                                                                                                                                     isMultiline: true, multilineTextAlignment: .leading), secondaryLabelAlignment: .leading)))
+    let screenInfo = FamilyInfoScreenModel(id: "1",
+                                           name: "family name",
+                                           slug: "family")
+    FamilyDetailsView(.init(FamilyDependenciesImpl(info: screenInfo,
+                                                   appContainer: AppContainer())))
 }

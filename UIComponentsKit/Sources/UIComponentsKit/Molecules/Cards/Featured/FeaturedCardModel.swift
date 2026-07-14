@@ -7,6 +7,7 @@
 
 import Foundation
 public struct FeaturedCardModel: Hashable {
+    public let id: Int
     let iconUrl: URL?
     let title: String
     let scientificName: String?
@@ -18,6 +19,7 @@ public struct FeaturedCardModel: Hashable {
     let synonyms: [String]?
 
     public init(
+        id: Int,
         iconUrl: URL?,
         title: String,
         scientificName: String? = nil,
@@ -27,6 +29,7 @@ public struct FeaturedCardModel: Hashable {
         rank: String? = nil,
         synonyms: [String]? = nil
     ) {
+        self.id = id
         self.iconUrl = iconUrl
         self.title = title
         self.scientificName = scientificName

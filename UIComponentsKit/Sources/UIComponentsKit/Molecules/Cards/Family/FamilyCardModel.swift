@@ -7,10 +7,10 @@
 
 import Foundation
 public struct FamilyCardModel: Hashable {
-    let id: Int
-    let name: String
+    public let id: Int
+    public let name: String
     let commonName: String?
-    let slug: String
+    public let slug: String
     let division: String?
     public init(id: Int, name: String, commonName: String?, slug: String, division: String?) {
         self.id = id

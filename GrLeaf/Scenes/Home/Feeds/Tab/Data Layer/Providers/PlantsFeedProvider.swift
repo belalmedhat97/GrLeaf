@@ -8,7 +8,7 @@
 import Foundation
 import NetworkKit
 protocol PlantsFeedProvider {
-    func getPlants(page: Int) async throws -> PlantsFeedDTO
+    func getPlants(query: PlantsFeedQuery) async throws -> PlantsFeedDTO
     func getFamilies(page: Int) async throws -> PlantsFamilyDTO
     func getPlantDetails(by id: Int) async throws -> PlantDetailsDTO
 }
@@ -25,13 +25,24 @@ struct PlantDetailsRequest: APIRequest {
 
 struct PlantsFeedRequest: APIRequest {
     typealias Response = PlantsFeedDTO
-
+    
+    let query: PlantsFeedQuery
     let endpoint: String = APIHost.plant.rawValue
     var path: String { "/plants" }
     let method: HTTPMethod = .get
     let authentication: AuthenticationMethod = .query(parameterName: "token")
-    let page: Int
-    var queryItems: [URLQueryItem] { [URLQueryItem(name: "page", value: String(page))] }
+    var queryItems: [URLQueryItem] { getQueryItems(from: query) }
+    
+    func getQueryItems(from query: PlantsFeedQuery) -> [URLQueryItem] {
+         var items: [URLQueryItem] = []
+         if let name = query.id {
+            items.append(URLQueryItem(name: "id", value: name))
+        }
+        if let page = query.page {
+            items.append(URLQueryItem(name: "page", value: String(page)))
+        }
+        return items
+    }
 }
 
 struct PlantsFamilyRequest: APIRequest {
@@ -55,11 +66,21 @@ struct PlantsFeedProviderImpl: PlantsFeedProvider {
         return try await client.send(PlantDetailsRequest(id: id))
     }
     
-    func getPlants(page: Int) async throws -> PlantsFeedDTO {
-        return try await client.send(PlantsFeedRequest(page: page))
+    func getPlants(query: PlantsFeedQuery) async throws -> PlantsFeedDTO {
+        return try await client.send(PlantsFeedRequest(query: query))
     }
     
     func getFamilies(page: Int) async throws -> PlantsFamilyDTO {
         return try await client.send(PlantsFamilyRequest(page: page))
     }
+}
+struct PlantsFeedQuery {
+    let id: String?
+    let page: String?
+    init(id: String? = nil,
+         page: String? = nil) {
+        self.id = id
+        self.page = page
+    }
+    
 }

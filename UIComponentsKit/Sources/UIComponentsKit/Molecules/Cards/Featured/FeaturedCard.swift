@@ -89,13 +89,14 @@ struct FeaturedCard: View {
             RoundedRectangle(cornerRadius: Tokens.Layout.radius(.thirtyTwo))
         )
         // MARK: - Premium Diffused Shadow
-        .shadow(color: Color.black.opacity(0.2), radius: 11, x: 0, y: 8)
+        .shadow(color: Color.black.opacity(0.2), radius: 6, x: 0, y: 4)
     }
 }
 
 #Preview {
         FeaturedCard(
             .init(
+                id: 1,
                 iconUrl: URL(
                     string: "https://gravatar.com/avatar/230a8a612ced284312914275ba00eb15?s=400&d=robohash&r=x"
                 ),

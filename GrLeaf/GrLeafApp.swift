@@ -23,6 +23,7 @@ final class AppContainer: AppDependencies {
     let authCoordinator: AuthCoordinator
     let homeCoordinator: HomeCoordinator
     let client: NetworkClient
+    let tabRouter: MainTabViewRouter
 
     init() {
         self.authCoordinator = AuthCoordinator(router: AuthRouter())
@@ -33,6 +34,7 @@ final class AppContainer: AppDependencies {
         self.client = ApiClient(builder: URLRequestBuilder(environment: enviroment),
                                 authentication: authenticationManager,
                                 interceptors: [loggerInterceptor])
+        self.tabRouter = MainTabViewRouter()
     }
 }
 protocol AppDependencies {
@@ -40,4 +42,5 @@ protocol AppDependencies {
     var authCoordinator: AuthCoordinator { get }
     var homeCoordinator: HomeCoordinator { get }
     var client: NetworkClient { get }
+    var tabRouter: MainTabViewRouter { get }
 }

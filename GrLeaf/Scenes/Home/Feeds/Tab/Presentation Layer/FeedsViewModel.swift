@@ -19,7 +19,10 @@ enum FeedsResult {
 
 @Observable
 final class FeedsViewModel {
-    
+    enum feedType {
+        case plant
+        case family
+    }
     var plantPerDaySection: PerDaySectionModel?
     var featuredSection: FeaturedSectionModel<FeaturedCardModel>?
     var familySection: FamilySectionModel<FamilyCardModel>?
@@ -27,18 +30,17 @@ final class FeedsViewModel {
     
     var isLoading: Bool = false
     private let dependencies: FeedsDependencies
+    var router: MainTabViewRouter
+
     init(_ dependencies: FeedsDependencies) {
         self.dependencies = dependencies
-        //        featuredSection = self.dependencies.featuredSection
-        //        familySection = self.dependencies.familySection
-        //        plantPerDaySection = self.dependencies.plantPerDaySection
-        
+        self.router = dependencies.router
     }
     // MARK: - Public
     
     private func loadFeatured() async throws -> [FeaturedCardModel] {
         let weekOfYear = Calendar.current.component(.weekOfYear, from: Date())
-        let response = try await dependencies.plantsFeedsUseCase.getPlants(page: weekOfYear)
+        let response = try await dependencies.plantsFeedsUseCase.getPlants(query: .init(page: String(weekOfYear)))
         let featuredPlantCards: [FeaturedCardModel] = response.plants.map { plant in
             let url = URL(string: plant.imageUrl)
             let title = plant.commonName
@@ -47,7 +49,8 @@ final class FeedsViewModel {
             let genus = plant.genus
             let year = plant.year
             let rank = plant.rank
-            return FeaturedCardModel(iconUrl: url,
+            return FeaturedCardModel(id: plant.id,
+                                     iconUrl: url,
                                      title: title ?? "",
                                      scientificName: scientificName,
                                      family: family,
@@ -190,4 +193,17 @@ final class FeedsViewModel {
             }
         }
     }
+    
+    func openDetails(_ type: feedType, for id: Int) {
+        guard let family = familySection?.items.filter({ $0.id == id }).first else { return }
+        let info = FamilyInfoScreenModel.init(id: String(family.id), name: family.name, slug: family.slug)
+        switch type {
+        case .plant:
+            router.push(.plantDetails(info))
+        case .family:
+            router.push(.familyDetails(info))
+
+        }
+    }
 }
+
