@@ -62,4 +62,10 @@ public enum Atoms {
             return BasicToast(model)
         }
     }
+    
+    public enum Shapes {
+        @MainActor public static func dragPill() -> some View {
+            return DragPill()
+        }
+    }
 }
