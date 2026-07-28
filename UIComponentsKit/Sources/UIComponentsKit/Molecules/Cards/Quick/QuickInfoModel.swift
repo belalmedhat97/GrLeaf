@@ -6,7 +6,8 @@
 //
 
 import Foundation
-public struct QuickInfoModel {
+public struct QuickInfoModel: Identifiable {
+    public let id: UUID = UUID()
     let title: String
     let value: String
     let systemIcon: String

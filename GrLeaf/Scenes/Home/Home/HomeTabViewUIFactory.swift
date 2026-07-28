@@ -16,8 +16,8 @@ struct HomeTabViewUIFactory {
     @ViewBuilder
     func makeScreen(_ screen: FeedsRoutes) -> some View {
         switch screen {
-        case .plantDetails(let info):
-            FamilyDetailsView(.init(FamilyDependenciesImpl(info: info, appContainer: appContainer)))
+        case .plantDetails(let id):
+            PlantDetailsView(.init(PlantDetailsDependenciesImpl(appContainer: appContainer, id: id)))
         case .familyDetails(let info):
             FamilyDetailsView(.init(FamilyDependenciesImpl(info: info, appContainer: appContainer)))
         case .plantsList:

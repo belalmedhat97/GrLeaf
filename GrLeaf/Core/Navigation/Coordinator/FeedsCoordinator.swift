@@ -8,7 +8,7 @@
 import Foundation
 enum FeedsRoutes: Hashable {
     case familyDetails(FamilyInfoScreenModel)
-    case plantDetails(FamilyInfoScreenModel)
+    case plantDetails(String)
     case plantsList
     case familyList
 }
@@ -33,8 +33,8 @@ final class FeedsCoordinator {
         switch route {
         case .familyDetails(let info):
             router.push(.familyDetails(info))
-        case .plantDetails(let info):
-            router.push(.plantDetails(info))
+        case .plantDetails(let id):
+            router.push(.plantDetails(id))
         case .plantsList:
             router.push(.plantsList)
         case .familyList:

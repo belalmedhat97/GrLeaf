@@ -106,7 +106,7 @@ struct PlantDetailsFlowerEntity: Sendable {
 
 struct PlantDetailsFoliageEntity: Sendable {
     let texture: String?
-    let color: String?
+    let color: [String]?
     let leafRetention: Bool?
 }
 

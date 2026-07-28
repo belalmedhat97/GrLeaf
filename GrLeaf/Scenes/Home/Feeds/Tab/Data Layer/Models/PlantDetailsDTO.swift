@@ -194,7 +194,7 @@ struct PlantDetailsFlowerDTO: Decodable, Sendable {
 
 struct PlantDetailsFoliageDTO: Decodable, Sendable {
     let texture: String?
-    let color: String?
+    let color: [String]?
     let leafRetention: Bool?
 
     enum CodingKeys: String, CodingKey {

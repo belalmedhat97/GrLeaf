@@ -195,12 +195,12 @@ final class FeedsViewModel {
     }
     
     func openDetails(_ type: feedType, for id: Int) {
-        guard let family = familySection?.items.filter({ $0.id == id }).first else { return }
-        let info = FamilyInfoScreenModel.init(id: String(family.id), name: family.name, slug: family.slug)
         switch type {
         case .plant:
-            router.push(.plantDetails(info))
+            router.push(.plantDetails(String(id)))
         case .family:
+            guard let family = familySection?.items.filter({ $0.id == id }).first else { return }
+            let info = FamilyInfoScreenModel.init(id: String(family.id), name: family.name, slug: family.slug)
             router.push(.familyDetails(info))
 
         }

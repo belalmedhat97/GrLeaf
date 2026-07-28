@@ -7,7 +7,7 @@
 
 import SwiftUI
 import MapKit
-struct PlantMap: View {
+struct DistributionsMap: View {
     private let model: [PlantMapModel]
     init(_ model: [PlantMapModel]) {
         self.model = model
@@ -40,7 +40,7 @@ struct PlantMap: View {
 }
 
 #Preview {
-    PlantMap(.init([.init(country: "Egypt", coordinates: CLLocationCoordinate2D(latitude: 30.033333,
+    DistributionsMap(.init([.init(country: "Egypt", coordinates: CLLocationCoordinate2D(latitude: 30.033333,
                                                                           longitude: 31.233334)),
                     .init(country: "Jordon", coordinates: CLLocationCoordinate2D(latitude: 30.033333,
                                                                                  longitude: 35.233334))

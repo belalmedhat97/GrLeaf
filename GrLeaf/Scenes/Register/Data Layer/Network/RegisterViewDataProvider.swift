@@ -8,13 +8,13 @@
 import Foundation
 import NetworkKit
 
-struct SignUpRequest: Encodable {
+struct SignUpRequest: Encodable, Sendable {
     let displayName: String
     let username: String
     let email: String
     let password: String
 }
-struct SignInRequest: Encodable {
+struct SignInRequest: Encodable, Sendable {
     let email: String
     let password: String
 }
@@ -29,6 +29,19 @@ struct UserSignInRequest: APIRequest {
     let endpoint: String = APIHost.user.rawValue
     var path: String { "/login/" }
     let method: HTTPMethod = .post
+    let headers: HTTPHeaders = .init(dictionaryLiteral: ("X-Parse-Application-Id",
+                                                         "MeTgYJ8CJzu8BFXSxiy6ya7yEgO2IBw7rG77uQdn"),
+                                     ("X-Parse-REST-API-Key", "1E9R6V97K11KtnJmvsxH1kpuBK7v5HaPsgLnDQ1Z"))
+    let payload: SignInRequest
+    var body: RequestBody { .urlEncoded(setPayload(payload)) }
+
+    init(payload: SignInRequest) {
+        self.payload = payload
+    }
+    
+    func setPayload(_ info: SignInRequest) -> [String: String] {
+        return ["email": info.email, "password": info.password]
+    }
 }
 
 struct UserSignUpRequest: APIRequest {
@@ -37,6 +50,11 @@ struct UserSignUpRequest: APIRequest {
     let endpoint: String = APIHost.user.rawValue
     var path: String { "/users/" }
     let method: HTTPMethod = .post
+//    let body: RequestBody
+//    
+//    init(info: SignUpRequest) {
+//        self.body = .json(AnyEncodable(info))
+//    }
 }
 
 struct RegisterDataProviderImpl: RegisterDataProvider {
@@ -47,22 +65,10 @@ struct RegisterDataProviderImpl: RegisterDataProvider {
     }
     
     func signUp(with info: SignUpRequest) async throws -> SignUpDTO {
-        let paramters = ["displayName": info.displayName,
-                         "username": info.username,
-                         "email": info.email,
-                         "password": info.password]
         return try await client.send(UserSignUpRequest())
-//        switch response {
-//        case .success(let dto):
-//            return dto
-//        case .failure(let error):
-//            throw ErrorMapper.map(error)
-//        }
-        }
+    }
     
     func signIn(with info: SignInRequest) async throws -> SignInDTO {
-        let paramters = ["email": info.email,
-                         "password": info.password]
-        return  try await client.send(UserSignInRequest())
+        return try await client.send(UserSignInRequest(payload: info))
     }
 }

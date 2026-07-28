@@ -36,8 +36,8 @@ final class RegisterViewModel {
     func handleTap(for operation: RegisterOperation) {
         Task {
             switch operation {
-            case .signIn: await signup()
-            case .signUp: await signin()
+            case .signIn: await signin()
+            case .signUp: await signup()
             }
         }
     }

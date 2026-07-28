@@ -39,7 +39,7 @@ public enum Molecules {
             return TaxonomyChain(model)
         }
         
-        @MainActor public static func chips(_ model: [String]) -> some View {
+        @MainActor public static func chips(_ model: [chipModel]) -> some View {
             return CustomChipFlow(chips: model)
         }
     }
@@ -71,7 +71,7 @@ public enum Molecules {
     
     public enum item {
         @MainActor public static func map(_ model: [PlantMapModel]) -> some View {
-            return PlantMap(model)
+            return DistributionsMap(model)
         }
     }
 
