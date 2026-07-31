@@ -7,14 +7,14 @@
 
 import Foundation
 public struct AboutCardModel {
-    let description: String
+    let description: String?
     let observationsTitle: String
     let observations: String
     let authorTitle: String
     let author: String
     let BibliographyTitle: String
     let Bibliography: String
-    public init(description: String,
+    public init(description: String? = nil,
                 observationsTitle: String,
                 observations: String,
                 authorTitle: String,

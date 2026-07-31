@@ -55,20 +55,7 @@ struct HeroHeader: View {
         ZStack(alignment: .bottomLeading) {
             RemoteImage(.init(url: model.imageURL,
                               placeholder: model.placeholder))
-            .frame(height: 360)
-            .clipped()
-//            AsyncImage(url: URL(string: "https://storage.googleapis.com/banani-generated-images/generated-images/2df8a47b-8684-4f45-86e3-60f7980e4c2f.jpg")) { phase in
-//                switch phase {
-//                case .success(let image):
-//                    image.resizable()
-//                        .aspectRatio(contentMode: .fill)
-//                default:
-//                    Color.gray
-//                }
-//            }
-//            .frame(height: 360)
-//            .clipped()
-//            
+
             LinearGradient(
                 gradient: Gradient(colors: [
                     Color.black.opacity(0.28),
@@ -78,20 +65,6 @@ struct HeroHeader: View {
                 startPoint: .top,
                 endPoint: .bottom
             )
-            
-            VStack {
-                HStack {
-                    Spacer()
-                    HStack(spacing: 10) {
-                        GlassIconButton(iconName: "square.and.arrow.up", action: {})
-                        GlassIconButton(iconName: "heart", action: {})
-                    }
-                }
-                .padding(.horizontal, 20)
-                .padding(.top, 50)
-                Spacer()
-            }
-            
             VStack(alignment: .leading, spacing: 4) {
                 Text(model.title)
                     .font(.system(size: 26, weight: .heavy))
@@ -109,6 +82,8 @@ struct HeroHeader: View {
             .padding(.bottom, 40)
         }
         .frame(height: 360)
+        .clipped()
+        
     }
 }
 
@@ -122,5 +97,6 @@ struct HeroHeader_Previews: PreviewProvider {
             scientificName: "Monstera deliciosa Liebm.",
             description: "Described by F.M. Liebmann, 1849"
         ))
+        .frame(height: 360)
     }
 }

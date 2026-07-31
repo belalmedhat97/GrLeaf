@@ -7,6 +7,12 @@
 
 import Foundation
 import NetworkKit
+enum ViewState<T> {    
+    case idle
+    case loading
+    case loaded(T)
+    case failed(Error)
+}
 protocol PlantDetailsDependencies {
     var plantDetailsUseCase: PlantDetailsUseCase { get }
     var uiMapper: PlantDetailsUIMapper { get set }

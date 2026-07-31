@@ -14,18 +14,11 @@ struct PlantDetailsInformaticTemplate: View {
     }
     var body: some View {
         // Main Contents Sheet
-        VStack(alignment: .center, spacing: 28) {
-            DragPill()
-                .padding(.top, 4)
-                .frame(maxWidth: .infinity, alignment: .center)
+        VStack(spacing: 28) {
+            DragPill().padding(-10)
             QuickInfoSection(model.quickInfoSection)
-            
-            // About Segment
             AboutPlantSection(model.aboutInfoSection)
-            
-
             DistributionsSection(model.distributionsSection)
-            
             TaxonomySection(model.taxonomySection)
             
 //                        // Flower Segment
@@ -49,12 +42,11 @@ struct PlantDetailsInformaticTemplate: View {
 //                        }
             
             // Bottom buffer padding to guarantee content is readable behind floating sticky buttons
-            Color.clear.frame(height: 160)
+//            Color.clear.frame(height: 160)
         }
-        .padding(.horizontal, 20)
+        .padding(20)
         .background(.white)
         .cornerRadius(28)
-        .offset(y: -28)
     }
 }
 

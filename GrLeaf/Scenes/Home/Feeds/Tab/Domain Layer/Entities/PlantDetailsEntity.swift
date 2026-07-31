@@ -112,7 +112,7 @@ struct PlantDetailsFoliageEntity: Sendable {
 
 struct PlantDetailsFruitOrSeedEntity: Sendable {
     let conspicuous: Bool?
-    let color: String?
+    let color: [String]?
     let shape: String?
     let seedPersistence: Bool?
 }

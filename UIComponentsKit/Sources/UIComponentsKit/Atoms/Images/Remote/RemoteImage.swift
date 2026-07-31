@@ -10,9 +10,11 @@ import SwiftUI
 
 struct RemoteImage: View {
     private let model: RemoteImageModel
+    
     init(_ model: RemoteImageModel) {
         self.model = model
     }
+    
     var body: some View {
         Group {
             if let url = model.url {
@@ -22,8 +24,12 @@ struct RemoteImage: View {
                         image
                             .resizable()
                             .scaledToFill()
+                            .frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity)
+                            .clipped()
                     case .empty:
                         ProgressView()
+                            .frame(maxWidth: .infinity,
+                                   maxHeight: .infinity)
                         
                     default:
                         model.placeholder
@@ -34,15 +40,17 @@ struct RemoteImage: View {
                 }
             } else {
                 model.placeholder
+                    .resizable()
+                    .scaledToFit()
+                    .padding(20)
             }
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 }
 
 #Preview {
-    RemoteImage(.init(url: URL(string: "https://gr12avatar.com/avatar/230a8a612ced284312914275ba00eb15?s=400&d=robohash&r=x")!,
-                      size: CGSize(width: 100, height: 100),
+    RemoteImage(.init(url: URL(string: "https://picsum.photos/id/237/200/300")!,
+                      size: CGSize(width: 50, height: 50),
                       placeholder: Image(systemName: "leaf")))
 }
 

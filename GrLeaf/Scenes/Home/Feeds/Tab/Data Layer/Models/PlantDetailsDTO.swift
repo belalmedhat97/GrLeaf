@@ -206,7 +206,7 @@ struct PlantDetailsFoliageDTO: Decodable, Sendable {
 
 struct PlantDetailsFruitOrSeedDTO: Decodable, Sendable {
     let conspicuous: Bool?
-    let color: String?
+    let color: [String]?
     let shape: String?
     let seedPersistence: Bool?
 

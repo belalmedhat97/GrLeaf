@@ -14,11 +14,13 @@ struct AboutCard: View {
     }
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text(model.description)
-                .font(.system(size: 15))
-                .lineSpacing(4)
-                .foregroundColor(Tokens.Colors.Texts.secondary)
-                .padding(.bottom, 4)
+            if let description = model.description {
+                Text(description)
+                    .font(.system(size: 15))
+                    .lineSpacing(4)
+                    .foregroundColor(Tokens.Colors.Texts.secondary)
+                    .padding(.bottom, 4)
+            }
             
             VStack(spacing: 8) {
                 AboutRow(label: model.observationsTitle, value: model.observations)

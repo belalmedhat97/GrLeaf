@@ -48,7 +48,7 @@ struct PlantDetailsUIMapper {
     func getAbout() -> AboutPlantSectionModel? {
         guard let plant = self.details?.plant else { return nil }
         let title = SectionTitleModel(title: "About this Plant", systemIcon: "book.pages")
-        let about: AboutCardModel = .init(description: "plant.",
+        let about: AboutCardModel = .init(description: nil,
                                           observationsTitle: "Observations",
                                           observations: plant.observations ?? "",
                                           authorTitle: "Author",

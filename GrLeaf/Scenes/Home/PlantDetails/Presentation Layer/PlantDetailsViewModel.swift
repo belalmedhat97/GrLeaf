@@ -13,19 +13,24 @@ final class PlantDetailsViewModel {
     private var dependencies: PlantDetailsDependencies
     var uiMapper: PlantDetailsUIMapper = PlantDetailsUIMapper()
     var information: PlantDetailsPageModel?
+    var state: ViewState<PlantDetailsPageModel> = .idle
+
     init(_ dependencies: PlantDetailsDependencies) {
         self.dependencies = dependencies
     }
     
     func getDetails() async {
+        state = .loading
         do {
             let result = try await dependencies.plantDetailsUseCase.getPlantDetails(by: Int(self.dependencies.id) ?? 0)
             let countriesAlphaCodes = result.plant.mainSpecies.distributions.native.compactMap { $0.tdwgCode }
             let countries = try await self.dependencies.plantDetailsUseCase.getCountries(by: countriesAlphaCodes)
             self.uiMapper.details = result
             self.uiMapper.countries = countries
-            self.information = self.uiMapper.asPlantDetailsPageModel
+            guard let info = self.uiMapper.asPlantDetailsPageModel else { return }
+            state = .loaded(info)
         } catch {
+            state = .failed(error)
             print(error)
         }
     }

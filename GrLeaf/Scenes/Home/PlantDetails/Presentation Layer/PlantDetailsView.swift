@@ -13,15 +13,22 @@ struct PlantDetailsView: View {
         self.viewModel = viewModel
     }
     var body: some View {
-        VStack {
-            if let information = viewModel.information
-            {
+        ZStack {
+            switch viewModel.state {
+            case .idle:
+                EmptyView()
+            case .loading:
+                Atoms.Views.loader()
+            case .loaded(let information):
                 Pages.Details.plant(information)
+            case .failed(let error):
+                EmptyView()
             }
-        }.task {
-            await self.viewModel.getDetails()
         }
-
+            .task {
+                await self.viewModel.getDetails()
+            }
+        
     }
 }
 

@@ -13,17 +13,15 @@ struct PlantDetailsPage: View {
         self.model = model
     }
     var body: some View {
-        ZStack(alignment: .bottom) {
             ScrollView(.vertical, showsIndicators: false) {
                 VStack(spacing: 0) {
                     Molecules.Headers.hero(model.header)
+                        .padding(.bottom, -28)
                     PlantDetailsInformaticTemplate(model.details)
                 }
             }
             .edgesIgnoringSafeArea(.top)
         }
-        .background(.white)
-    }
 }
 
 #Preview {

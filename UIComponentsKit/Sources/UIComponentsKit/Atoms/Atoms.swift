@@ -68,4 +68,10 @@ public enum Atoms {
             return DragPill()
         }
     }
+    
+    public enum Views {
+        @MainActor public static func loader() -> some View {
+            return LoaderProgress()
+        }
+    }
 }
