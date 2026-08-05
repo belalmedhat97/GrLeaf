@@ -88,19 +88,25 @@ struct PlantsFeedProviderImpl: PlantsFeedProvider {
 struct PlantsFeedQuery {
     let id: String?
     let page: String?
+    let search: String?
     init(id: String? = nil,
-         page: String? = nil) {
+         page: String? = nil,
+         search: String? = nil) {
         self.id = id
         self.page = page
+        self.search = search
     }
 }
 
 struct FamiliesFeedQuery {
     let id: String?
     let page: String?
+    let search: String?
     init(id: String? = nil,
-         page: String? = nil) {
+         page: String? = nil,
+         search: String? = nil) {
         self.id = id
         self.page = page
+        self.search = search
     }
 }

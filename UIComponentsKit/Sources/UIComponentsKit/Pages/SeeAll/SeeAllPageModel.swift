@@ -9,10 +9,13 @@ import Foundation
 import SwiftUI
 public struct SeeAllPageModel<Item: Hashable> {
     let header: SeeAllHeaderModel
+    let searchField: SearchInputFieldModel
     public let list: SeeAllListModel<Item>
     public init(header: SeeAllHeaderModel,
+                searchField: SearchInputFieldModel,
                 list: SeeAllListModel<Item>) {
         self.header = header
+        self.searchField = searchField
         self.list = list
     }
 }

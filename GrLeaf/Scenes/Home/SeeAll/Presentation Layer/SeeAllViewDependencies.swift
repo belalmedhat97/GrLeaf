@@ -17,7 +17,7 @@ protocol SeeAllViewDependencies {
 }
 struct SeeAllViewDependenciesImpl: SeeAllViewDependencies {
     var seeAllUseCase: SeeAllUseCase {
-            let provider = PlantsFeedProviderImpl(client: client)
+            let provider = SeeAllProviderImpl(client: client)
             let repo = SeeAllRepositoryImpl(provider: provider)
             return SeeAllUseCaseImpl(repository: repo)
     }

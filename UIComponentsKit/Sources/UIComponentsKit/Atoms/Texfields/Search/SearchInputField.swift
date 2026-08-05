@@ -32,14 +32,18 @@ struct SearchInputField: View {
                         }
                     }
                     Button {
-                        model.onSearch(model.text)
+                        model.onTextChanged(model.text)
                     } label: {
                         Image(Tokens.Icons.Objects.Generics.filter)
-                            .frame(width: Tokens.Layout.size(.fortyEight), height: Tokens.Layout.size(.fortyEight), alignment: .trailing)
+                            .frame(width: Tokens.Layout.size(.fortyEight),
+                                   height: Tokens.Layout.size(.fortyEight),
+                                   alignment: .trailing)
                             .foregroundStyle(model.style.forground)
                     }
                 }.padding(Tokens.Layout.padding(.sixteen))
             }.shadow(color: .gray, radius: 0.8, x: 0.2, y: 1.5)
+        }.onChange(of: model.text) { _, newValue in
+            model.onTextChanged(newValue)
         }
     }
 }

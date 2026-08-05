@@ -24,7 +24,6 @@ struct SeeAllHeader: View {
                     .background(Color.gray.opacity(0.2))
                     .clipShape(RoundedRectangle(cornerRadius: 15))
             }
-            SearchInputField(model.searchField)
         }
         
     }
@@ -38,8 +37,7 @@ struct SeeAllHeader: View {
     
     let itemsAvailable: BasicLabelModel = .init(text: "123234 plants",
                                        style: .hint)
-    let searchField: SearchInputFieldModel = .init(placeholder: "Search plants", text: "", style: .primary)
                                                     
         SeeAllHeader(.init(title: title,
-                       itemsAvailable: itemsAvailable, searchField: searchField))
+                       itemsAvailable: itemsAvailable))
 }

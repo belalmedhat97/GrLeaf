@@ -11,9 +11,9 @@ protocol SeeAllRepository {
     func getFamilies(query: FamiliesFeedQuery) async throws -> PlantsFamilyDTO
 }
 class SeeAllRepositoryImpl: SeeAllRepository {
-    private let provider: PlantsFeedProvider
+    private let provider: SeeAllProvider
 
-    init(provider: PlantsFeedProvider) {
+    init(provider: SeeAllProvider) {
         self.provider = provider
     }
     

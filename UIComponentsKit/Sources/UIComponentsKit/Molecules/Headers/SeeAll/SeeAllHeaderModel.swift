@@ -9,10 +9,8 @@ import Foundation
 public struct SeeAllHeaderModel {
     let title: BasicLabelModel
     let itemsAvailable: BasicLabelModel
-    let searchField: SearchInputFieldModel
-    public init(title: BasicLabelModel, itemsAvailable: BasicLabelModel, searchField: SearchInputFieldModel) {
+    public init(title: BasicLabelModel, itemsAvailable: BasicLabelModel) {
         self.title = title
         self.itemsAvailable = itemsAvailable
-        self.searchField = searchField
     }
 }

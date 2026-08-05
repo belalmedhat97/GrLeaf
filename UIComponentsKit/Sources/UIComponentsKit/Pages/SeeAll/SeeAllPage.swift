@@ -12,13 +12,14 @@ struct SeeAllPage<Item: Hashable, Content: View>: View {
     private let cell: (Item) -> Content
     
     init(_ model: SeeAllPageModel<Item>,
-         @ViewBuilder cell: @escaping (Item) -> Content,) {
+         @ViewBuilder cell: @escaping (Item) -> Content) {
         self.model = model
         self.cell = cell
     }
     var body: some View {
         VStack(spacing: 16) {
             Molecules.Headers.seeAll(model.header)
+            SearchInputField(model.searchField)
             Divider().padding(.horizontal, -16)
             VerticalGrid(
                 items: model.list.items,
@@ -44,8 +45,7 @@ struct SeeAllPage<Item: Hashable, Content: View>: View {
                                       rows: [GridItem(.flexible())],
                                       spacing: Tokens.Layout.size(.sixteen))
     SeeAllPage(.init(header: .init(title: title,
-                                   itemsAvailable: itemsAvailable,
-                                   searchField: searchField),
+                                   itemsAvailable: itemsAvailable), searchField: searchField,
                      list: list),
                cell: { item in
         
