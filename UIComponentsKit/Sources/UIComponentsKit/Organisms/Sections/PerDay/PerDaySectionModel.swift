@@ -8,7 +8,7 @@
 import Foundation
 public struct PerDaySectionModel {
     let sectionTitle: String
-    let cardItem: PlantInfoCardModel
+    public let cardItem: PlantInfoCardModel
     public init(sectionTitle: String, cardItem: PlantInfoCardModel) {
         self.sectionTitle = sectionTitle
         self.cardItem = cardItem

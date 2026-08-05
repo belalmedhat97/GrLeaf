@@ -12,7 +12,7 @@ public final class SearchInputFieldModel {
     var text: String
     let style: BasicInputFieldStyles
     var onSearch: ((_ text: String) -> Void)
-    init(placeholder: String, text: String,
+    public init(placeholder: String, text: String,
          style: BasicInputFieldStyles,
          onSearch: @escaping ((_ text: String) -> Void) = { _ in }) {
         self.placeholder = placeholder

@@ -9,8 +9,7 @@ import Foundation
 enum FeedsRoutes: Hashable {
     case familyDetails(FamilyInfoScreenModel)
     case plantDetails(String)
-    case plantsList
-    case familyList
+    case seeAll(SeeAllPageType)
 }
 
 enum FeedsSheets: Identifiable, Hashable {
@@ -35,10 +34,8 @@ final class FeedsCoordinator {
             router.push(.familyDetails(info))
         case .plantDetails(let id):
             router.push(.plantDetails(id))
-        case .plantsList:
-            router.push(.plantsList)
-        case .familyList:
-            router.push(.familyList)
+        case .seeAll(let type):
+            router.push(.seeAll(type))
         }
     }
     

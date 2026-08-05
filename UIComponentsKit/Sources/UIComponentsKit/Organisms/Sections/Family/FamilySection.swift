@@ -10,13 +10,14 @@ import SwiftUI
 struct FamilySection<Item: Hashable, Content: View>: View {
     private let model: FamilySectionModel<Item>
     private let cell: (Item) -> Content
-    let onHeaderTap: ()->() = {}
+    var onHeaderTap: ()->() = {}
     
     init(_ model: FamilySectionModel<Item>,
          @ViewBuilder cell: @escaping (Item) -> Content,
-         onHeaderTap: ()->() = {}) {
+         onHeaderTap: @escaping ()->() = {}) {
         self.model = model
         self.cell = cell
+        self.onHeaderTap = onHeaderTap
     }
     public var body: some View {
         VStack(spacing: .zero) {

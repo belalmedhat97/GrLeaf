@@ -21,12 +21,16 @@ struct FeedsView: View {
                     if let plant = viewModel.plantPerDaySection {
                         Organisms.Sections.plant(plant)
                             .frame(maxWidth: .infinity, minHeight: 200)
+                            .onTapGesture { viewModel.openDetails(.plant, for: plant.cardItem.id)
+                            }
                     }
                     if let featured = viewModel.featuredSection {
                         Organisms.Sections.featured(featured) { item in
                             Molecules.Cards.featured(item)
                                 .frame(width: 300, height: 460)
                                 .onTapGesture { viewModel.openDetails(.plant, for: item.id) }
+                        } onHeaderTap: {
+                            viewModel.openSeeAll(for: .plant)
                         }
                     }
                     if let family = viewModel.familySection {
@@ -34,6 +38,8 @@ struct FeedsView: View {
                             Molecules.Cards.family(item)
                                 .frame(maxWidth: .infinity, minHeight: 200)
                                 .onTapGesture { viewModel.openDetails(.family, for: item.id) }
+                        } onHeaderTap: {
+                            viewModel.openSeeAll(for: .family)
                         }
                     }
                 }

@@ -15,6 +15,7 @@ public enum LabelStyles {
     case subtitle
     case body        // Standard paragraph text
     case caption     // Small auxiliary text
+    case hint
     
     var forground: Color {
         switch self {
@@ -26,6 +27,8 @@ public enum LabelStyles {
             return .white
         case .subtitle:
             return .white.opacity(0.9)
+        case .hint:
+            return Tokens.Colors.Backgrounds.darkGray.opacity(0.5)
         }
     }
     
@@ -42,6 +45,9 @@ public enum LabelStyles {
                               size: Tokens.Layout.size(.sixteen))
         case .caption:
             return .setCustom(.InterRegular,
+                              size: Tokens.Layout.size(.twelve))
+        case .hint:
+            return .setCustom(.InterExtraBold,
                               size: Tokens.Layout.size(.twelve))
         }
     }

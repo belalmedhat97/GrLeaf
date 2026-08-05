@@ -11,5 +11,10 @@ public enum Pages {
         @MainActor public static func plant(_ model: PlantDetailsPageModel) -> some View {
             PlantDetailsPage(model)
         }
+        
+        @MainActor public static func seeAll<Item: Hashable, Content: View>(_ model: SeeAllPageModel<Item>,
+                                                                            cell: @escaping (Item) -> Content) -> some View {
+            SeeAllPage(model, cell: cell)
+        }
     }
 }

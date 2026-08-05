@@ -89,3 +89,23 @@ extension View {
         self.modifier(SkeltonModifier(isLoading: isLoading))
     }
 }
+extension String {
+
+    var familyGradient: [Color] {
+
+        let gradients: [[Color]] = [
+            [.green, .mint],
+            [.blue, .cyan],
+            [.purple, .pink],
+            [.orange, .yellow],
+            [.teal, .green],
+            [.indigo, .blue],
+            [.red, .orange],
+            [.brown, .orange]
+        ]
+
+        return gradients[
+            abs(hashValue) % gradients.count
+        ]
+    }
+}

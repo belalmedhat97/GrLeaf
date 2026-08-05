@@ -1,0 +1,59 @@
+//
+//  SwiftUIView.swift
+//  UIComponentsKit
+//
+//  Created by belal medhat on 01/08/2026.
+//
+
+import SwiftUI
+
+struct SeeAllPage<Item: Hashable, Content: View>: View {
+    private let model: SeeAllPageModel<Item>
+    private let cell: (Item) -> Content
+    
+    init(_ model: SeeAllPageModel<Item>,
+         @ViewBuilder cell: @escaping (Item) -> Content,) {
+        self.model = model
+        self.cell = cell
+    }
+    var body: some View {
+        VStack(spacing: 16) {
+            Molecules.Headers.seeAll(model.header)
+            Divider().padding(.horizontal, -16)
+            VerticalGrid(
+                items: model.list.items,
+                columns: model.list.rows,
+                spacing: model.list.spacing,
+                cell: cell
+            )
+        }.padding(.horizontal, 16)
+    }
+}
+
+#Preview {
+    let title: BasicLabelModel = .init(text: "Plants",
+                                       style: .headline2,
+                                       isMultiline: true,
+                                       multilineTextAlignment: .leading)
+    
+    let itemsAvailable: BasicLabelModel = .init(text: "123234 plants",
+                                                style: .hint)
+    let searchField: SearchInputFieldModel = .init(placeholder: "Search plants", text: "", style: .primary)
+    
+    let list: SeeAllListModel = .init(items: Array(1...20),
+                                      rows: [GridItem(.flexible())],
+                                      spacing: Tokens.Layout.size(.sixteen))
+    SeeAllPage(.init(header: .init(title: title,
+                                   itemsAvailable: itemsAvailable,
+                                   searchField: searchField),
+                     list: list),
+               cell: { item in
+        
+        FamilyCard(.init(id: 1,
+                         name: "belal",
+                         commonName: nil,
+                         slug: "medhat",
+                         division: nil))
+        .frame(minWidth: 150, maxWidth: .infinity, minHeight: 100, maxHeight: .infinity)
+    })
+}

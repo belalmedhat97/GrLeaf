@@ -64,7 +64,7 @@ final class FeedsViewModel {
     
     private func loadFamilies() async throws -> [FamilyCardModel] {
         let specificPage = Int.random(in: 1...35)
-        let response = try await dependencies.plantsFeedsUseCase.getFamilies(page: specificPage)
+        let response = try await dependencies.plantsFeedsUseCase.getFamilies(query: .init(page: String(specificPage)))
         let familyCards: [FamilyCardModel] = response.data.map { family in
             return FamilyCardModel(id: family.id, name: family.name, commonName: family.commonName, slug: family.slug, division: family.divisionOrder?.name)
         }
@@ -203,6 +203,15 @@ final class FeedsViewModel {
             let info = FamilyInfoScreenModel.init(id: String(family.id), name: family.name, slug: family.slug)
             router.push(.familyDetails(info))
 
+        }
+    }
+    
+    func openSeeAll(for type: feedType) {
+        switch type {
+        case .plant:
+            router.push(.seeAll(.plant))
+        case .family:
+            router.push(.seeAll(.family))
         }
     }
 }

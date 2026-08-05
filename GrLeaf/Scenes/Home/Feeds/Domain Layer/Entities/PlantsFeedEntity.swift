@@ -7,14 +7,14 @@
 
 import Foundation
 // MARK: - Feed Entity
-struct PlantsFeedEntity: Sendable {
+struct PlantsFeedEntity: Hashable {
     let plants: [PlantEntity]
     let pagination: PaginationEntity
     let total: Int
 }
 
 // MARK: - Plant Entity
-struct PlantEntity: Sendable {
+struct PlantEntity: Hashable {
     let id: Int
     let author: String?
     let bibliography: String?
@@ -35,14 +35,14 @@ struct PlantEntity: Sendable {
 }
 
 // MARK: - Links Entity
-struct PlantLinksEntity: Sendable {
+struct PlantLinksEntity: Hashable {
     let genusURL: String
     let plantURL: String
     let selfURL: String
 }
 
 // MARK: - Pagination Entity
-struct PaginationEntity: Sendable {
+struct PaginationEntity: Hashable {
     let first: String?
     let last: String?
     let next: String?

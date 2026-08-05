@@ -8,57 +8,95 @@
 import SwiftUI
 
 struct FamilyCard: View {
+
     private let model: FamilyCardModel
+
     init(_ model: FamilyCardModel) {
         self.model = model
     }
-    var body: some View {
-        VStack{
-            VStack(alignment: .leading, spacing: 12) {
-                VStack(alignment: .leading, spacing: 16) {
-                    Text(model.commonName ?? "\(model.name) Family")
-                        .font(.headline)
-                        .padding(.vertical, 8)
-                    Text(model.slug)
-                            .font(.subheadline)
-                            .foregroundStyle(.secondary).padding(.vertical, 8)
-                }
 
-                if let familyName = model.division {
-                    Divider()
-                    Text(familyName)
-                        .font(.caption)
-                        .padding(.horizontal, 8)
-                        .padding(.vertical, 4)
-                        .background(.white)
+    var body: some View {
+
+        let gradient = model.slug.familyGradient
+
+        HStack(alignment: .top, spacing: 16) {
+            FamilyAvatar(
+                title: model.name,
+                slug: model.slug
+            )
+            VStack(alignment: .leading, spacing: 8) {
+
+                Text(model.commonName ?? "\(model.name) Family")
+                    .font(.headline)
+
+                Text(model.name)
+                    .font(.caption)
+                    .foregroundStyle(.tertiary)
+
+                if let division = model.division {
+
+                    Text(division)
+                        .font(.caption2.weight(.medium))
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 6)
+                        .background(.white.opacity(0.8))
                         .clipShape(Capsule())
+                        .padding(.top, 4)
                 }
-            }.padding(32)
-            .background(.green.opacity(0.1))
-                .clipShape(RoundedRectangle(
-                    cornerRadius: Tokens.Layout.radius(.thirtyTwo)
-                ))
+            }
+
+            Spacer()
+
+            Image(systemName: "chevron.right")
+                .foregroundStyle(.secondary)
         }
-        .padding(16)
-        .background(.white)
-        .clipShape(
+        .padding(24)
+        .background(
             RoundedRectangle(
                 cornerRadius: Tokens.Layout.radius(.thirtyTwo)
+            )
+            .fill(
+                LinearGradient(
+                    colors: [
+                        gradient[0].opacity(0.12),
+                        gradient[1].opacity(0.05)
+                    ],
+                    startPoint: .topLeading,
+                    endPoint: .bottomTrailing
+                )
+            )
+        )
+        .overlay(
+            RoundedRectangle(
+                cornerRadius: Tokens.Layout.radius(.thirtyTwo)
+            )
+            .strokeBorder(
+                gradient[0].opacity(0.15),
+                lineWidth: 1
             )
         )
         .shadow(
             color: .black.opacity(0.08),
-            radius: 6,
+            radius: 8,
             x: 0,
-            y: 2
+            y: 3
         )
+        .padding(.horizontal, 16)
+        .padding(.vertical, 8)
     }
 }
 
 #Preview {
-    FamilyCard(.init(id: 12,
-                           name: "Carex",
-                           commonName: "Cyperaceae",
-                           slug: "Sedge family",
-                           division: "Sedge family"))
+
+    FamilyCard(
+        .init(
+            id: 12,
+            name: "Araliaceae",
+            commonName: nil,
+            slug: "araliaceae",
+            division: "Angiosperms"
+        )
+    )
 }
+
+

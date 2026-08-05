@@ -22,6 +22,10 @@ public enum Molecules {
         @MainActor public static func hero(_ model: HeroHeaderModel) -> some View {
             return HeroHeader(model)
         }
+        
+        @MainActor public static func seeAll(_ model: SeeAllHeaderModel) -> some View {
+            return SeeAllHeader(model)
+        }
     }
     
     public enum SegmentControls {

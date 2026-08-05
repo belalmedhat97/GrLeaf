@@ -7,7 +7,7 @@
 
 import Foundation
 public struct PlantInfoCardModel {
-    let id: Int
+    public let id: Int
     let imageUrl: URL?
     let commonName: String
     let scientificName: String

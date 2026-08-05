@@ -19,10 +19,8 @@ struct FeedsUIViewFactory {
             PlantDetailsView(.init(PlantDetailsDependenciesImpl(appContainer: appContainer, id: id)))
         case .familyDetails(let info):
             FamilyDetailsView(.init(FamilyDependenciesImpl(info: info, appContainer: appContainer)))
-        case .plantsList:
-            EmptyView()
-        case .familyList:
-            EmptyView()
+        case .seeAll(let type):
+            SeeAllView(.init(SeeAllViewDependenciesImpl(type:  type, client: appContainer.client)))
         }
     }
     

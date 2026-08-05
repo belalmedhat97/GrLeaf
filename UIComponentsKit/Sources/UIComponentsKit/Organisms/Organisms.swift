@@ -26,16 +26,18 @@ public enum Organisms {
     public enum Sections {
         @MainActor public static func featured<Item: Hashable, Content: View>(
                     _ model: FeaturedSectionModel<Item>,
-                    @ViewBuilder cell: @escaping (Item) -> Content
+                    @ViewBuilder cell: @escaping (Item) -> Content,
+                    onHeaderTap: @escaping ()->() = {}
                 ) -> some View {
-                    FeaturedSection(model, cell: cell)
+                    FeaturedSection(model, cell: cell, onHeaderTap: onHeaderTap)
                 }
         
         @MainActor public static func family<Item: Hashable, Content: View>(
                     _ model: FamilySectionModel<Item>,
-                    @ViewBuilder cell: @escaping (Item) -> Content
+                    @ViewBuilder cell: @escaping (Item) -> Content,
+                    onHeaderTap: @escaping ()->() = {}
                 ) -> some View {
-                    FamilySection(model, cell: cell)
+                    FamilySection(model, cell: cell, onHeaderTap: onHeaderTap)
                 }
         
         @MainActor public static func familyDetails<Item: Hashable, Content: View>(

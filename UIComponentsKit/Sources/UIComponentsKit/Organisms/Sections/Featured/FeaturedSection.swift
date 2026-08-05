@@ -10,13 +10,14 @@ import SwiftUI
 struct FeaturedSection<Item: Hashable, Content: View>: View {
     private let model: FeaturedSectionModel<Item>
     private let cell: (Item) -> Content
-    let onHeaderTap: ()->() = {}
+    var onHeaderTap: ()->() = {}
     
     init(_ model: FeaturedSectionModel<Item>,
          @ViewBuilder cell: @escaping (Item) -> Content,
-         onHeaderTap: ()->() = {}) {
+         onHeaderTap: @escaping ()->() = {}) {
         self.model = model
         self.cell = cell
+        self.onHeaderTap = onHeaderTap
     }
     public var body: some View {
         VStack(spacing: .zero) {
@@ -27,7 +28,7 @@ struct FeaturedSection<Item: Hashable, Content: View>: View {
                 if let buttonTitle = model.buttonTitle {
                     BasicButton(.init(title: buttonTitle,
                                       style: .clear))
-                                {
+                    {
                         onHeaderTap()
                     }
                     .frame(width: Tokens.Layout.size(.sixtyFour))
@@ -57,5 +58,5 @@ struct FeaturedSection<Item: Hashable, Content: View>: View {
                            title: "Monstera Deliciosa"))
         .frame(minWidth: 350, minHeight: 400, maxHeight: .infinity)
     }
-                    )
+    )
 }
