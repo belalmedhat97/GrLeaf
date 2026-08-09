@@ -6,7 +6,6 @@
 //
 
 import Foundation
-import Foundation
 import SwiftUI
 struct HomeTabViewUIFactory {
     private let appContainer: AppDependencies
@@ -21,7 +20,7 @@ struct HomeTabViewUIFactory {
         case .familyDetails(let info):
             FamilyDetailsView(.init(FamilyDependenciesImpl(info: info, appContainer: appContainer)))
         case .seeAll(let type):
-            SeeAllView(.init(SeeAllViewDependenciesImpl(type: type, client: appContainer.client)))
+            SeeAllView(.init(SeeAllViewDependenciesImpl(type: type, appContainer: appContainer)))
         }
     }
     

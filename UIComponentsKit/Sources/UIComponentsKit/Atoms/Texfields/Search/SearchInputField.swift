@@ -32,7 +32,7 @@ struct SearchInputField: View {
                         }
                     }
                     Button {
-                        model.onTextChanged(model.text)
+
                     } label: {
                         Image(Tokens.Icons.Objects.Generics.filter)
                             .frame(width: Tokens.Layout.size(.fortyEight),

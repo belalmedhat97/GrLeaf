@@ -9,13 +9,15 @@ import SwiftUI
 import UIComponentsKit
 struct FeedsView: View {
     @Bindable private var viewModel: FeedsViewModel
-    private let factory: FeedsUIViewFactory
+    @State private var factory: FeedsUIViewFactory
 
-    init(_ viewModel: FeedsViewModel, factory: FeedsUIViewFactory) {
+    init(_ viewModel: FeedsViewModel,
+         factory: FeedsUIViewFactory) {
         self.viewModel = viewModel
         self.factory = factory
     }
     var body: some View {
+        NavigationStack(path: $viewModel.router.path) {
             ScrollView(.vertical, showsIndicators: false) {
                 LazyVStack(spacing: Tokens.Layout.size(.sixteen)) {
                     if let plant = viewModel.plantPerDaySection {
@@ -53,6 +55,14 @@ struct FeedsView: View {
         .task {
             viewModel.loadFeedsIfNeeded()
         }
+        .navigationDestination(for: FeedsRoutes.self) { screen in
+            factory.makeScreen(screen)
+        }
+        .fullScreenCover(item: $viewModel.router.sheet) { sheet in
+            factory.makeSheet(sheet)
+        }
+        }
+            
     }
 }
 

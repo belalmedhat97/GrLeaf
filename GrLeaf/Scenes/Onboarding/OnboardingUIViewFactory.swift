@@ -25,8 +25,7 @@ struct OnboardingUIViewFactory {
         case .forgotPassword:
             ForgotPassword(.init(ForgotPasswordDependenciesImpl(appContainer: appContainer)))
         case .home:
-            HomeTabView(.init(HomeTabDependenciesImpl(appContainer: appContainer)),
-                        factory: HomeTabViewUIFactory(appContainer: appContainer))
+            HomeTabView(.init(HomeTabDependenciesImpl(appContainer: appContainer)))
         }
     }
 

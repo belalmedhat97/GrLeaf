@@ -15,43 +15,52 @@ enum SeeAllContent {
 @Observable
 @MainActor
 final class SeeAllViewModel {
-    private let dependencies: SeeAllViewDependencies
-    var state: ViewState<SeeAllContent> = .idle
-    private var  searchField: SearchInputFieldModel
+    var dependencies: SeeAllViewDependencies
+    var content: SeeAllContent
+    private var searchField: SearchInputFieldModel
     private let debouncer = Debouncer(duration: .milliseconds(500))
-    
+    var router: MainTabViewRouter
+    var featuredCards: [FeaturedCardModel] = []
+    var FamilyCards: [FamilyCardModel] = []
+    var currentPage = 0
+    var canLoadMore = true
     init(_ dependencies: SeeAllViewDependencies) {
         self.dependencies = dependencies
-        searchField = .init(placeholder: dependencies.type == .plant ? "Search Plant" : "Search family",
-                            text: "",
-                            style: .primary)
-        searchField.onTextChanged = { [weak self] newText in
+        self.searchField = dependencies.searchField
+        self.content = dependencies.content
+        self.router = dependencies.router
+        self.searchField.onTextChanged = { [weak self] newText in
             self?.debouncer.run { [weak self] in
                 await self?.performSearch(newText)
             }
         }
+        print("seeAll is initialized")
+
     }
     
     func loadInformation() async {
-        state = .loading
-        switch dependencies.type {
-        case .plant:
-            await getPlants(by: .init())
-        case .family:
-            await getFamilies(by: .init())
+        if canLoadMore {
+            currentPage += 1
+            switch dependencies.type {
+            case .plant:
+                await getPlants(by: .init(page: String(currentPage)))
+            case .family:
+                await getFamilies(by: .init(page: String(currentPage)))
+            }
         }
     }
     
     private func getPlants(by query: PlantsFeedQuery) async {
         do {
             let result = try await dependencies.seeAllUseCase.getPlants(query: query)
+            canLoadMore = result.pagination.current == result.pagination.last ? false : true
             let plants = mapPlantsToCard(result.plants)
+            featuredCards.append(contentsOf: plants)
             let info: SeeAllPageModel<FeaturedCardModel> = .init(header: getHeader(result.total),
                                                                  searchField: searchField,
-                                                                 list: getList(from: plants))
-            state = .loaded(.plants(info))
+                                                                 listState: .loaded(getList(from: featuredCards)))
+            self.content = .plants(info)
         } catch {
-            state = .failed(error)
             print(error)
         }
     }
@@ -59,13 +68,14 @@ final class SeeAllViewModel {
     private func getFamilies(by query: FamiliesFeedQuery) async {
         do {
             let result = try await dependencies.seeAllUseCase.getFamilies(query: query)
+            canLoadMore = result.pagination.current == result.pagination.last ? false : true
             let families = result.data.map({ FamilyCardModel(id: $0.id, name: $0.name, commonName: $0.commonName, slug: $0.slug, division: $0.divisionOrder?.name)})
+            FamilyCards.append(contentsOf: families)
             let info: SeeAllPageModel<FamilyCardModel> = .init(header: getHeader(result.total),
                                                                searchField: searchField,
-                                                               list: getList(from: families))
-            state = .loaded(.families(info))
+                                                               listState: .loaded(getList(from: FamilyCards)))
+            self.content = .families(info)
         } catch {
-            state = .failed(error)
             print(error)
         }
     }
@@ -109,13 +119,6 @@ final class SeeAllViewModel {
         return plantCards
     }
     
-    func searchTextChanged() {
-        let query = searchField.text
-        debouncer.run { [weak self] in
-            await self?.performSearch(query)
-        }
-    }
-    
     private func performSearch(_ query: String) async {
         switch dependencies.type {
         case .plant:
@@ -125,16 +128,35 @@ final class SeeAllViewModel {
         }
     }
     
-//    func openDetails(_ type: feedType, for id: Int) {
-//        switch type {
-//        case .plant:
-//            router.push(.plantDetails(String(id)))
-//        case .family:
-//            guard let family = familySection?.items.filter({ $0.id == id }).first else { return }
-//            let info = FamilyInfoScreenModel.init(id: String(family.id), name: family.name, slug: family.slug)
-//            router.push(.familyDetails(info))
-//
-//        }
-//    }
+    func openDetails(_ type: SeeAllPageType, for id: Int) {
+        switch type {
+        case .plant:
+            router.push(.plantDetails(String(id)))
+        case .family:
+            let info = FamilyInfoScreenModel.init(id: String(id),
+                                                  name: "family.name",
+                                                  slug: "family.slug")
+            router.push(.familyDetails(info))
+        }
+    }
+    
+    func onLoadMore(_ currentItemId: Int) async {
+        var lastItemId = 0
+        switch dependencies.type {
+        case .plant:
+            guard let lastCard = featuredCards.last else { return }
+            lastItemId = lastCard.id
+        case .family:
+            guard let lastCard = FamilyCards.last else { return }
+            lastItemId = lastCard.id
+        }
+        if currentItemId == lastItemId {
+            await loadInformation()
+        }
+    }
+    
+    deinit {
+        print("seeAll is deinit")
+    }
 }
 

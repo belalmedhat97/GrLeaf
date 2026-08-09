@@ -9,15 +9,11 @@ import SwiftUI
 import NetworkKit
 struct HomeTabView: View {
     @Bindable var viewModel: HomeTabViewModel
-    private let factory: HomeTabViewUIFactory
 
-    init(_ viewModel: HomeTabViewModel,
-         factory: HomeTabViewUIFactory) {
+    init(_ viewModel: HomeTabViewModel) {
         self.viewModel = viewModel
-        self.factory = factory
     }
     var body: some View {
-        NavigationStack(path: $viewModel.router.path) {
             TabView {
                 Tab("Home", systemImage: "house") {
                     FeedsView(viewModel.feedsViewModel,
@@ -30,16 +26,9 @@ struct HomeTabView: View {
                     EmptyView()
                 }
             }
-            .navigationDestination(for: FeedsRoutes.self) { screen in
-                factory.makeScreen(screen)
-            }
-            .fullScreenCover(item: $viewModel.router.sheet) { sheet in
-                factory.makeSheet(sheet)
-            }
-        }
     }
 }
 
 #Preview {
-    HomeTabView(HomeTabViewModel(HomeTabDependenciesImpl(appContainer: AppContainer())), factory: HomeTabViewUIFactory(appContainer: AppContainer()))
+    HomeTabView(HomeTabViewModel(HomeTabDependenciesImpl(appContainer: AppContainer())))
 }

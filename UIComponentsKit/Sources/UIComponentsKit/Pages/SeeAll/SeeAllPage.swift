@@ -21,12 +21,23 @@ struct SeeAllPage<Item: Hashable, Content: View>: View {
             Molecules.Headers.seeAll(model.header)
             SearchInputField(model.searchField)
             Divider().padding(.horizontal, -16)
-            VerticalGrid(
-                items: model.list.items,
-                columns: model.list.rows,
-                spacing: model.list.spacing,
-                cell: cell
-            )
+            switch model.listState {
+            case .idle:
+                EmptyView()
+            case .loading:
+                LoaderProgress()
+            case .loaded(let item):
+                VerticalGrid(
+                    items: item.items,
+                    columns: item.rows,
+                    spacing: item.spacing,
+                    cell: cell
+                )
+            case .failed:
+                EmptyView()
+            }
+            Spacer()
+
         }.padding(.horizontal, 16)
     }
 }
@@ -46,7 +57,7 @@ struct SeeAllPage<Item: Hashable, Content: View>: View {
                                       spacing: Tokens.Layout.size(.sixteen))
     SeeAllPage(.init(header: .init(title: title,
                                    itemsAvailable: itemsAvailable), searchField: searchField,
-                     list: list),
+                     listState: .loaded(list)),
                cell: { item in
         
         FamilyCard(.init(id: 1,
