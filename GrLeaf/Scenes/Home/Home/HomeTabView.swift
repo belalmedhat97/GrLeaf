@@ -8,7 +8,7 @@
 import SwiftUI
 import NetworkKit
 struct HomeTabView: View {
-    @Bindable var viewModel: HomeTabViewModel
+    @State var viewModel: HomeTabViewModel
 
     init(_ viewModel: HomeTabViewModel) {
         self.viewModel = viewModel

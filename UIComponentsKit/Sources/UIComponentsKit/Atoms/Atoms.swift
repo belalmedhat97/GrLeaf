@@ -45,10 +45,6 @@ public enum Atoms {
         @MainActor public static func secure(_ model: BasicInputFieldModel) -> some View {
             return SecureInputField(model)
         }
-        
-        @MainActor public static func search(_ model: SearchInputFieldModel) -> some View {
-            return SearchInputField(model)
-        }
     }
     
     public enum Segments {

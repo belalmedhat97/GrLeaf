@@ -38,9 +38,7 @@ struct PlantsFeedRequest: APIRequest {
          if let name = query.id {
             items.append(URLQueryItem(name: "id", value: name))
         }
-        if let page = query.page {
-            items.append(URLQueryItem(name: "page", value: String(page)))
-        }
+            items.append(URLQueryItem(name: "page", value: String(query.page)))
         return items
     }
 }
@@ -87,14 +85,17 @@ struct PlantsFeedProviderImpl: PlantsFeedProvider {
 }
 struct PlantsFeedQuery {
     let id: String?
-    let page: String?
-    let search: String?
+    var page: Int
+    var search: String?
+    var filterParams: [String: String]?
     init(id: String? = nil,
-         page: String? = nil,
-         search: String? = nil) {
+         page: Int = 1,
+         search: String? = nil,
+         filterParams: [String: String]? = nil) {
         self.id = id
         self.page = page
         self.search = search
+        self.filterParams = filterParams
     }
 }
 
@@ -102,11 +103,14 @@ struct FamiliesFeedQuery {
     let id: String?
     let page: String?
     let search: String?
+    let filterParams: [String: String]?
     init(id: String? = nil,
          page: String? = nil,
-         search: String? = nil) {
+         search: String? = nil,
+         filterParams: [String: String]? = nil) {
         self.id = id
         self.page = page
         self.search = search
+        self.filterParams = filterParams
     }
 }

@@ -8,9 +8,9 @@
 import SwiftUI
 import UIComponentsKit
 struct SeeAllView: View {
-    private let viewModel: SeeAllViewModel
+    @State var viewModel: SeeAllViewModel
     init(_ viewModel: SeeAllViewModel) {
-        self.viewModel = viewModel
+        _viewModel = State(initialValue: viewModel)
     }
     var body: some View {
         ZStack {
@@ -39,9 +39,6 @@ struct SeeAllView: View {
                         }
                 }
             }
-        }
-        .task {
-            await viewModel.loadInformation()
         }
     }
 }

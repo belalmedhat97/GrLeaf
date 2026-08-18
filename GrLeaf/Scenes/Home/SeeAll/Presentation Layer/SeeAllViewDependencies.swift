@@ -33,7 +33,7 @@ struct SeeAllViewDependenciesImpl: SeeAllViewDependencies {
     var  searchField: SearchInputFieldModel {
         let searchField: SearchInputFieldModel = .init(placeholder: type == .plant ? "Search Plant" : "Search family",
                             text: "",
-                            style: .primary)
+                                                       style: .primary)
         return searchField
     }
     var header: SeeAllHeaderModel {

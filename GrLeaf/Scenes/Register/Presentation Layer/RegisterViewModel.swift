@@ -42,20 +42,7 @@ final class RegisterViewModel {
         }
     }
     
-    private func bind() {
-//        // 🔗 Connect child → parent
-//        signInForm.signButton.onTap
-//            .sink { [weak self] in
-//                self?.handleSignInTap()
-//            }
-//            .store(in: &cancellables)
-        
-//        signUpForm.signButton.onTap
-//            .sink { [weak self] in
-//                self?.handleSignUpTap()
-//            }
-//            .store(in: &cancellables)
-        
+    private func bind() {        
         signInForm.forgetButton.onTap
             .sink { [weak self] in
                 self?.goToForgotPassword()
@@ -116,7 +103,7 @@ final class RegisterViewModel {
     
     private func goToEmailVerification(for email: String) {
         dependencies.authCoordinator.presnt(screen: .emailVerification(email: email),
-                            onDismiss: {
+                                            onDismiss: { _ in
             Task {
                 await self.signin()
             }

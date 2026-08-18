@@ -27,8 +27,10 @@ struct HomeTabViewUIFactory {
     @ViewBuilder
     func makeSheet(_ sheet: FeedsSheets) -> some View {
         switch sheet {
-        case .filter:
-            EmptyView()
+        case .filter(let selectedFilters, let type):
+            FilterView(.init(screenType: type,
+                             selectedFilters: selectedFilters,
+                             router: appContainer.tabRouter))
         }
     }
 }

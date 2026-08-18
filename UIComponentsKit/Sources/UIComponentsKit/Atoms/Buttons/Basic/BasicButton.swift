@@ -21,7 +21,7 @@ public struct BasicButton: View {
             onTap()
         } label: {
             Text(model.title)
-                .frame(maxWidth: .infinity, minHeight: 60)
+                .frame(maxWidth: .infinity, minHeight: 60, alignment: model.alignment)
                 .foregroundStyle(model.style.foreground)
                 .background(model.style.background)
                 .clipShape(RoundedRectangle(cornerRadius: Tokens.Layout.Components.buttonCornerRadius))
@@ -31,7 +31,6 @@ public struct BasicButton: View {
 }
 
 #Preview {
-    var cancellables = Set<AnyCancellable>()
     let model: BasicButtonModel = .init(title: "Get Started", style: .primary)
     BasicButton(model) {
         print("got tapped")

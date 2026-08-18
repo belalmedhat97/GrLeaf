@@ -19,7 +19,7 @@ struct SeeAllPage<Item: Hashable, Content: View>: View {
     var body: some View {
         VStack(spacing: 16) {
             Molecules.Headers.seeAll(model.header)
-            SearchInputField(model.searchField)
+            SearchBar(model.searchField)
             Divider().padding(.horizontal, -16)
             switch model.listState {
             case .idle:
@@ -50,7 +50,7 @@ struct SeeAllPage<Item: Hashable, Content: View>: View {
     
     let itemsAvailable: BasicLabelModel = .init(text: "123234 plants",
                                                 style: .hint)
-    let searchField: SearchInputFieldModel = .init(placeholder: "Search plants", text: "", style: .primary)
+    let searchField: SearchInputFieldModel = .init(placeholder: "Search plants", text: "", style: .primary, onFilterTap: {})
     
     let list: SeeAllListModel = .init(items: Array(1...20),
                                       rows: [GridItem(.flexible())],

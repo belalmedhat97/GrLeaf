@@ -22,6 +22,11 @@ struct SeeAllUseCaseImpl: SeeAllUseCase {
         return plantsFeaturedDto.toEntity()
     }
     
+    func getSpecies(query: PlantsFeedQuery) async throws -> PlantsFeedEntity {
+        let speciesDto = try await repository.getSpecies(query: query)
+        return speciesDto.toEntity()
+    }
+    
     func getFamilies(query: FamiliesFeedQuery) async throws -> PlantsFamilyEntity {
         let plantsFamilyDto = try await repository.getFamilies(query: query)
         return plantsFamilyDto.toEntity()

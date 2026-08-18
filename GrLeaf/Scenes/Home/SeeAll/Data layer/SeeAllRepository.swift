@@ -9,6 +9,7 @@ import Foundation
 protocol SeeAllRepository {
     func getPlants(query: PlantsFeedQuery) async throws -> PlantsFeedDTO
     func getFamilies(query: FamiliesFeedQuery) async throws -> PlantsFamilyDTO
+    func getSpecies(query: PlantsFeedQuery) async throws -> PlantsFeedDTO
 }
 class SeeAllRepositoryImpl: SeeAllRepository {
     private let provider: SeeAllProvider
@@ -26,6 +27,12 @@ class SeeAllRepositoryImpl: SeeAllRepository {
     func getFamilies(query: FamiliesFeedQuery) async throws -> PlantsFamilyDTO
     {
        let response = try await provider.getFamilies(query: query)
+        return response
+    }
+    
+    func getSpecies(query: PlantsFeedQuery) async throws -> PlantsFeedDTO
+    {
+        let response = try await provider.getPlants(query: query)
         return response
     }
 }

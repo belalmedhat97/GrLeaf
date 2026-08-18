@@ -40,7 +40,7 @@ final class FeedsViewModel {
     
     private func loadFeatured() async throws -> [FeaturedCardModel] {
         let weekOfYear = Calendar.current.component(.weekOfYear, from: Date())
-        let response = try await dependencies.plantsFeedsUseCase.getPlants(query: .init(page: String(weekOfYear)))
+        let response = try await dependencies.plantsFeedsUseCase.getPlants(query: .init(page: weekOfYear))
         let featuredPlantCards: [FeaturedCardModel] = response.plants.map { plant in
             let url = URL(string: plant.imageUrl)
             let title = plant.commonName

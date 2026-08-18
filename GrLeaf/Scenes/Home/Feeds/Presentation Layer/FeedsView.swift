@@ -8,7 +8,7 @@
 import SwiftUI
 import UIComponentsKit
 struct FeedsView: View {
-    @Bindable private var viewModel: FeedsViewModel
+    @State private var viewModel: FeedsViewModel
     @State private var factory: FeedsUIViewFactory
 
     init(_ viewModel: FeedsViewModel,
@@ -58,8 +58,9 @@ struct FeedsView: View {
         .navigationDestination(for: FeedsRoutes.self) { screen in
             factory.makeScreen(screen)
         }
-        .fullScreenCover(item: $viewModel.router.sheet) { sheet in
+        .sheet(item: $viewModel.router.sheet) { sheet in
             factory.makeSheet(sheet)
+                .presentationDragIndicator(.visible)
         }
         }
             

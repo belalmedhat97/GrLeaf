@@ -10,6 +10,7 @@ public enum ButtonStyles {
     case primary
     case secondary
     case clear
+    case destroy
 
     var background: Color {
         switch self {
@@ -19,12 +20,14 @@ public enum ButtonStyles {
             return Tokens.Colors.Backgrounds.lightGreen
         case .clear:
             return .clear
+        case .destroy:
+            return .red
         }
     }
 
     var foreground: Color {
         switch self {
-        case .primary:
+        case .primary, .destroy:
             return .white
         case .secondary:
             return Tokens.Colors.Texts.primary

@@ -38,7 +38,7 @@ final class HomeCoordinator {
         }
     }
     
-    func presnt(screen: AppSheet, onDismiss: (() -> Void)? = nil) {
+    func presnt(screen: AppSheet, onDismiss: ((SheetResult<Any>) -> Void)? = nil) {
         switch screen {
         case .emailVerification(let email):
             router.presentSheet(.emailVerification(email: email), onDismiss: onDismiss)
@@ -46,6 +46,6 @@ final class HomeCoordinator {
     }
     
     func dismiss() {
-        self.router.dismissSheet()
+        self.router.dismissSheet(.cancelled)
     }
 }

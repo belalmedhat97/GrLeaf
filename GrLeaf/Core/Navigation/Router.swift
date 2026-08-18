@@ -15,15 +15,21 @@ protocol AppRouter<screens, sheets>: AnyObject {
 
     var path: NavigationPath { get set }
     var sheet: sheets? { get set }
-    var sheetDismissAction: (() -> Void)? { get set }
+    var sheetDismissAction: ((SheetResult<Any>) -> Void)? { get set }
 
     func push(_ screen: screens)
     func pop()
     func popToRoot()
     func resetPath()
     
-    func presentSheet(_ screen: sheets, onDismiss: (() -> Void)?)
-    func dismissSheet()
+    func presentSheet(_ screen: sheets, onDismiss: ((SheetResult<Any>) -> Void)?)
+    func dismissSheet(_ info: SheetResult<Any>)
+
+}
+
+enum SheetResult<Value> {
+    case success(Value)
+    case cancelled
 }
 
 extension AppRouter {
@@ -46,16 +52,16 @@ extension AppRouter {
     
     // MARK: - Sheet Navigation
 
-    func presentSheet(_ screen: sheets, onDismiss: (() -> Void)? = nil) {
+    func presentSheet(_ screen: sheets, onDismiss: ((SheetResult<Any>) -> Void)? = nil) {
         self.sheet = screen
         self.sheetDismissAction = onDismiss
     }
     
-    func dismissSheet() {
+    func dismissSheet(_ info: SheetResult<Any>) {
         self.sheet = nil
         let action = sheetDismissAction
         self.sheetDismissAction = nil
-        action?()
+        action?(info)
     }
 }
 enum Screens: Hashable {
@@ -83,7 +89,7 @@ final class Router: @MainActor AppRouter {
     
     var path = NavigationPath()
     var sheet: sheets?
-    internal var sheetDismissAction: (() -> Void)?
+    internal var sheetDismissAction: ((SheetResult<Any>) -> Void)?
 
     // MARK: - Stack Navigation
     
@@ -105,16 +111,16 @@ final class Router: @MainActor AppRouter {
     }
     // MARK: - Sheet Navigation
     
-    func presentSheet(_ screen: sheets, onDismiss: (() -> Void)? = nil) {
+    func presentSheet(_ screen: sheets, onDismiss: ((SheetResult<Any>) -> Void)? = nil) {
         self.sheet = screen
         self.sheetDismissAction = onDismiss
     }
     
-    func dismissSheet() {
+    func dismissSheet(_ info: SheetResult<Any>) {
         self.sheet = nil
         let action = sheetDismissAction
         self.sheetDismissAction = nil
-        action?()
+        action?(info)
     }
 }
 
@@ -127,7 +133,7 @@ class HomeRouter: AppRouter {
     
     var path = NavigationPath()
     var sheet: Sheets?
-    internal var sheetDismissAction: (() -> Void)?
+    internal var sheetDismissAction: ((SheetResult<Any>) -> Void)?
 
     // Push Logic
     func push(_ screen: Screens) {
@@ -147,15 +153,16 @@ class HomeRouter: AppRouter {
         path = NavigationPath()
     }
     // Presentation Logic
-    func presentSheet(_ screen: Sheets, onDismiss: (() -> Void)?) {
+    func presentSheet(_ screen: sheets, onDismiss: ((SheetResult<Any>) -> Void)? = nil) {
         self.sheet = screen
         self.sheetDismissAction = onDismiss
     }
-    func dismissSheet() {
+    
+    func dismissSheet(_ info: SheetResult<Any>) {
         self.sheet = nil
         let action = sheetDismissAction
         self.sheetDismissAction = nil
-        action?()
+        action?(info)
     }
 }
 
@@ -167,7 +174,7 @@ class AuthRouter: AppRouter {
     
     var path = NavigationPath()
     var sheet: Sheets?
-    internal var sheetDismissAction: (() -> Void)?
+    internal var sheetDismissAction: ((SheetResult<Any>) -> Void)?
 
     // Push Logic
     func push(_ screen: Screens) {
@@ -187,15 +194,16 @@ class AuthRouter: AppRouter {
         path = NavigationPath()
     }
     // Presentation Logic
-    func presentSheet(_ screen: Sheets, onDismiss: (() -> Void)?) {
+    func presentSheet(_ screen: sheets, onDismiss: ((SheetResult<Any>) -> Void)? = nil) {
         self.sheet = screen
         self.sheetDismissAction = onDismiss
     }
-    func dismissSheet() {
+    
+    func dismissSheet(_ info: SheetResult<Any>) {
         self.sheet = nil
         let action = sheetDismissAction
         self.sheetDismissAction = nil
-        action?()
+        action?(info)
     }
 }
 
@@ -206,7 +214,7 @@ class FeedsRouter: AppRouter {
     
     var path = NavigationPath()
     var sheet: sheets?
-    var sheetDismissAction: (() -> Void)?
+    var sheetDismissAction: ((SheetResult<Any>) -> Void)?
 }
 
 
@@ -217,5 +225,5 @@ class MainTabViewRouter: AppRouter {
     
     var path = NavigationPath()
     var sheet: sheets?
-    var sheetDismissAction: (() -> Void)?
+    var sheetDismissAction: ((SheetResult<Any>) -> Void)?
 }

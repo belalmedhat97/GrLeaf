@@ -13,11 +13,11 @@ enum FeedsRoutes: Hashable {
 }
 
 enum FeedsSheets: Identifiable, Hashable {
+    case filter([String: String], SeeAllPageType)
+    
     var id: String {
         switch self {
         case .filter: return "filter"
         }
     }
-    
-    case filter
 }

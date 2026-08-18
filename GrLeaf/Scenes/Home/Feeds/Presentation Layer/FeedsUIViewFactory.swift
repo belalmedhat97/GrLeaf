@@ -7,6 +7,7 @@
 
 import Foundation
 import SwiftUI
+import UIComponentsKit
 struct FeedsUIViewFactory {
     private let appContainer: AppDependencies
     init(appContainer: AppDependencies) {
@@ -27,8 +28,10 @@ struct FeedsUIViewFactory {
     @ViewBuilder
     func makeSheet(_ sheet: FeedsSheets) -> some View {
         switch sheet {
-        case .filter:
-            EmptyView()
+        case .filter(let selectedFilters, let type):
+            FilterView(.init(screenType: type,
+                             selectedFilters: selectedFilters,
+                             router: appContainer.tabRouter))
         }
     }
 }

@@ -9,9 +9,12 @@ import SwiftUI
 public final class BasicButtonModel {
     let title: String
     let style: ButtonStyles
+    let alignment: Alignment
     public init(title: String,
-                style: ButtonStyles) {
+                style: ButtonStyles,
+                alignment: Alignment = .center) {
         self.title = title
         self.style = style
+        self.alignment = alignment
     }
 }

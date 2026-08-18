@@ -16,5 +16,9 @@ public enum Pages {
                                                                             cell: @escaping (Item) -> Content) -> some View {
             SeeAllPage(model, cell: cell)
         }
+        
+        @MainActor public static func filter(_ model: FilterPageModel) -> some View {
+            FilterPage(model)
+        }
     }
 }
