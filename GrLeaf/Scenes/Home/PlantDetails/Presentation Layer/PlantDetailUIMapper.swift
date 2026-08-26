@@ -97,7 +97,6 @@ struct PlantDetailsUIMapper {
     }
     
     func getDistributions() -> DistributionsSectionModel? {
-        guard let plant = self.details?.plant else { return nil }
         let title = SectionTitleModel(title: "Distribution", systemIcon: "mappin.and.ellipse")
         let locations: [PlantMapModel] = countries.map({ PlantMapModel(country: $0.country, coordinates: $0.coordinate) })
         let locationsTitles: [chipModel] = countries.map { chipModel(icon: $0.flag, text: $0.country) }
@@ -109,7 +108,7 @@ struct PlantDetailsUIMapper {
         let title = SectionTitleModel(title: "Classification", systemIcon: "arrow.triangle.merge")
         let family = plant.family.name
         let genus = plant.genus.name
-        let species = plant.mainSpecies.scientificName
+        let species = plant.mainSpecies?.scientificName ?? ""
         let taxonomy: [TaxonomyNodeModel] = [.init(rank: "Family", name: family),
                                              .init(rank: "Genus", name: genus),
                                              .init(rank: "Species", name: species, isActive: true)]

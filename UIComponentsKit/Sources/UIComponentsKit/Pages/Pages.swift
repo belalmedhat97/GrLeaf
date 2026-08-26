@@ -7,7 +7,7 @@
 
 import SwiftUI
 public enum Pages {
-    public enum Details {
+    public enum Screens {
         @MainActor public static func plant(_ model: PlantDetailsPageModel) -> some View {
             PlantDetailsPage(model)
         }
@@ -17,8 +17,14 @@ public enum Pages {
             SeeAllPage(model, cell: cell)
         }
         
+        @MainActor public static func familyDetails(_ model: FamilyDetailsPageModel) -> some View {
+            FamilyDetailsPage(model)
+        }
+    }
+    public enum Sheets {
         @MainActor public static func filter(_ model: FilterPageModel) -> some View {
             FilterPage(model)
         }
     }
+    
 }

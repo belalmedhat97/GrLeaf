@@ -21,6 +21,7 @@ struct FamilyAvatar: View {
                 )
             )
             .frame(width: 58, height: 58)
+            .shadow(color: .gray, radius: 0.8)
             .overlay {
                 Text(String(title.prefix(2)).uppercased())
                     .font(.title3.weight(.bold))

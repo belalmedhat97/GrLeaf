@@ -27,7 +27,7 @@ struct PlantDetailsDataEntity: Sendable {
     let observations: String?
     let vegetable: Bool
     let links: PlantDetailsLinksEntity
-    let mainSpecies: PlantDetailsSpeciesEntity
+    let mainSpecies: PlantDetailsSpeciesEntity?
     let genus: PlantDetailsGenusEntity
     let family: PlantDetailsFamilyEntity
     let species: [PlantDetailsSpeciesSummaryEntity]

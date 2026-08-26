@@ -13,21 +13,20 @@ protocol FamilyDependencies {
 }
 struct FamilyDependenciesImpl: FamilyDependencies {
         
-    var authCoordinator: AuthCoordinator {
-        return AuthCoordinator(router: AuthRouter())
-    }
-    var familyDetailsUseCase: FamilyDetailsUseCase {
-        let provider = FamilyDetailsProviderImpl(client: appContainer.client)
-        let repo = FamilyDetailsRepositoryImpl(provider: provider)
-        return FamilyDetailsUseCaseImpl(repository: repo)
-    }
-    
     var info: FamilyInfoScreenModel
     var appContainer: AppDependencies
+    var authCoordinator: AuthCoordinator
+    var familyDetailsUseCase: FamilyDetailsUseCase
+
     init(info: FamilyInfoScreenModel,
          appContainer: AppDependencies) {
         self.info = info
         self.appContainer = appContainer
+        self.authCoordinator = AuthCoordinator(router: AuthRouter())
+        let provider = FamilyDetailsProviderImpl(client: appContainer.client)
+        let repo = FamilyDetailsRepositoryImpl(provider: provider)
+        self.familyDetailsUseCase = FamilyDetailsUseCaseImpl(repository: repo)
+        
     }
 }
 
@@ -35,4 +34,5 @@ struct FamilyInfoScreenModel: Hashable {
     let id: String
     let name: String
     let slug: String
+    let division: String?
 }

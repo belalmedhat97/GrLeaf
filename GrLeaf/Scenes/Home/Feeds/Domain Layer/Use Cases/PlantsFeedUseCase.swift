@@ -8,8 +8,8 @@
 import Foundation
 protocol PlantsFeedUseCase {
     func getPlantDetails(by id: Int) async throws -> PlantDetailsEntity
-    func getPlants(query: PlantsFeedQuery) async throws -> PlantsFeedEntity
-    func getFamilies(query: FamiliesFeedQuery) async throws -> PlantsFamilyEntity
+    func getPlants(query: SearchQuery) async throws -> PlantsFeedEntity
+    func getFamilies(query: SearchQuery) async throws -> PlantsFamilyEntity
 }
 
 class PlantsFeedUseCaseImpl: PlantsFeedUseCase {
@@ -24,12 +24,12 @@ class PlantsFeedUseCaseImpl: PlantsFeedUseCase {
         return plantDetailsDto.toEntity()
     }
     
-    func getPlants(query: PlantsFeedQuery) async throws -> PlantsFeedEntity {
+    func getPlants(query: SearchQuery) async throws -> PlantsFeedEntity {
         let plantsFeaturedDto = try await plantsFeedRepository.getPlants(query: query)
         return plantsFeaturedDto.toEntity()
     }
     
-    func getFamilies(query: FamiliesFeedQuery) async throws -> PlantsFamilyEntity {
+    func getFamilies(query: SearchQuery) async throws -> PlantsFamilyEntity {
         let plantsFamilyDto = try await plantsFeedRepository.getFamilies(query: query)
         return plantsFamilyDto.toEntity()
     }

@@ -14,9 +14,9 @@ struct SeeAllView: View {
     }
     var body: some View {
         ZStack {
-            switch viewModel.content {
-            case .plants(let page):
-                Pages.Details.seeAll(page) { item in
+//            switch viewModel.content {
+//            case .plants(let page):
+            Pages.Screens.seeAll(viewModel.seeAllInformation) { item in
                     Molecules.Cards.featured(item)
                         .frame(width: 300, height: 460)
                         .onTapGesture {
@@ -27,21 +27,20 @@ struct SeeAllView: View {
                             }
                         }
                 }
-            case .families(let page):
-                Pages.Details.seeAll(page) { item in
-                    Molecules.Cards.family(item)
-                        .onTapGesture {
-                            viewModel.openDetails(.family, for: item.id)
-                        }.onAppear {
-                            Task {
-                                await viewModel.onLoadMore(item.id)
-                            }
-                        }
-                }
+//            case .families(let page):
+//                Pages.Screens.seeAll(page) { item in
+//                    Molecules.Cards.family(item)
+//                        .onTapGesture {
+//                            viewModel.openDetails(.family, for: item.id)
+//                        }.onAppear {
+//                            Task {
+//                                await viewModel.onLoadMore(item.id)
+//                            }
+//                        }
+//                }
             }
         }
     }
-}
 
 #Preview {
     let appContiner = AppContainer()

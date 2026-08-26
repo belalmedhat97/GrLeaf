@@ -21,6 +21,8 @@ struct HomeTabViewUIFactory {
             FamilyDetailsView(.init(FamilyDependenciesImpl(info: info, appContainer: appContainer)))
         case .seeAll(let type):
             SeeAllView(.init(SeeAllViewDependenciesImpl(type: type, appContainer: appContainer)))
+        case .search:
+            SearchView(.init(SearchViewDependenciesImpl(appContainer: appContainer)))
         }
     }
     

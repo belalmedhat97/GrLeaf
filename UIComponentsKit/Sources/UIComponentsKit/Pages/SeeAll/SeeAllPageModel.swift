@@ -7,24 +7,19 @@
 
 import Foundation
 import SwiftUI
-public enum ViewState<T> {
-    case idle
-    case loading
-    case loaded(T)
-    case failed(Error)
-}
 enum SeeAllCellType {
     case plant
     case family
 }
-public struct SeeAllPageModel<Item: Hashable> {
-    let header: SeeAllHeaderModel
+@Observable
+public class SeeAllPageModel<Item: Hashable> {
+    public var header: SeeAllHeaderModel
     let searchField: SearchInputFieldModel
-    public var listState: ViewState<SeeAllListModel<Item>> = .idle
+    public var listState: ViewState<SeeAllListModel<Item>, ViewStateModel> = .idle
 
     public init(header: SeeAllHeaderModel,
                 searchField: SearchInputFieldModel,
-                listState: ViewState<SeeAllListModel<Item>>) {
+                listState: ViewState<SeeAllListModel<Item>, ViewStateModel>) {
         self.header = header
         self.searchField = searchField
         self.listState = listState

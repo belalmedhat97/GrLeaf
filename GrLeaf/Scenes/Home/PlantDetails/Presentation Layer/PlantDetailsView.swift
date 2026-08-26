@@ -20,7 +20,7 @@ struct PlantDetailsView: View {
             case .loading:
                 Atoms.Views.loader()
             case .loaded(let information):
-                Pages.Details.plant(information)
+                Pages.Screens.plant(information)
             case .failed(let error):
                 EmptyView()
             }

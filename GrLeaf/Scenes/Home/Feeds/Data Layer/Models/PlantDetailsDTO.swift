@@ -25,7 +25,7 @@ struct PlantDetailsDataDTO: Decodable, Sendable {
     let commonName: String?
     let slug: String
     let scientificName: String
-    let mainSpeciesId: Int
+    let mainSpeciesId: Int?
     let imageUrl: String?
     let year: Int?
     let bibliography: String?
@@ -35,7 +35,7 @@ struct PlantDetailsDataDTO: Decodable, Sendable {
     let observations: String?
     let vegetable: Bool?
     let links: PlantDetailsLinksDTO
-    let mainSpecies: PlantDetailsSpeciesDTO
+    let mainSpecies: PlantDetailsSpeciesDTO?
     let genus: PlantDetailsGenusDTO
     let family: PlantDetailsFamilyDTO
     let species: [PlantDetailsSpeciesSummaryDTO]
@@ -408,7 +408,7 @@ extension PlantDetailsDataDTO {
             commonName: commonName,
             slug: slug,
             scientificName: scientificName,
-            mainSpeciesId: mainSpeciesId,
+            mainSpeciesId: mainSpeciesId ?? 0,
             imageUrl: imageUrl,
             year: year,
             bibliography: bibliography,
@@ -418,7 +418,7 @@ extension PlantDetailsDataDTO {
             observations: observations,
             vegetable: vegetable ?? false,
             links: links.toEntity(),
-            mainSpecies: mainSpecies.toEntity(),
+            mainSpecies: mainSpecies?.toEntity(),
             genus: genus.toEntity(),
             family: family.toEntity(),
             species: species.map { $0.toEntity() },

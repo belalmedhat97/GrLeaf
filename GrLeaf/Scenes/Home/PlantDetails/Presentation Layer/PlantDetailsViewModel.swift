@@ -23,7 +23,8 @@ final class PlantDetailsViewModel {
         state = .loading
         do {
             let result = try await dependencies.plantDetailsUseCase.getPlantDetails(by: Int(self.dependencies.id) ?? 0)
-            let countriesAlphaCodes = result.plant.mainSpecies.distributions.native.compactMap { $0.tdwgCode }
+            let countriesAlphaCodes = result.plant.mainSpecies?.distributions.native.compactMap { $0.tdwgCode }
+            guard let countriesAlphaCodes else { return }
             let countries = try await self.dependencies.plantDetailsUseCase.getCountries(by: countriesAlphaCodes)
             self.uiMapper.details = result
             self.uiMapper.countries = countries

@@ -14,7 +14,7 @@ struct FilterView: View {
     }
     var body: some View {
         ZStack() {
-            Pages.Details.filter(viewModel.filterPageInformation)
+            Pages.Sheets.filter(viewModel.filterPageInformation)
         }
     }
 }

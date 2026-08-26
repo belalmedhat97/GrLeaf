@@ -9,7 +9,7 @@ import Foundation
 
 // MARK: - Protocol
 protocol FamilyDetailsUseCase {
-    func getPlantsInFamily(by id: String) async throws -> PlantsFeedEntity
+    func getPlantsInFamily(by name: String) async throws -> PlantsFeedEntity
 }
 
 // MARK: - Implementation
@@ -20,8 +20,8 @@ final class FamilyDetailsUseCaseImpl: FamilyDetailsUseCase {
         self.repository = repository
     }
     
-    func getPlantsInFamily(by id: String) async throws -> PlantsFeedEntity {
-        let dto = try await repository.getPlantsInFamily(by: id)
+    func getPlantsInFamily(by name: String) async throws -> PlantsFeedEntity {
+        let dto = try await repository.getPlantsInFamily(by: name)
         return dto.toEntity()
     }
 }

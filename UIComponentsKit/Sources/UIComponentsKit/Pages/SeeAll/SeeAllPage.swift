@@ -21,23 +21,26 @@ struct SeeAllPage<Item: Hashable, Content: View>: View {
             Molecules.Headers.seeAll(model.header)
             SearchBar(model.searchField)
             Divider().padding(.horizontal, -16)
-            switch model.listState {
-            case .idle:
-                EmptyView()
-            case .loading:
-                LoaderProgress()
-            case .loaded(let item):
-                VerticalGrid(
-                    items: item.items,
-                    columns: item.rows,
-                    spacing: item.spacing,
-                    cell: cell
-                )
-            case .failed:
-                EmptyView()
+            Group {
+                switch model.listState {
+                case .idle:
+                    EmptyView()
+                case .loading:
+                    LoaderProgress()
+                case .loaded(let item):
+                    VerticalGrid(
+                        items: item.items,
+                        columns: item.rows,
+                        spacing: item.spacing,
+                        cell: cell
+                    )
+                case .empty(let model):
+                    EmptyState(model)
+                case .failed:
+                    EmptyView()
+                }
+                Spacer()
             }
-            Spacer()
-
         }.padding(.horizontal, 16)
     }
 }

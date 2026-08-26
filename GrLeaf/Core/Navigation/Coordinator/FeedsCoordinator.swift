@@ -10,6 +10,7 @@ enum FeedsRoutes: Hashable {
     case familyDetails(FamilyInfoScreenModel)
     case plantDetails(String)
     case seeAll(SeeAllPageType)
+    case search
 }
 
 enum FeedsSheets: Identifiable, Hashable {

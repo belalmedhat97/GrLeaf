@@ -19,70 +19,82 @@ struct FamilyCard: View {
 
         let gradient = model.slug.familyGradient
 
-        HStack(alignment: .top, spacing: 16) {
+        VStack(spacing: 10) {
+
+            // MARK: - Family Icon
+
             FamilyAvatar(
                 title: model.name,
                 slug: model.slug
             )
-            VStack(alignment: .leading, spacing: 8) {
+            .frame(width: 42, height: 42)
 
-                Text(model.commonName ?? "\(model.name) Family")
-                    .font(.headline)
+            // MARK: - Name
+
+            VStack(spacing: 3) {
 
                 Text(model.name)
-                    .font(.caption)
-                    .foregroundStyle(.tertiary)
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(.white)
+                    .lineLimit(0)
+                    .minimumScaleFactor(0.8)
+                if let commonName = model.commonName {
+                    Text(commonName)
+                        .font(.caption2)
+                        .foregroundStyle(.white.opacity(0.75))
+                        .lineLimit(1)
+                }
 
-                if let division = model.division {
+            }.padding(.horizontal, 8)
+                .padding(.top, model.onlyNameExist ? 8 : 0)
+
+            // MARK: - Division
+
+            if let division = model.division {
+                HStack(spacing: 5) {
+                    Circle()
+                        .fill(.white.opacity(0.8))
+                        .frame(width: 5, height: 5)
 
                     Text(division)
                         .font(.caption2.weight(.medium))
-                        .padding(.horizontal, 10)
-                        .padding(.vertical, 6)
-                        .background(.white.opacity(0.8))
-                        .clipShape(Capsule())
-                        .padding(.top, 4)
+                        .foregroundStyle(.white.opacity(0.9))
                 }
+                .padding(.horizontal, 9)
+                .padding(.vertical, 8)
+                .background(
+                    .white.opacity(0.2),
+                    in: Capsule()
+                )
             }
-
-            Spacer()
-
-            Image(systemName: "chevron.right")
-                .foregroundStyle(.secondary)
         }
-        .padding(24)
-        .background(
+        .frame(width: 160, height: 160)
+        .background {
             RoundedRectangle(
-                cornerRadius: Tokens.Layout.radius(.thirtyTwo)
+                cornerRadius: Tokens.Layout.radius(.sixteen),
+                style: .continuous
             )
             .fill(
                 LinearGradient(
                     colors: [
-                        gradient[0].opacity(0.12),
-                        gradient[1].opacity(0.05)
+                        gradient[0],
+                        gradient[1]
                     ],
                     startPoint: .topLeading,
                     endPoint: .bottomTrailing
                 )
             )
-        )
-        .overlay(
+        }
+        .overlay {
             RoundedRectangle(
-                cornerRadius: Tokens.Layout.radius(.thirtyTwo)
+                cornerRadius: Tokens.Layout.radius(.sixteen),
+                style: .continuous
             )
             .strokeBorder(
-                gradient[0].opacity(0.15),
+                .white.opacity(0.15),
                 lineWidth: 1
             )
-        )
-        .shadow(
-            color: .black.opacity(0.08),
-            radius: 8,
-            x: 0,
-            y: 3
-        )
-        .padding(.horizontal, 16)
-        .padding(.vertical, 8)
+        }
     }
 }
 
@@ -94,7 +106,7 @@ struct FamilyCard: View {
             name: "Araliaceae",
             commonName: nil,
             slug: "araliaceae",
-            division: "Angiosperms"
+            division: nil
         )
     )
 }

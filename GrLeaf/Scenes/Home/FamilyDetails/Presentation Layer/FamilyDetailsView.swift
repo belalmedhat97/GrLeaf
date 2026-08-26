@@ -14,17 +14,18 @@ struct FamilyDetailsView: View {
     }
     var body: some View {
         VStack(spacing: 32) {
-            if let header = viewModel.header {
-                Molecules.Headers.basic(header)
-            }
-            Divider().padding(0)
-            if let family = viewModel.familyDetails {
-                Organisms.Sections.familyDetails(family) { item in
-                    Molecules.Cards.featured(item)
-                        .frame(maxWidth: .infinity, minHeight: 450)
-                        .padding(.horizontal, Tokens.Layout.size(.sixteen))
-                }
-            }
+            Pages.Screens.familyDetails(viewModel.familyInformation)
+//            if let header = viewModel.header {
+//                Molecules.Headers.basic(header)
+//            }
+//            Divider().padding(0)
+//            if let family = viewModel.familyDetails {
+//                Organisms.Sections.familyDetails(family) { item in
+//                    Molecules.Cards.featured(item)
+//                        .frame(maxWidth: .infinity, minHeight: 450)
+//                        .padding(.horizontal, Tokens.Layout.size(.sixteen))
+//                }
+//            }
             
         }.padding(.horizontal, Tokens.Layout.padding(.sixteen))
             .task {
@@ -37,7 +38,8 @@ struct FamilyDetailsView: View {
 #Preview {
     let screenInfo = FamilyInfoScreenModel(id: "1",
                                            name: "family name",
-                                           slug: "family")
+                                           slug: "family",
+                                           division: "Divison")
     FamilyDetailsView(.init(FamilyDependenciesImpl(info: screenInfo,
                                                    appContainer: AppContainer())))
 }

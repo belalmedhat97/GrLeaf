@@ -64,7 +64,7 @@ final class FeedsViewModel {
     
     private func loadFamilies() async throws -> [FamilyCardModel] {
         let specificPage = Int.random(in: 1...35)
-        let response = try await dependencies.plantsFeedsUseCase.getFamilies(query: .init(page: String(specificPage)))
+        let response = try await dependencies.plantsFeedsUseCase.getFamilies(query: .init(page: specificPage))
         let familyCards: [FamilyCardModel] = response.data.map { family in
             return FamilyCardModel(id: family.id, name: family.name, commonName: family.commonName, slug: family.slug, division: family.divisionOrder?.name)
         }
@@ -81,15 +81,18 @@ final class FeedsViewModel {
         let plantDetails = response.plant
         let plantImage = URL(string: plantDetails.imageUrl ?? "")
         var originPlaces: String = ""
-        if plantDetails.mainSpecies.distribution.native.count > 3 {
-            originPlaces = "\(plantDetails.mainSpecies.distribution.native.prefix(3).joined(separator: ", "))"
-        } else {
-            originPlaces = plantDetails.mainSpecies.distribution.native.joined(separator: ", ")
+        if let plantSpecies = plantDetails.mainSpecies {
+            if plantSpecies.distribution.native.count > 3 {
+                originPlaces = "\(plantSpecies.distribution.native.prefix(3).joined(separator: ", "))"
+            } else {
+                originPlaces = plantSpecies.distribution.native.joined(separator: ", ")
+            }
         }
+        
         let informaticList = [InformaticHeaderModel(label: "Family", value: plantDetails.family.name),
                               InformaticHeaderModel(label: "Genus", value: plantDetails.genus.name),
                               InformaticHeaderModel(label: "Origin", value: originPlaces),
-                              InformaticHeaderModel(label: "Edible", value: plantDetails.mainSpecies.edible.description)]
+                              InformaticHeaderModel(label: "Edible", value: plantDetails.mainSpecies?.edible.description ?? "")]
         let plantInformation = PlantInfoCardModel(id: 100,
                                                   imageUrl: plantImage,
                                                   commonName: plantDetails.scientificName,
@@ -200,7 +203,7 @@ final class FeedsViewModel {
             router.push(.plantDetails(String(id)))
         case .family:
             guard let family = familySection?.items.filter({ $0.id == id }).first else { return }
-            let info = FamilyInfoScreenModel.init(id: String(family.id), name: family.name, slug: family.slug)
+            let info = FamilyInfoScreenModel.init(id: String(family.id), name: family.name, slug: family.slug, division: family.division)
             router.push(.familyDetails(info))
 
         }
@@ -209,7 +212,7 @@ final class FeedsViewModel {
     func openSeeAll(for type: feedType) {
         switch type {
         case .plant:
-            router.push(.seeAll(.plant))
+            router.push(.search)
         case .family:
             router.push(.seeAll(.family))
         }

@@ -19,6 +19,7 @@ protocol SeeAllViewDependencies {
     var searchField: SearchInputFieldModel { get }
     var content: SeeAllContent { get }
     var router: MainTabViewRouter { get set }
+    var uiMapper: SeeAllViewUIMapper { get }
 
 
 }
@@ -67,11 +68,13 @@ struct SeeAllViewDependenciesImpl: SeeAllViewDependencies {
     }
     var client: NetworkClient
     var type: SeeAllPageType
+    var uiMapper: SeeAllViewUIMapper
     init(type: SeeAllPageType,
          appContainer: AppDependencies) {
         self.type = type
         self.client = appContainer.client
         self.router = appContainer.tabRouter
+        self.uiMapper = SeeAllViewUIMapper(type: type)
     }
     
     

@@ -9,7 +9,7 @@ import Foundation
 import UIComponentsKit
 
 struct FilterUIMapper {
-    static func getFilterData(for type: SeeAllPageType) -> FilterPageModel {
+     func getFilterData(for type: SeeAllPageType) -> FilterPageModel {
         let headerModel = BasicLabelModel(text: "", style: .headline2)
         let footerModel = FilterFooterModel(
             resetBtn: BasicButtonModel(title: "Reset", style: .destroy),
@@ -35,7 +35,7 @@ struct FilterUIMapper {
     }
     
     // MARK: - Species Filter Configuration
-    private static func getSpeciesFiltersConfig() -> [FilterSectionInfo] {
+    private func getSpeciesFiltersConfig() -> [FilterSectionInfo] {
         let sections = [
             FilterSectionInfo(
                 id: "growth_rate",
@@ -84,7 +84,7 @@ struct FilterUIMapper {
     }
     
     // MARK: - Plants Filter Configuration
-    private static func getPlantsFilterConfig() -> [FilterSectionInfo] {
+    private func getPlantsFilterConfig() -> [FilterSectionInfo] {
         let sections = [
             FilterSectionInfo(
                 id: "indoor",
@@ -97,25 +97,61 @@ struct FilterUIMapper {
                 selectedOptionID: "env_any"
             ),
             FilterSectionInfo(
+                id: "watering",
+                title: "Watering Requirement",
+                options: [
+                    FilterOption(id: "water_any", label: "Any", value: nil, queryType: .filter),
+                    FilterOption(id: "water_freq", label: "Frequent (High)", value: "frequent", queryType: .filter),
+                    FilterOption(id: "water_avg", label: "Average (Moderate)", value: "average", queryType: .filter),
+                    FilterOption(id: "water_min", label: "Minimum (Drought Tolerant)", value: "minimum", queryType: .filter)
+                ],
+                selectedOptionID: "water_any"
+            ),
+            FilterSectionInfo(
+                id: "growth_habit",
+                title: "Growth Habit",
+                options: [
+                    FilterOption(id: "gh_any", label: "Any", value: nil, queryType: .filter),
+                    FilterOption(id: "gh_herb", label: "Herb / Forb", value: "herb", queryType: .filter),
+                    FilterOption(id: "gh_shrub", label: "Shrub", value: "shrub", queryType: .filter),
+                    FilterOption(id: "gh_tree", label: "Tree", value: "tree", queryType: .filter),
+                    FilterOption(id: "gh_vine", label: "Vine / Climber", value: "vine", queryType: .filter),
+                    FilterOption(id: "gh_succulent", label: "Succulent / Cactus", value: "succulent", queryType: .filter)
+                ],
+                selectedOptionID: "gh_any"
+            ),
+            FilterSectionInfo(
+                id: "cycle",
+                title: "Life Cycle",
+                options: [
+                    FilterOption(id: "cyc_any", label: "Any", value: nil, queryType: .filter),
+                    FilterOption(id: "cyc_perennial", label: "Perennial", value: "perennial", queryType: .filter),
+                    FilterOption(id: "cyc_annual", label: "Annual", value: "annual", queryType: .filter),
+                    FilterOption(id: "cyc_biennial", label: "Biennial", value: "biennial", queryType: .filter)
+                ],
+                selectedOptionID: "cyc_any"
+            ),
+            FilterSectionInfo(
                 id: "status",
                 title: "Plant Status",
                 options: [
                     FilterOption(id: "st_any", label: "All", value: nil, queryType: .filter),
                     FilterOption(id: "st_established", label: "Established", value: "established", queryType: .filter),
-                    FilterOption(id: "st_bare_root", label: "Bare Root", value: "bare_root", queryType: .filter)
+                    FilterOption(id: "st_bare_root", label: "Bare Root", value: "bare_root", queryType: .filter),
+                    FilterOption(id: "st_potted", label: "Potted", value: "potted", queryType: .filter),
+                    FilterOption(id: "st_seedling", label: "Seedling / Plug", value: "seedling", queryType: .filter)
                 ],
                 selectedOptionID: "st_any"
             ),
             FilterSectionInfo(
-                id: "growth_habit",
-                title: "Plant Type / Size",
+                id: "flower",
+                title: "Features & Attributes",
                 options: [
-                    FilterOption(id: "gh_any", label: "Any", value: nil, queryType: .filter),
-                    FilterOption(id: "gh_herb", label: "Herbaceous / Small", value: "herb", queryType: .filter),
-                    FilterOption(id: "gh_shrub", label: "Shrub / Medium", value: "shrub", queryType: .filter),
-                    FilterOption(id: "gh_tree", label: "Tree / Large", value: "tree", queryType: .filter)
+                    FilterOption(id: "ft_any", label: "Any", value: nil, queryType: .filter),
+                    FilterOption(id: "ft_flowering", label: "Flowering Only", value: "true", queryType: .filter),
+                    FilterOption(id: "ft_fruiting", label: "Fruiting / Edible Fruit", value: "true", queryType: .filter)
                 ],
-                selectedOptionID: "gh_any"
+                selectedOptionID: "ft_any"
             )
         ]
         return sections

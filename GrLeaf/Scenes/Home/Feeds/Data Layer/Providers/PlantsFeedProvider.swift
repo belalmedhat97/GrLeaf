@@ -8,8 +8,8 @@
 import Foundation
 import NetworkKit
 protocol PlantsFeedProvider {
-    func getPlants(query: PlantsFeedQuery) async throws -> PlantsFeedDTO
-    func getFamilies(query: FamiliesFeedQuery) async throws -> PlantsFamilyDTO
+    func getPlants(query: SearchQuery) async throws -> PlantsFeedDTO
+    func getFamilies(query: SearchQuery) async throws -> PlantsFamilyDTO
     func getPlantDetails(by id: Int) async throws -> PlantDetailsDTO
 }
 struct PlantDetailsRequest: APIRequest {
@@ -26,19 +26,25 @@ struct PlantDetailsRequest: APIRequest {
 struct PlantsFeedRequest: APIRequest {
     typealias Response = PlantsFeedDTO
     
-    let query: PlantsFeedQuery
+    let query: SearchQuery
     let endpoint: String = APIHost.plant.rawValue
     var path: String { "/plants" }
     let method: HTTPMethod = .get
     let authentication: AuthenticationMethod = .query(parameterName: "token")
     var queryItems: [URLQueryItem] { getQueryItems(from: query) }
     
-    func getQueryItems(from query: PlantsFeedQuery) -> [URLQueryItem] {
+    func getQueryItems(from query: SearchQuery) -> [URLQueryItem] {
          var items: [URLQueryItem] = []
          if let name = query.id {
             items.append(URLQueryItem(name: "id", value: name))
         }
             items.append(URLQueryItem(name: "page", value: String(query.page)))
+        // Append all filter parameters
+        if let filterParams = query.filterParams {
+            for (key, value) in filterParams {
+                items.append(URLQueryItem(name: key, value: value))
+            }
+        }
         return items
     }
 }
@@ -46,21 +52,19 @@ struct PlantsFeedRequest: APIRequest {
 struct PlantsFamilyRequest: APIRequest {
     typealias Response = PlantsFamilyDTO
     
-    let query: FamiliesFeedQuery
+    let query: SearchQuery
     let endpoint: String = APIHost.plant.rawValue
     var path: String { "/families" }
     let method: HTTPMethod = .get
     let authentication: AuthenticationMethod = .query(parameterName: "token")
     var queryItems: [URLQueryItem] { getQueryItems(from: query) }
     
-    func getQueryItems(from query: FamiliesFeedQuery) -> [URLQueryItem] {
+    func getQueryItems(from query: SearchQuery) -> [URLQueryItem] {
          var items: [URLQueryItem] = []
          if let name = query.id {
             items.append(URLQueryItem(name: "id", value: name))
         }
-        if let page = query.page {
-            items.append(URLQueryItem(name: "page", value: String(page)))
-        }
+        items.append(URLQueryItem(name: "page", value: String(query.page)))
         return items
     }
 }
@@ -75,37 +79,21 @@ struct PlantsFeedProviderImpl: PlantsFeedProvider {
         return try await client.send(PlantDetailsRequest(id: id))
     }
     
-    func getPlants(query: PlantsFeedQuery) async throws -> PlantsFeedDTO {
+    func getPlants(query: SearchQuery) async throws -> PlantsFeedDTO {
         return try await client.send(PlantsFeedRequest(query: query))
     }
     
-    func getFamilies(query: FamiliesFeedQuery) async throws -> PlantsFamilyDTO {
+    func getFamilies(query: SearchQuery) async throws -> PlantsFamilyDTO {
         return try await client.send(PlantsFamilyRequest(query: query))
     }
 }
-struct PlantsFeedQuery {
+struct SearchQuery {
     let id: String?
     var page: Int
     var search: String?
     var filterParams: [String: String]?
     init(id: String? = nil,
          page: Int = 1,
-         search: String? = nil,
-         filterParams: [String: String]? = nil) {
-        self.id = id
-        self.page = page
-        self.search = search
-        self.filterParams = filterParams
-    }
-}
-
-struct FamiliesFeedQuery {
-    let id: String?
-    let page: String?
-    let search: String?
-    let filterParams: [String: String]?
-    init(id: String? = nil,
-         page: String? = nil,
          search: String? = nil,
          filterParams: [String: String]? = nil) {
         self.id = id

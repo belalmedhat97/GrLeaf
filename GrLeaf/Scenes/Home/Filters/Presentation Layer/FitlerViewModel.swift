@@ -10,7 +10,7 @@ import UIComponentsKit
 
 //@Observable
 final class FilterViewModel {
-    private let uiMapper: FilterUIMapper = FilterUIMapper()
+    private let viewMapper: FilterUIMapper
     var filterPageInformation: FilterPageModel
     var router: any AppRouter
 
@@ -19,9 +19,9 @@ final class FilterViewModel {
         selectedFilters: [String: String],
         router: any AppRouter
     ) {
-        
         self.router = router
-        filterPageInformation = FilterUIMapper.getFilterData(for: screenType)
+        self.viewMapper = FilterUIMapper()
+        filterPageInformation = viewMapper.getFilterData(for: screenType)
         filterPageInformation.applySelectedParameters(selectedFilters)
         filterPageInformation.footer.onReset = { [weak self] in
             guard let self = self else { return }

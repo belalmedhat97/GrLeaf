@@ -12,15 +12,19 @@ import SwiftUI
 final class FamilyDetailsViewModel {
     var header: BasicHeaderModel?
     var familyDetails: FamilyDetailsSectionModel<FeaturedCardModel>?
+    var familyInformation: FamilyDetailsPageModel
     private let dependencies: FamilyDependencies
     init(_ dependencies: FamilyDependencies) {
         self.dependencies = dependencies
-        
+        self.familyInformation = .init(header: .init(name: "\(dependencies.info.name)",
+                                       subtitle: dependencies.info.slug + " " + "family",
+                                       division: dependencies.info.division))
     }
     
     func getDetails() async {
         do {
-            let response = try await dependencies.familyDetailsUseCase.getPlantsInFamily(by: dependencies.info.id)
+            familyInformation.state = .loading
+            let response = try await dependencies.familyDetailsUseCase.getPlantsInFamily(by: dependencies.info.name)
             let plantsCards: [FeaturedCardModel] = response.plants.map { plant in
                 let url = URL(string: plant.imageUrl)
                 let title = plant.commonName
@@ -38,12 +42,24 @@ final class FamilyDetailsViewModel {
                                          year: year,
                                          rank: rank)
             }
-            familyDetails = .init(sectionTitle: "",
-                                  items: plantsCards,
-                                  columns: [GridItem(.adaptive(minimum: 250))],
-                                  spacing: Tokens.Layout.size(.thirtyTwo))
-            header = setHeader()
-        } catch {
+            if plantsCards.isEmpty {
+                let icon = StateImageModel(systemName: "leaf",
+                                           size: 80,
+                                           background: Tokens.Colors.Backgrounds.lightGreen,
+                                           foreground: Tokens.Colors.Texts.subtitle)
+                let model = ViewStateModel(title: "No Plants Found",
+                                           body: "We couldn't find any plants matching your search. Try adjusting your filters or explore our full collection.",
+                                                icon: icon)
+                familyInformation.state = .empty(model)
+            } else {
+                let section = FamilyDetailsSectionModel(sectionTitle: "Related Plants",
+                                                             items: plantsCards,
+                                                             columns: [GridItem(.adaptive(minimum: 250))],
+                                                             spacing: Tokens.Layout.size(.thirtyTwo))
+                familyInformation.state = .loaded(section)
+            }
+        } catch(let error) {
+            familyInformation.state = .failed(error)
             print("loading families failed")
         }
     }
@@ -59,5 +75,13 @@ final class FamilyDetailsViewModel {
                                                 isMultiline: true,
                                                 multilineTextAlignment: .leading),
                      secondaryLabelAlignment: .leading)
+    }
+    
+    func novoHeader() -> FamilyHeaderModel {
+        return .init(name: "\(dependencies.info.name)",
+                     subtitle: dependencies.info.slug + " " + "family",
+                     division: dependencies.info.division)
+        
+        
     }
 }
