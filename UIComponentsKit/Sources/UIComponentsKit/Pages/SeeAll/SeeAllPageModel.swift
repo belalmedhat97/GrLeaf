@@ -15,11 +15,11 @@ enum SeeAllCellType {
 public class SeeAllPageModel<Item: Hashable> {
     public var header: SeeAllHeaderModel
     let searchField: SearchInputFieldModel
-    public var listState: ViewState<SeeAllListModel<Item>, ViewStateModel> = .idle
+    public var listState: ViewState<SeeAllListModel<Item>> = .idle
 
     public init(header: SeeAllHeaderModel,
                 searchField: SearchInputFieldModel,
-                listState: ViewState<SeeAllListModel<Item>, ViewStateModel>) {
+                listState: ViewState<SeeAllListModel<Item>>) {
         self.header = header
         self.searchField = searchField
         self.listState = listState

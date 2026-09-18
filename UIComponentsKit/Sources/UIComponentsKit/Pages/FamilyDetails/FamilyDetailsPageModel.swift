@@ -9,7 +9,7 @@ import Foundation
 @Observable
 public class FamilyDetailsPageModel {
     let header: FamilyHeaderModel
-    public var state: ViewState<FamilyDetailsSectionModel<FeaturedCardModel>, ViewStateModel> = .idle
+    public var state: ViewState<FamilyDetailsSectionModel<FeaturedCardModel>> = .idle
     public init(header: FamilyHeaderModel) {
         self.header = header
     }

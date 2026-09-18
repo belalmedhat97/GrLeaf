@@ -29,7 +29,6 @@ struct FeedsView: View {
                     if let featured = viewModel.featuredSection {
                         Organisms.Sections.featured(featured) { item in
                             Molecules.Cards.featured(item)
-                                .frame(width: 300, height: 460)
                                 .onTapGesture { viewModel.openDetails(.plant, for: item.id) }
                         } onHeaderTap: {
                             viewModel.openSeeAll(for: .plant)

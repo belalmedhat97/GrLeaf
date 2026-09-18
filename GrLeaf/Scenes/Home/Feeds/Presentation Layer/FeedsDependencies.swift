@@ -12,7 +12,7 @@ import SwiftUI
 protocol FeedsDependencies {
     var plantsFeedsUseCase: PlantsFeedUseCase { get }
     var featuredSection: FeaturedSectionModel<FeaturedCardModel> { get }
-    var familySection: FamilySectionModel<FamilyCardModel> { get }
+    var familySection: GenericHorizontalSectionModel<FamilyCardModel> { get }
     var plantPerDaySection: PerDaySectionModel { get }
     var router: MainTabViewRouter { get set }
 }
@@ -34,11 +34,10 @@ struct FeedsDependenciesImpl: FeedsDependencies {
                      spacing: 16)
     }
     
-    var familySection: FamilySectionModel<FamilyCardModel> {
-        return .init(sectionTitle: "Families",
-                     buttonTitle: "See All",
+    var familySection: GenericHorizontalSectionModel<FamilyCardModel> {
+        return .init(header: .init(title: "Families",
+                     buttonTitle: "See All"),
                      items: [],
-                     rows: [GridItem(.fixed(100))],
                      spacing: 16)
     }
 

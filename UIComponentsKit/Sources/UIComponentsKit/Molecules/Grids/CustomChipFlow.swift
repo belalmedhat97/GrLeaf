@@ -23,7 +23,7 @@ struct CustomChipFlow: View {
             ScrollView(.horizontal, showsIndicators: false) {
                 HorizontalFlowLayout(spacing: 8, maxRows: 3) {
                     ForEach(chips) { chip in
-                        SimpleChip(icon: chip.icon, text: chip.text)
+                        DefaultChip(.init(icon: chip.icon, text: chip.text))
                     }
                 }
                 .padding(.vertical, 4) // Prevents edge clipping

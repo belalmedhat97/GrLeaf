@@ -35,7 +35,7 @@ struct SeeAllPage<Item: Hashable, Content: View>: View {
                         cell: cell
                     )
                 case .empty(let model):
-                    EmptyState(model)
+                    ViewStateCard(model)
                 case .failed:
                     EmptyView()
                 }

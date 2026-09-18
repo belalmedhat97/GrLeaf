@@ -20,6 +20,10 @@ public enum Pages {
         @MainActor public static func familyDetails(_ model: FamilyDetailsPageModel) -> some View {
             FamilyDetailsPage(model)
         }
+        
+        @MainActor public static func explore(_ model: ExplorePageModel) -> some View {
+            ExplorePage(model)
+        }
     }
     public enum Sheets {
         @MainActor public static func filter(_ model: FilterPageModel) -> some View {

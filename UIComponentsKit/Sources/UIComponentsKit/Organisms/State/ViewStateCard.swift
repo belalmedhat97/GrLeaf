@@ -5,13 +5,13 @@
 //  Created by belal medhat on 21/08/2026.
 //
 import SwiftUI
-struct EmptyState: View {
+struct ViewStateCard: View {
     private let model: ViewStateModel
     init(_ model: ViewStateModel) {
         self.model = model
     }
     var body: some View {
-        EmptyStateCard {
+        ContentUnavailableView {
             VStack(spacing: 0) {
                 StateImage(model.icon)
                     .padding(.bottom, 20)
@@ -28,7 +28,18 @@ struct EmptyState: View {
                     .frame(maxWidth: 240)
                     .padding(.bottom, 24)
             }
-        }
+        }.padding(.horizontal, 20)
+            .padding(.vertical, 32)
+            .frame(maxWidth: .infinity)
+            .background(Color(.systemBackground))
+            .clipShape(
+                RoundedRectangle(cornerRadius: 16)
+            ).shadow(
+                color: .black.opacity(0.08),
+                radius: 16,
+                x: 0,
+                y: 6
+            )
     }
 }
 #Preview {
@@ -36,7 +47,7 @@ struct EmptyState: View {
                                size: 80,
                                background: Tokens.Colors.Backgrounds.lightGreen,
                                foreground: Tokens.Colors.Texts.subtitle)
-    EmptyState(.init(title: "No Plants Found",
+    ViewStateCard(.init(title: "No Plants Found",
                      body: "We couldn't find any plants matching your search. Try adjusting your filters or explore our full collection.",
                      icon: icon))
 }

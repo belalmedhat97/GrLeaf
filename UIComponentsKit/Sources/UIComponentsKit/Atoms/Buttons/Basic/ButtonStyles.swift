@@ -9,6 +9,7 @@ import SwiftUI
 public enum ButtonStyles {
     case primary
     case secondary
+    case option
     case clear
     case destroy
 
@@ -18,6 +19,8 @@ public enum ButtonStyles {
             return Tokens.Colors.Backgrounds.darkGreen
         case .secondary:
             return Tokens.Colors.Backgrounds.lightGreen
+        case .option:
+            return .white
         case .clear:
             return .clear
         case .destroy:
@@ -29,7 +32,7 @@ public enum ButtonStyles {
         switch self {
         case .primary, .destroy:
             return .white
-        case .secondary:
+        case .secondary, .option:
             return Tokens.Colors.Texts.primary
         case .clear:
             return Tokens.Colors.Texts.subtitle

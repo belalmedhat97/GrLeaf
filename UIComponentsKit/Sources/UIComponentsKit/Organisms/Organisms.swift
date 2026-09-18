@@ -33,11 +33,11 @@ public enum Organisms {
                 }
         
         @MainActor public static func family<Item: Hashable, Content: View>(
-                    _ model: FamilySectionModel<Item>,
+                    _ model: GenericHorizontalSectionModel<Item>,
                     @ViewBuilder cell: @escaping (Item) -> Content,
                     onHeaderTap: @escaping ()->() = {}
                 ) -> some View {
-                    FamilySection(model, cell: cell, onHeaderTap: onHeaderTap)
+                    GenericHorizontalSection(model, cell: cell, onHeaderTap: onHeaderTap)
                 }
         
         @MainActor public static func familyDetails<Item: Hashable, Content: View>(

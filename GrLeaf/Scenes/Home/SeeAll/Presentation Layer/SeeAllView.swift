@@ -18,7 +18,6 @@ struct SeeAllView: View {
 //            case .plants(let page):
             Pages.Screens.seeAll(viewModel.seeAllInformation) { item in
                     Molecules.Cards.featured(item)
-                        .frame(width: 300, height: 460)
                         .onTapGesture {
                             viewModel.openDetails(.plant, for: item.id)
                         }.onAppear {

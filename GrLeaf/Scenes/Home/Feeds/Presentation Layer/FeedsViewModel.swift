@@ -25,7 +25,7 @@ final class FeedsViewModel {
     }
     var plantPerDaySection: PerDaySectionModel?
     var featuredSection: FeaturedSectionModel<FeaturedCardModel>?
-    var familySection: FamilySectionModel<FamilyCardModel>?
+    var familySection: GenericHorizontalSectionModel<FamilyCardModel>?
     private var feedTask: Task<Void, Never>?
     
     var isLoading: Bool = false
@@ -170,10 +170,9 @@ final class FeedsViewModel {
                 switch result {
                 case .family(let value):
                     await MainActor.run {
-                        familySection = .init(sectionTitle: "Families",
-                                              buttonTitle: "See All",
+                        familySection = .init(header: .init(title: "Families",
+                                              buttonTitle: "See All"),
                                               items: value,
-                                              rows: [GridItem(.fixed(100))],
                                               spacing: 16)
                     }
                 case .features(let value):

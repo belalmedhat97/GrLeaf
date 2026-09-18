@@ -21,7 +21,7 @@ public struct BasicButton: View {
             onTap()
         } label: {
             Text(model.title)
-                .frame(maxWidth: .infinity, minHeight: 60, alignment: model.alignment)
+                .frame(maxWidth: .infinity, minHeight: model.height, alignment: model.alignment)
                 .foregroundStyle(model.style.foreground)
                 .background(model.style.background)
                 .clipShape(RoundedRectangle(cornerRadius: Tokens.Layout.Components.buttonCornerRadius))

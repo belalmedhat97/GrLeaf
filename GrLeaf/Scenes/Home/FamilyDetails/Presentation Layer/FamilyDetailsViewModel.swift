@@ -59,7 +59,10 @@ final class FamilyDetailsViewModel {
                 familyInformation.state = .loaded(section)
             }
         } catch(let error) {
-            familyInformation.state = .failed(error)
+            let errorState = ViewStateModel(title: "Something Went Wrong",
+                                            body: error.localizedDescription,
+                                            icon: .server)
+            familyInformation.state = .failed(errorState)
             print("loading families failed")
         }
     }

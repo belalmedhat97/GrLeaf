@@ -33,5 +33,4 @@ struct SectionTitle: View {
 #Preview {
     SectionTitle(.init(title: "Quick Info",
                        systemIcon: "square.grid.2x2"))
-//    SectionTitle(title: String, systemIcon: <#String#>)
 }

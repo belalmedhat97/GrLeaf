@@ -84,12 +84,15 @@ struct FeaturedCard: View {
             }
             .frame(width: innerSpace.size.width, height: innerSpace.size.height)
         }
+        .frame(width: 300, height: 460)
+        
         .background(Color.white)
         .clipShape(
             RoundedRectangle(cornerRadius: Tokens.Layout.radius(.thirtyTwo))
         )
         // MARK: - Premium Diffused Shadow
         .shadow(color: Color.black.opacity(0.2), radius: 6, x: 0, y: 4)
+        .padding(.bottom, 6)
     }
 }
 

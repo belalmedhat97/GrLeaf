@@ -7,24 +7,6 @@
 
 import SwiftUI
 
-struct EmptyStateCard<Content: View>: View {
-
-    @ViewBuilder
-    let content: () -> Content
-
-    var body: some View {
-        content()
-            .padding(.horizontal, 20)
-            .padding(.vertical, 32)
-            .frame(maxWidth: .infinity)
-            .background(Color(.systemBackground))
-            .clipShape(
-                RoundedRectangle(cornerRadius: 16)
-            )
-    }
-}
-
-
 private struct StatusBadge: View {
 
     let title: String
