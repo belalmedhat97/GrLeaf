@@ -999,174 +999,6 @@
       <BreakpointProxy
          BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
          <BreakpointContent
-            uuid = "F299D514-320E-4A1C-8294-84C15B169B66"
-            shouldBeEnabled = "Yes"
-            ignoreCount = "0"
-            continueAfterRunningActions = "No"
-            filePath = "GrLeaf/Scenes/Register/Data Layer/Network/RegisterViewDataProvider.swift"
-            startingColumnNumber = "9223372036854775807"
-            endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "39"
-            endingLineNumber = "39"
-            landmarkName = "init(payload:)"
-            landmarkType = "7">
-         </BreakpointContent>
-      </BreakpointProxy>
-      <BreakpointProxy
-         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
-         <BreakpointContent
-            uuid = "E9AE4197-1F13-42DC-9602-A3FA8D0C97C4"
-            shouldBeEnabled = "Yes"
-            ignoreCount = "0"
-            continueAfterRunningActions = "No"
-            filePath = "GrLeaf/Scenes/Register/Presentation Layer/RegisterView.swift"
-            startingColumnNumber = "9223372036854775807"
-            endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "29"
-            endingLineNumber = "29"
-            landmarkName = "body"
-            landmarkType = "24">
-            <Locations>
-               <Location
-                  uuid = "E9AE4197-1F13-42DC-9602-A3FA8D0C97C4 - 5a76accd6b3daa8b"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "closure #1 () -&gt; SwiftUI.TupleView&lt;(&lt;&lt;opaque return type of SwiftUI.View.padding(SwiftUI.Edge.Set, Swift.Optional&lt;CoreGraphics.CGFloat&gt;) -&gt; some&gt;&gt;.0, &lt;&lt;opaque return type of SwiftUI.View.padding(SwiftUI.Edge.Set, Swift.Optional&lt;CoreGraphics.CGFloat&gt;) -&gt; some&gt;&gt;.0, SwiftUI._ConditionalContent&lt;&lt;&lt;opaque return type of static UIComponentsKit.Organisms.Forms.signIn(_: UIComponentsKit.SigninFormModel, onTapSignIn: () -&gt; ()) -&gt; some&gt;&gt;.0, &lt;&lt;opaque return type of static UIComponentsKit.Organisms.Forms.signUp(_: UIComponentsKit.SignupFormModel, onTapSignUp: () -&gt; ()) -&gt; some&gt;&gt;.0&gt;)&gt; in closure #1 () -&gt; &lt;&lt;opaque return type of SwiftUI.View.loader(Swift.Bool) -&gt; some&gt;&gt;.0 in GrLeaf.RegisterView.body.getter : some"
-                  moduleName = "GrLeaf.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/belalmedhat/Desktop/GrLeaf/GrLeaf/Scenes/Register/Presentation%20Layer/RegisterView.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "29"
-                  endingLineNumber = "29">
-               </Location>
-               <Location
-                  uuid = "E9AE4197-1F13-42DC-9602-A3FA8D0C97C4 - 11168fa532aca14d"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "closure #1 () -&gt; () in closure #1 () -&gt; SwiftUI.TupleView&lt;(&lt;&lt;opaque return type of SwiftUI.View.padding(SwiftUI.Edge.Set, Swift.Optional&lt;CoreGraphics.CGFloat&gt;) -&gt; some&gt;&gt;.0, &lt;&lt;opaque return type of SwiftUI.View.padding(SwiftUI.Edge.Set, Swift.Optional&lt;CoreGraphics.CGFloat&gt;) -&gt; some&gt;&gt;.0, SwiftUI._ConditionalContent&lt;&lt;&lt;opaque return type of static UIComponentsKit.Organisms.Forms.signIn(_: UIComponentsKit.SigninFormModel, onTapSignIn: () -&gt; ()) -&gt; some&gt;&gt;.0, &lt;&lt;opaque return type of static UIComponentsKit.Organisms.Forms.signUp(_: UIComponentsKit.SignupFormModel, onTapSignUp: () -&gt; ()) -&gt; some&gt;&gt;.0&gt;)&gt; in closure #1 () -&gt; &lt;&lt;opaque return type of SwiftUI.View.loader(Swift.Bool) -&gt; some&gt;&gt;.0 in GrLeaf.RegisterView.body.getter : some"
-                  moduleName = "GrLeaf.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/belalmedhat/Desktop/GrLeaf/GrLeaf/Scenes/Register/Presentation%20Layer/RegisterView.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "29"
-                  endingLineNumber = "29">
-               </Location>
-            </Locations>
-         </BreakpointContent>
-      </BreakpointProxy>
-      <BreakpointProxy
-         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
-         <BreakpointContent
-            uuid = "EC4D5DE0-0503-41B6-84EC-5AABAE9117E8"
-            shouldBeEnabled = "Yes"
-            ignoreCount = "0"
-            continueAfterRunningActions = "No"
-            filePath = "GrLeaf/Scenes/Register/Presentation Layer/RegisterView.swift"
-            startingColumnNumber = "9223372036854775807"
-            endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "33"
-            endingLineNumber = "33"
-            landmarkName = "body"
-            landmarkType = "24">
-            <Locations>
-               <Location
-                  uuid = "EC4D5DE0-0503-41B6-84EC-5AABAE9117E8 - 5a76accd6b3da907"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "closure #1 () -&gt; SwiftUI.TupleView&lt;(&lt;&lt;opaque return type of SwiftUI.View.padding(SwiftUI.Edge.Set, Swift.Optional&lt;CoreGraphics.CGFloat&gt;) -&gt; some&gt;&gt;.0, &lt;&lt;opaque return type of SwiftUI.View.padding(SwiftUI.Edge.Set, Swift.Optional&lt;CoreGraphics.CGFloat&gt;) -&gt; some&gt;&gt;.0, SwiftUI._ConditionalContent&lt;&lt;&lt;opaque return type of static UIComponentsKit.Organisms.Forms.signIn(_: UIComponentsKit.SigninFormModel, onTapSignIn: () -&gt; ()) -&gt; some&gt;&gt;.0, &lt;&lt;opaque return type of static UIComponentsKit.Organisms.Forms.signUp(_: UIComponentsKit.SignupFormModel, onTapSignUp: () -&gt; ()) -&gt; some&gt;&gt;.0&gt;)&gt; in closure #1 () -&gt; &lt;&lt;opaque return type of SwiftUI.View.loader(Swift.Bool) -&gt; some&gt;&gt;.0 in GrLeaf.RegisterView.body.getter : some"
-                  moduleName = "GrLeaf.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/belalmedhat/Desktop/GrLeaf/GrLeaf/Scenes/Register/Presentation%20Layer/RegisterView.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "33"
-                  endingLineNumber = "33">
-               </Location>
-               <Location
-                  uuid = "EC4D5DE0-0503-41B6-84EC-5AABAE9117E8 - 5bf9999f6c15d8c0"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "closure #2 () -&gt; () in closure #1 () -&gt; SwiftUI.TupleView&lt;(&lt;&lt;opaque return type of SwiftUI.View.padding(SwiftUI.Edge.Set, Swift.Optional&lt;CoreGraphics.CGFloat&gt;) -&gt; some&gt;&gt;.0, &lt;&lt;opaque return type of SwiftUI.View.padding(SwiftUI.Edge.Set, Swift.Optional&lt;CoreGraphics.CGFloat&gt;) -&gt; some&gt;&gt;.0, SwiftUI._ConditionalContent&lt;&lt;&lt;opaque return type of static UIComponentsKit.Organisms.Forms.signIn(_: UIComponentsKit.SigninFormModel, onTapSignIn: () -&gt; ()) -&gt; some&gt;&gt;.0, &lt;&lt;opaque return type of static UIComponentsKit.Organisms.Forms.signUp(_: UIComponentsKit.SignupFormModel, onTapSignUp: () -&gt; ()) -&gt; some&gt;&gt;.0&gt;)&gt; in closure #1 () -&gt; &lt;&lt;opaque return type of SwiftUI.View.loader(Swift.Bool) -&gt; some&gt;&gt;.0 in GrLeaf.RegisterView.body.getter : some"
-                  moduleName = "GrLeaf.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/belalmedhat/Desktop/GrLeaf/GrLeaf/Scenes/Register/Presentation%20Layer/RegisterView.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "33"
-                  endingLineNumber = "33">
-               </Location>
-            </Locations>
-         </BreakpointContent>
-      </BreakpointProxy>
-      <BreakpointProxy
-         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
-         <BreakpointContent
-            uuid = "BF7ED331-F6CE-4A51-BC19-26D7BC621037"
-            shouldBeEnabled = "Yes"
-            ignoreCount = "0"
-            continueAfterRunningActions = "No"
-            filePath = "GrLeaf/Scenes/Register/Presentation Layer/RegisterViewModel.swift"
-            startingColumnNumber = "9223372036854775807"
-            endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "39"
-            endingLineNumber = "39"
-            landmarkName = "handleTap(for:)"
-            landmarkType = "7">
-            <Locations>
-               <Location
-                  uuid = "BF7ED331-F6CE-4A51-BC19-26D7BC621037 - 22f94fa2afdbfb73"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "(1) suspend resume partial function for closure #1 () async -&gt; () in GrLeaf.RegisterViewModel.handleTap(for: GrLeaf.RegisterViewModel.RegisterOperation) -&gt; ()"
-                  moduleName = "GrLeaf.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/belalmedhat/Desktop/GrLeaf/GrLeaf/Scenes/Register/Presentation%20Layer/RegisterViewModel.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "39"
-                  endingLineNumber = "39">
-               </Location>
-               <Location
-                  uuid = "BF7ED331-F6CE-4A51-BC19-26D7BC621037 - 699740ffe5bde15f"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "(2) await resume partial function for closure #1 () async -&gt; () in GrLeaf.RegisterViewModel.handleTap(for: GrLeaf.RegisterViewModel.RegisterOperation) -&gt; ()"
-                  moduleName = "GrLeaf.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/belalmedhat/Desktop/GrLeaf/GrLeaf/Scenes/Register/Presentation%20Layer/RegisterViewModel.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "39"
-                  endingLineNumber = "39">
-               </Location>
-               <Location
-                  uuid = "BF7ED331-F6CE-4A51-BC19-26D7BC621037 - 230fba86443d378c"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "(3) suspend resume partial function for closure #1 () async -&gt; () in GrLeaf.RegisterViewModel.handleTap(for: GrLeaf.RegisterViewModel.RegisterOperation) -&gt; ()"
-                  moduleName = "GrLeaf.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/belalmedhat/Desktop/GrLeaf/GrLeaf/Scenes/Register/Presentation%20Layer/RegisterViewModel.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "42"
-                  endingLineNumber = "42">
-               </Location>
-            </Locations>
-         </BreakpointContent>
-      </BreakpointProxy>
-      <BreakpointProxy
-         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
-         <BreakpointContent
             uuid = "C447384F-7AF7-44FF-BCFA-F260842C6E8A"
             shouldBeEnabled = "No"
             ignoreCount = "0"
@@ -1475,22 +1307,6 @@
       <BreakpointProxy
          BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
          <BreakpointContent
-            uuid = "33561A3F-B11D-4190-9F1A-494841DCA24E"
-            shouldBeEnabled = "Yes"
-            ignoreCount = "0"
-            continueAfterRunningActions = "No"
-            filePath = "GrLeaf/Scenes/Home/SeeAll/Domain Layer/SeeAllUseCase.swift"
-            startingColumnNumber = "9223372036854775807"
-            endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "27"
-            endingLineNumber = "27"
-            landmarkName = "getSpecies(query:)"
-            landmarkType = "7">
-         </BreakpointContent>
-      </BreakpointProxy>
-      <BreakpointProxy
-         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
-         <BreakpointContent
             uuid = "C7E74C9F-2F47-46ED-933E-9828ECB209BB"
             shouldBeEnabled = "Yes"
             ignoreCount = "0"
@@ -1518,6 +1334,110 @@
             endingLineNumber = "1"
             landmarkName = "unknown"
             landmarkType = "0">
+         </BreakpointContent>
+      </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "2A6AB6A6-EFB0-4005-8C1D-4D1541EC5834"
+            shouldBeEnabled = "Yes"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "GrLeaf/Scenes/Home/Explore/Presentation Layer/ExploreViewModel.swift"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "63"
+            endingLineNumber = "63"
+            landmarkName = "loadPlants()"
+            landmarkType = "7">
+            <Locations>
+               <Location
+                  uuid = "2A6AB6A6-EFB0-4005-8C1D-4D1541EC5834 - a8f4d85050b64"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "(1) suspend resume partial function for GrLeaf.ExploreViewModel.loadPlants() async -&gt; ()"
+                  moduleName = "GrLeaf.debug.dylib"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/belalmedhat/Desktop/GrLeaf/GrLeaf/Scenes/Home/Explore/Presentation%20Layer/ExploreViewModel.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "70"
+                  endingLineNumber = "70">
+               </Location>
+               <Location
+                  uuid = "2A6AB6A6-EFB0-4005-8C1D-4D1541EC5834 - a8f4d85050c7d"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "(1) suspend resume partial function for GrLeaf.ExploreViewModel.loadPlants() async -&gt; ()"
+                  moduleName = "GrLeaf.debug.dylib"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/belalmedhat/Desktop/GrLeaf/GrLeaf/Scenes/Home/Explore/Presentation%20Layer/ExploreViewModel.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "63"
+                  endingLineNumber = "63">
+               </Location>
+               <Location
+                  uuid = "2A6AB6A6-EFB0-4005-8C1D-4D1541EC5834 - 800658a0f64d704e"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "(2) await resume partial function for GrLeaf.ExploreViewModel.loadPlants() async -&gt; ()"
+                  moduleName = "GrLeaf.debug.dylib"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/belalmedhat/Desktop/GrLeaf/GrLeaf/Scenes/Home/Explore/Presentation%20Layer/ExploreViewModel.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "63"
+                  endingLineNumber = "63">
+               </Location>
+               <Location
+                  uuid = "2A6AB6A6-EFB0-4005-8C1D-4D1541EC5834 - cfa32765e397a07f"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "(3) suspend resume partial function for GrLeaf.ExploreViewModel.loadPlants() async -&gt; ()"
+                  moduleName = "GrLeaf.debug.dylib"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/belalmedhat/Desktop/GrLeaf/GrLeaf/Scenes/Home/Explore/Presentation%20Layer/ExploreViewModel.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "63"
+                  endingLineNumber = "63">
+               </Location>
+               <Location
+                  uuid = "2A6AB6A6-EFB0-4005-8C1D-4D1541EC5834 - aff7eb693f5f0e7e"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "(4) suspend resume partial function for GrLeaf.ExploreViewModel.loadPlants() async -&gt; ()"
+                  moduleName = "GrLeaf.debug.dylib"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/belalmedhat/Desktop/GrLeaf/GrLeaf/Scenes/Home/Explore/Presentation%20Layer/ExploreViewModel.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "63"
+                  endingLineNumber = "63">
+               </Location>
+            </Locations>
+         </BreakpointContent>
+      </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "4C229573-C4AE-4DB8-BFE1-5B1A8EA405D4"
+            shouldBeEnabled = "Yes"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "GrLeaf/Scenes/Home/Explore/Presentation Layer/ExploreViewModel.swift"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "102"
+            endingLineNumber = "102"
+            landmarkName = "requestUserLocation()"
+            landmarkType = "7">
          </BreakpointContent>
       </BreakpointProxy>
    </Breakpoints>

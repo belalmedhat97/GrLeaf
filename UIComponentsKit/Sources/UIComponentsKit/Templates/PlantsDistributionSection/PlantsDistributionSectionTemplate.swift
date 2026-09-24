@@ -20,7 +20,7 @@ struct PlantsDistributionSectionTemplate: View {
         case .loaded(let location):
             switch location {
             case .enabled(let plants):
-                GenusSection(plants) { plant in
+                GenericHorizontalSection(plants) { plant in
                     FeaturedCard(plant)
                 } onHeaderTap: {
                     print("")

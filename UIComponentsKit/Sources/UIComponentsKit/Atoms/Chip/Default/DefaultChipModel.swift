@@ -6,11 +6,11 @@
 //
 
 import Foundation
-struct DefaultChipModel {
+public struct DefaultChipModel {
     let icon: String
     let text: String
     let style: ChipStyle
-    init(icon: String,
+    public init(icon: String,
          text: String,
          style: ChipStyle = .primary) {
         self.icon = icon

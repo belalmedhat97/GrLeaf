@@ -35,15 +35,27 @@ struct GenericHorizontalSection<Item: Hashable, Content: View>: View {
 }
 
 #Preview {
-    GenericHorizontalSection(.init(header: .init(title: "Families",
-                       buttonTitle: "See All"),
-                       items: Array(1...20),
-                       spacing: Tokens.Layout.size(.sixteen)),
-                 cell: { item in
-        FamilyCard(.init(id: 1,
-                                name: "belal",
-                                commonName: nil,
-                                slug: "medhat",
-                         division: "animals"))
-    })
+    VStack {
+        GenericHorizontalSection(.init(header: .init(title: "Families",
+                                                     buttonTitle: "See All"),
+                                       items: Array(1...20),
+                                       spacing: Tokens.Layout.size(.sixteen)),
+                                 cell: { item in
+            FamilyCard(.init(id: 1,
+                             name: "belal",
+                             commonName: nil,
+                             slug: "medhat",
+                             division: "animals"))
+        })
+        
+        GenericHorizontalSection(.init(header: .init(title: "Genus",
+                                         buttonTitle: "See All"),
+                           items: Array(1...20),
+                           spacing: Tokens.Layout.size(.sixteen)),
+                     cell: { item in
+            
+            GenusCard(.init(genusName: "gunes", familyName: "family"))
+        })
+    }
+    
 }

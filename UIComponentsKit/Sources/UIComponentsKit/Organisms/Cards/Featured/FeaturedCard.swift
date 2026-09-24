@@ -84,7 +84,7 @@ struct FeaturedCard: View {
             }
             .frame(width: innerSpace.size.width, height: innerSpace.size.height)
         }
-        .frame(width: 300, height: 460)
+        .frame(width: 300, height: 500)
         
         .background(Color.white)
         .clipShape(

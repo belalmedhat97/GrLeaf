@@ -17,7 +17,7 @@ struct GenusSectionTemplate: View {
         case .loading:
             Skeleton(.horizontalSection(.genuies))
         case .loaded(let info):
-            GenusSection(info) { genus in
+            GenericHorizontalSection(info) { genus in
                 GenusCard(genus)
             } onHeaderTap: {
                 print("")

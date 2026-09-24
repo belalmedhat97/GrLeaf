@@ -15,7 +15,7 @@ struct LocationCard: View {
     }
     var body: some View {
         ZStack(alignment: .leading) {
-            Image(uiImage: model.background)
+            Image(model.background)
                 .resizable()
                 .scaledToFill()
                 .overlay(
@@ -58,7 +58,7 @@ struct LocationCard: View {
     LocationCard(.init(chip: chip,
                        header: header,
                        button: button,
-                       background: UIImage(resource: .landscape),
+                       background: .landscape,
                        onButtonTap: {
         
     }))

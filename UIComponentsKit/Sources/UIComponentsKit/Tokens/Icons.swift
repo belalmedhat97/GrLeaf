@@ -35,5 +35,10 @@ extension Tokens {
             }
         }
     }
+    public enum Backgrounds {
+        public enum Cards {
+            public static let location = ImageResource.landscape
+        }
+    }
 }
 

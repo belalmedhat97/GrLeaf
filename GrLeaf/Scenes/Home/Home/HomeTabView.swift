@@ -19,8 +19,8 @@ struct HomeTabView: View {
                     FeedsView(viewModel.feedsViewModel,
                               factory: viewModel.feedsUIViewFactory)
                 }
-                Tab("Messages", systemImage: "message") {
-                    EmptyView()
+                Tab("Explore", systemImage: "magnifyingglass") {
+                    ExploreView(.init(ExploreDependeciesImpl(appContainer: AppContainer())))
                 }
                 Tab("Settings", systemImage: "gear") {
                     EmptyView()

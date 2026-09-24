@@ -13,12 +13,13 @@ struct ExplorePage: View {
         self.model = model
     }
     var body: some View {
-        ScrollView(.vertical) {
-//            VStack() {
-                FamilySectionTemplate(model.familyState)
-                GenusSectionTemplate(model.genusState)
+        ScrollView(.vertical,
+                   showsIndicators: false) {
+            VStack(spacing: 32) {
                 PlantsDistributionSectionTemplate(model.distributionsState)
-//            }
+                GenusSectionTemplate(model.genusState)
+                FamilySectionTemplate(model.familyState)
+            }
         }
     }
 }

@@ -8,12 +8,12 @@
 import Foundation
 import SwiftUI
 public struct GenericHorizontalSectionModel<Item: Hashable> {
-    let header: SectionHeaderModel
+    public let header: SectionHeaderModel
     public var items: [Item]
     let spacing: CGFloat
     public init(header: SectionHeaderModel,
                 items: [Item],
-                spacing: CGFloat) {
+                spacing: CGFloat = Tokens.Layout.size(.thirtyTwo)) {
         self.header = header
         self.items = items
         self.spacing = spacing

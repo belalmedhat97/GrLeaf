@@ -8,9 +8,9 @@
 import Foundation
 @Observable
 public class ExplorePageModel {
-    var familyState: ViewState<GenericHorizontalSectionModel<FamilyCardModel>>
-    var genusState: ViewState<GenericHorizontalSectionModel<GenusCardModel>>
-    var distributionsState: ViewState<DistributionViewState>
+    public var familyState: ViewState<GenericHorizontalSectionModel<FamilyCardModel>>
+    public var genusState: ViewState<GenericHorizontalSectionModel<GenusCardModel>>
+    public var distributionsState: ViewState<DistributionViewState>
 
     public init(familyState: ViewState<GenericHorizontalSectionModel<FamilyCardModel>>,
          genusState: ViewState<GenericHorizontalSectionModel<GenusCardModel>>,

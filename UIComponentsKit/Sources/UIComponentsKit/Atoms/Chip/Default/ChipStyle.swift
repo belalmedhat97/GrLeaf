@@ -6,7 +6,7 @@
 //
 
 import SwiftUI
-enum ChipStyle {
+public enum ChipStyle {
     case primary
     case secondary
     

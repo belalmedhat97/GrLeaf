@@ -66,6 +66,7 @@ struct FamilySearchRequest: APIRequest {
 protocol SeeAllProvider {
     func getPlants(query: SearchQuery) async throws -> PlantsFeedDTO
     func getFamilies(query: SearchQuery) async throws -> PlantsFamilyDTO
+    func getGenus(query: SearchQuery) async throws -> GenusDTO
 }
 
 struct SeeAllProviderImpl: SeeAllProvider {
@@ -81,5 +82,9 @@ struct SeeAllProviderImpl: SeeAllProvider {
     
     func getFamilies(query: SearchQuery) async throws -> PlantsFamilyDTO {
         return try await client.send(FamilySearchRequest(query: query))
+    }
+    
+    func getGenus(query: SearchQuery) async throws -> GenusDTO {
+        return try await client.send(GenusRequest(query: query))
     }
 }
