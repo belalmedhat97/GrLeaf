@@ -105,6 +105,42 @@ struct Skeleton: View {
             }
         }.disabled(true)
             .redacted(reason: .placeholder)
+            .shimmering()
         
+    }
+}
+struct ShimmerModifier: ViewModifier {
+
+    func body(content: Content) -> some View {
+        content
+            .overlay {
+                GeometryReader { geometry in
+                    LinearGradient(
+                        colors: [
+                            .clear,
+                            .white.opacity(0.25),
+                            .clear
+                        ],
+                        startPoint: .leading,
+                        endPoint: .trailing
+                    )
+                    .frame(width: geometry.size.width * 0.5)
+                    .phaseAnimator([0.0, 1.0]) { shimmer, phase in
+                        shimmer
+                            .offset(
+                                x: -geometry.size.width +
+                                   (geometry.size.width * 2 * phase)
+                            )
+                    } animation: { _ in
+                        .linear(duration: 1.4)
+                    }
+                }
+                .mask(content)
+            }
+    }
+}
+extension View {
+    func shimmering() -> some View {
+        modifier(ShimmerModifier())
     }
 }

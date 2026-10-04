@@ -11,17 +11,18 @@ protocol HomeTabDependencies {
     var appContainer: AppDependencies { get }
     var feedsDependencies: FeedsDependencies { get }
     var feedsUIViewFactory: FeedsUIViewFactory { get }
+    var exploreDependencies: ExploreDependencies { get }
 }
 struct HomeTabDependenciesImpl: HomeTabDependencies {
-        
     var appContainer: AppDependencies
-    var feedsDependencies: FeedsDependencies {
-        FeedsDependenciesImpl(appContainer: appContainer)
-    }
-    var feedsUIViewFactory: FeedsUIViewFactory {
-        FeedsUIViewFactory(appContainer: appContainer)
-    }
+    let feedsUIViewFactory: FeedsUIViewFactory
+    let feedsDependencies: FeedsDependencies
+    let exploreDependencies: ExploreDependencies
     init(appContainer: AppDependencies) {
         self.appContainer = appContainer
+        self.feedsDependencies = FeedsDependenciesImpl(appContainer: appContainer)
+        self.exploreDependencies = ExploreDependenciesImpl(appContainer: appContainer)
+        self.feedsUIViewFactory = FeedsUIViewFactory(appContainer: appContainer)
+
     }
 }

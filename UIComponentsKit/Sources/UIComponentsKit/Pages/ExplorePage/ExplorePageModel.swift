@@ -19,4 +19,14 @@ public class ExplorePageModel {
         self.genusState = genusState
         self.distributionsState = distributionsState
     }
+    
+    public var isContentLoaded: Bool {
+        if case .loaded = familyState,
+           case .loaded = genusState,
+           case .loaded = distributionsState {
+            return true
+        }
+
+        return false
+    }
 }

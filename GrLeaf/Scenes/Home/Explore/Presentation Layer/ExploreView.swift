@@ -9,6 +9,8 @@ import SwiftUI
 import UIComponentsKit
 struct ExploreView: View {
     @Bindable private var viewModel: ExploreViewModel
+    @Environment(\.scenePhase) var scenePhase
+
     init(_ viewModel: ExploreViewModel) {
         self.viewModel = viewModel
     }
@@ -17,11 +19,17 @@ struct ExploreView: View {
             .uiAlert($viewModel.alert)
             .task {
                 await viewModel.loadScreen()
+        }.onChange(of: scenePhase) { _, newPhase in
+            if newPhase == .active {
+                Task {
+                    await viewModel.refreshLocationState()
+                }
+            }
         }
     }
 }
 
 #Preview {
     let container = AppContainer()
-    ExploreView(.init(ExploreDependeciesImpl(appContainer: container)))
+    ExploreView(.init(ExploreDependenciesImpl(appContainer: container)))
 }

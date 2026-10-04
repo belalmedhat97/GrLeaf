@@ -7,7 +7,7 @@
 
 import NetworkKit
 protocol SearchProvider {
-    func getPlants(query: SearchQuery) async throws -> PlantsFeedDTO
+    func getPlants(query: SearchQuery) async throws -> PlantsDTO
 }
 
 struct SearchProviderImpl: SearchProvider {
@@ -17,7 +17,7 @@ struct SearchProviderImpl: SearchProvider {
         self.client = client
     }
     
-    func getPlants(query: SearchQuery) async throws -> PlantsFeedDTO {
+    func getPlants(query: SearchQuery) async throws -> PlantsDTO {
         return try await client.send(PlantSearchRequest(query: query))
     }
 }

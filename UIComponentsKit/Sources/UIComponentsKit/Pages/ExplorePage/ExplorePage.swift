@@ -20,7 +20,8 @@ struct ExplorePage: View {
                 GenusSectionTemplate(model.genusState)
                 FamilySectionTemplate(model.familyState)
             }
-        }
+        }.padding(.vertical, Tokens.Layout.size(.sixteen))
+
     }
 }
 

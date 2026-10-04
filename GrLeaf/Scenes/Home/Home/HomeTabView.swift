@@ -6,7 +6,7 @@
 //
 
 import SwiftUI
-import NetworkKit
+import UIComponentsKit
 struct HomeTabView: View {
     @State var viewModel: HomeTabViewModel
 
@@ -20,12 +20,12 @@ struct HomeTabView: View {
                               factory: viewModel.feedsUIViewFactory)
                 }
                 Tab("Explore", systemImage: "magnifyingglass") {
-                    ExploreView(.init(ExploreDependeciesImpl(appContainer: AppContainer())))
+                    ExploreView(viewModel.ExploreViewModel)
                 }
                 Tab("Settings", systemImage: "gear") {
                     EmptyView()
                 }
-            }
+            }.tint(Tokens.Colors.Backgrounds.darkGreen)
     }
 }
 

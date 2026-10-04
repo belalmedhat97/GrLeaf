@@ -8,7 +8,7 @@
 import Foundation
 import NetworkKit
 struct PlantSearchRequest: APIRequest {
-    typealias Response = PlantsFeedDTO
+    typealias Response = PlantsDTO
     
     let query: SearchQuery
     let endpoint: String = APIHost.plant.rawValue
@@ -37,8 +37,36 @@ struct PlantSearchRequest: APIRequest {
     }
 }
 
+struct PlantDistributionsSearchRequest: APIRequest {
+    typealias Response = PlantsDTO
+    
+    let query: SearchQuery
+    let endpoint: String = APIHost.plant.rawValue
+    var path: String { getPath() }
+    let method: HTTPMethod = .get
+    let authentication: AuthenticationMethod = .query(parameterName: "token")
+    var queryItems: [URLQueryItem] { getQueryItems(from: query) }
+    var zone: String
+    func getQueryItems(from query: SearchQuery) -> [URLQueryItem] {
+        var items: [URLQueryItem] = []
+        items.append(URLQueryItem(name: "page", value: String(query.page)))
+        // Append all filter parameters
+        if let filterParams = query.filterParams {
+            for (key, value) in filterParams {
+                items.append(URLQueryItem(name: key, value: value))
+            }
+        }
+        return items
+    }
+    
+    func getPath() -> String {
+        "/distributions/\(zone)/plants"
+    }
+}
+
+
 struct FamilySearchRequest: APIRequest {
-    typealias Response = PlantsFamilyDTO
+    typealias Response = FamiliesDTO
     
     let query: SearchQuery
     let endpoint: String = APIHost.plant.rawValue
@@ -64,9 +92,10 @@ struct FamilySearchRequest: APIRequest {
 }
 
 protocol SeeAllProvider {
-    func getPlants(query: SearchQuery) async throws -> PlantsFeedDTO
-    func getFamilies(query: SearchQuery) async throws -> PlantsFamilyDTO
+    func getPlants(query: SearchQuery) async throws -> PlantsDTO
+    func getFamilies(query: SearchQuery) async throws -> FamiliesDTO
     func getGenus(query: SearchQuery) async throws -> GenusDTO
+    func getPlantsByDistribution(zone: String, query: SearchQuery) async throws -> PlantsDTO
 }
 
 struct SeeAllProviderImpl: SeeAllProvider {
@@ -76,15 +105,22 @@ struct SeeAllProviderImpl: SeeAllProvider {
         self.client = client
     }
     
-    func getPlants(query: SearchQuery) async throws -> PlantsFeedDTO {
+    func getPlants(query: SearchQuery) async throws -> PlantsDTO {
         return try await client.send(PlantSearchRequest(query: query))
     }
     
-    func getFamilies(query: SearchQuery) async throws -> PlantsFamilyDTO {
+    func getFamilies(query: SearchQuery) async throws -> FamiliesDTO {
         return try await client.send(FamilySearchRequest(query: query))
     }
     
     func getGenus(query: SearchQuery) async throws -> GenusDTO {
         return try await client.send(GenusRequest(query: query))
+    }
+    
+    func getPlantsByDistribution(zone: String,
+                                 query: SearchQuery) async throws -> PlantsDTO
+    {
+        return try await client.send(PlantDistributionsSearchRequest(query: query, zone: zone))
+
     }
 }

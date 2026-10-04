@@ -8,7 +8,7 @@
 
 import Foundation
 protocol SearchRepository {
-    func getPlants(query: SearchQuery) async throws -> PlantsFeedDTO
+    func getPlants(query: SearchQuery) async throws -> PlantsDTO
 }
 class SearchRepositoryImpl: SearchRepository {
     private let provider: SearchProvider
@@ -17,7 +17,7 @@ class SearchRepositoryImpl: SearchRepository {
         self.provider = provider
     }
     
-    func getPlants(query: SearchQuery) async throws -> PlantsFeedDTO
+    func getPlants(query: SearchQuery) async throws -> PlantsDTO
     {
         let response = try await provider.getPlants(query: query)
         return response

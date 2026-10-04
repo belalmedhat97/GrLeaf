@@ -10,6 +10,8 @@ protocol SeeAllUseCase {
     func getPlants(query: SearchQuery) async throws -> PlantsFeedEntity
     func getFamilies(query: SearchQuery) async throws -> PlantsFamilyEntity
     func getGenuses(query: SearchQuery) async throws -> GenusEntity
+    func getPlantsByDistribution(zone: String,
+                                 query: SearchQuery) async throws -> PlantsFeedEntity
 
 }
 struct SeeAllUseCaseImpl: SeeAllUseCase {
@@ -34,5 +36,9 @@ struct SeeAllUseCaseImpl: SeeAllUseCase {
         return plantsFamilyDto.toEntity()
     }
 
-    
+    func getPlantsByDistribution(zone: String,
+                                 query: SearchQuery) async throws -> PlantsFeedEntity {
+        let plantsDto = try await repository.getPlantsByDistribution(zone: zone, query: query)
+        return plantsDto.toEntity()
+    }
 }

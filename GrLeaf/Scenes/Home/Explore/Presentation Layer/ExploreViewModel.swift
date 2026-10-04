@@ -2,116 +2,294 @@
 //  ExploreViewModel.swift
 //  GrLeaf
 //
-//  Created by belal medhat on 07/09/2026.
+//  Created by Belal Medhat on 07/09/2026.
 //
 
 import Foundation
 import UIComponentsKit
 import SwiftUI
 import MapKit
+
 @MainActor
 @Observable
 final class ExploreViewModel {
-    var exploreInformation: ExplorePageModel
-    private let dependencies: ExploreDependecies
-    private var locationPermissionTask: Task<Void, Never>?
-    var alert: UIAppAlert?
-    init(_ dependencies: ExploreDependecies) {
-        self.dependencies = dependencies
-        exploreInformation = .init(familyState: .loading,
-                                   genusState: .loading,
-                                   distributionsState: .loading)
-    }
     
-    private func loadGenera() async {
-        do {
-            let weekOfYear = Calendar.current.component(.weekOfYear, from: Date())
-            let response = try await self.dependencies.genusUseCase.getGenuses(query: .init(page: weekOfYear))
-            let cards = self.dependencies.uiMapper.mapGenus(response.data)
-            let header = self.dependencies.uiMapper.mapSectionHeader(.genus(response.total))
-            exploreInformation.genusState = .loaded(.init(header: header,
-                                                          items: cards))
-        } catch let error {
-            exploreInformation.genusState = .failed(dependencies.uiMapper.mapError(error.localizedDescription))
-        }
+    // MARK: - Properties
+    
+    var exploreInformation: ExplorePageModel
+    
+    private let dependencies: ExploreDependencies
+    private var lastAuthorizationStatus: CLAuthorizationStatus
+    var alert: UIAppAlert?
+    
+    // MARK: - Initialization
+    
+    init(_ dependencies: ExploreDependencies) {
+        self.dependencies = dependencies
+        self.lastAuthorizationStatus =
+        dependencies.locationManager.authorizationStatus
+        exploreInformation = .init(
+            familyState: .loading,
+            genusState: .loading,
+            distributionsState: .loading
+        )
         
     }
     
-    private func loadFamilies() async {
+    // MARK: - Families
+    
+    private func loadFamiliesSection() async {
+        
         do {
             let specificPage = Int.random(in: 1...35)
-            let response = try await dependencies.seeAllUseCase.getFamilies(query: .init(page: specificPage))
-            let cards = self.dependencies.uiMapper.mapFamilies(response.data)
-            let header = self.dependencies.uiMapper.mapSectionHeader(.families(response.total))
-            exploreInformation.familyState = .loaded(.init(header: header,
-                                                           items: cards))
+            
+            let response = try await dependencies.seeAllUseCase.getFamilies(
+                query: .init(page: specificPage)
+            )
+            
+            let cards = dependencies.uiMapper.mapFamilies(
+                response.data
+            )
+            
+            let header = dependencies.uiMapper.mapSectionHeader(
+                .families(response.total)
+            )
+            
+            exploreInformation.familyState = .loaded(
+                .init(
+                    header: header,
+                    items: cards
+                )
+            )
+            
         } catch let error {
-            exploreInformation.familyState = .failed(dependencies.uiMapper.mapError(error.localizedDescription))
+            
+            exploreInformation.familyState = .failed(
+                dependencies.uiMapper.mapError(
+                    error.localizedDescription
+                )
+            )
         }
-        
-        
     }
     
-    private func loadPlants() async {
+    // MARK: - Genera
+    
+    private func loadGenusSection() async {
         
-        guard dependencies.locationManager.isAuthorized else {
-            exploreInformation.distributionsState = .loaded(.disabled(makeLocationCard()))
-            return
-        }
         do {
-            let weekOfYear = Calendar.current.component(.weekOfYear, from: Date())
-            let response = try await dependencies.seeAllUseCase.getPlants(query: .init(page: weekOfYear))
-            let cards = self.dependencies.uiMapper.mapPlants(response.plants)
-            let header = self.dependencies.uiMapper.mapSectionHeader(.plants(response.total))
-            exploreInformation.distributionsState = .loaded(.enabled(.init(header: header,
-                                                                           items: cards)))
+            let weekOfYear = Calendar.current.component(
+                .weekOfYear,
+                from: Date()
+            )
+            
+            let response = try await dependencies.genusUseCase.getGenuses(
+                query: .init(page: weekOfYear)
+            )
+            
+            let cards = dependencies.uiMapper.mapGenus(
+                response.data
+            )
+            
+            let header = dependencies.uiMapper.mapSectionHeader(
+                .genus(response.total)
+            )
+            
+            exploreInformation.genusState = .loaded(
+                .init(
+                    header: header,
+                    items: cards
+                )
+            )
+            
         } catch let error {
-            exploreInformation.familyState = .failed(dependencies.uiMapper.mapError(error.localizedDescription))
+            
+            exploreInformation.genusState = .failed(
+                dependencies.uiMapper.mapError(
+                    error.localizedDescription
+                )
+            )
         }
-        
     }
+    
+    // MARK: - Plants
+    
+    private func loadPlantSection() async {
+        let status = dependencies.locationManager.authorizationStatus
+        lastAuthorizationStatus = status
+        switch status {
+        case .authorizedAlways,
+                .authorizedWhenInUse:
+            await loadPlants()
+        default:
+            exploreInformation.distributionsState = .loaded(
+                .disabled(
+                    showLocationCard()
+                )
+            )
+            
+        }
+    }
+    private func loadPlants() async {
+        exploreInformation.distributionsState = .loading
+        
+        do {
+            let location = try await dependencies.locationManager
+                .requestLocation()
+            
+            let region = await dependencies.tdwgResolver
+                .resolve(location: location)
+            
+            guard let region else {
+                throw LocationError.unableToDetermineLocation
+            }
+            
+            guard let countryCode = region.level3Code else { return }
+            
+            let response = try await dependencies.seeAllUseCase
+                .getPlantsByDistribution(
+                    zone: countryCode,
+                    query: .init(page: 1)
+                )
+            
+            let cards = dependencies.uiMapper.mapPlants(
+                response.plants
+            )
+            
+            let header = dependencies.uiMapper.mapSectionHeader(
+                .plants(response.total)
+            )
+            
+            exploreInformation.distributionsState = .loaded(
+                .enabled(
+                    .init(
+                        header: header,
+                        items: cards
+                    )
+                )
+            )
+            
+        } catch LocationError.permissionDenied,
+                LocationError.permissionRestricted {
+            
+            showSettingsAlert()
+            
+        } catch {
+            
+            exploreInformation.distributionsState = .failed(
+                dependencies.uiMapper.mapError(
+                    error.localizedDescription
+                )
+            )
+        }
+    }
+    
+    // MARK: - Screen
     
     func loadScreen() async {
-        guard !Task.isCancelled else { return }
-        await withTaskGroup(of: Void.self) { group in
-            group.addTask { await self.loadFamilies() }
-            group.addTask { await self.loadPlants() }
-            group.addTask { await self.loadGenera() }
-        }
-    }
-    
-    private func makeLocationCard() -> LocationCardModel {
-        dependencies.uiMapper.mapLocationCard { [weak self] in
-            self?.requestLocation()
-        }
-    }
-    
-    private func requestLocation() {
-        Task { [weak self] in
-             await self?.requestUserLocation()
-         }
-    }
-    
-    func requestUserLocation() async {
-        do {
-            let countryCode = try await dependencies.locationManager.requestCountry()
-            print(countryCode)
-        } catch is CancellationError {
+        guard !exploreInformation.isContentLoaded else {
             return
-        } catch LocationError.permissionDenied, LocationError.permissionRestricted {
-            alert = self.dependencies.uiMapper.mapAlert { [weak self] in
-                self?.openSettings()
+        }
+        
+        guard !Task.isCancelled else {
+            return
+        }
+        
+        await withTaskGroup(of: Void.self) { group in
+            
+            group.addTask { [weak self] in
+                await self?.loadFamiliesSection()
             }
-        } catch let error {
-            print(error)
+            
+            group.addTask { [weak self] in
+                await self?.loadPlantSection()
+            }
+            
+            group.addTask { [weak self] in
+                await self?.loadGenusSection()
+            }
         }
     }
+    
+    // MARK: - Location Card
+    
+    private func showLocationCard() -> LocationCardModel {
+        
+        dependencies.uiMapper.mapLocationCard { [weak self] in
+            
+            guard let self else {
+                return
+            }
+            
+            Task {
+                await self.requestLocation()
+            }
+        }
+    }
+    
+    // MARK: - Request Location
+    
+    private func requestLocation() async {
+        do {
+            try await dependencies.locationManager.requestAuthorization()
+            lastAuthorizationStatus =
+                        dependencies.locationManager.authorizationStatus
+            await loadPlants()
+            
+        } catch LocationError.permissionDenied,
+                LocationError.permissionRestricted {
+            showSettingsAlert()
+        } catch {
+            exploreInformation.distributionsState = .failed(
+                dependencies.uiMapper.mapError(
+                    error.localizedDescription
+                )
+            )
+        }
+    }
+        
+    // MARK: - Settings
     
     private func openSettings() {
-        guard let url = URL(string: UIApplication.openSettingsURLString) else {
+        
+        guard let url = URL(
+            string: UIApplication.openSettingsURLString
+        ) else {
             return
         }
         
         UIApplication.shared.open(url)
     }
+    
+    private func showSettingsAlert() {
+        
+        alert = dependencies.uiMapper.mapAlert { [weak self] in
+            self?.openSettings()
+        }
+    }
+    
+    func refreshLocationState() async {
+        let currentStatus =
+            dependencies.locationManager.authorizationStatus
+
+        guard currentStatus != lastAuthorizationStatus else {
+            return
+        }
+
+        lastAuthorizationStatus = currentStatus
+
+        switch currentStatus {
+        case .authorizedAlways,
+             .authorizedWhenInUse:
+
+            await loadPlants()
+
+        default:
+            exploreInformation.distributionsState = .loaded(
+                .disabled(
+                    showLocationCard()
+                )
+            )
+        }
+    }
+
 }

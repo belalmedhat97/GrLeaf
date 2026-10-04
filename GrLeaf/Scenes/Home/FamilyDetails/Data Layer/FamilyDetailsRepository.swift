@@ -8,7 +8,7 @@
 import Foundation
 
 protocol FamilyDetailsRepository {
-    func getPlantsInFamily(by name: String) async throws -> PlantsFeedDTO
+    func getPlantsInFamily(by name: String) async throws -> PlantsDTO
 }
 
 // MARK: - Implementation
@@ -19,7 +19,7 @@ final class FamilyDetailsRepositoryImpl: FamilyDetailsRepository {
         self.provider = provider
     }
     
-    func getPlantsInFamily(by name: String) async throws -> PlantsFeedDTO {
+    func getPlantsInFamily(by name: String) async throws -> PlantsDTO {
         let response = try await provider.getPlantsForFamily(by: name)
         return response
     }

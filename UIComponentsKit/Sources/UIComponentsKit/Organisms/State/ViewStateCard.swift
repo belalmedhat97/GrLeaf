@@ -39,7 +39,7 @@ struct ViewStateCard: View {
                 radius: 16,
                 x: 0,
                 y: 6
-            )
+            ).padding(Tokens.Layout.size(.sixteen))
     }
 }
 #Preview {

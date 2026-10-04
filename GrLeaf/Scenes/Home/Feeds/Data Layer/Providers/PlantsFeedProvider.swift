@@ -8,8 +8,8 @@
 import Foundation
 import NetworkKit
 protocol PlantsFeedProvider {
-    func getPlants(query: SearchQuery) async throws -> PlantsFeedDTO
-    func getFamilies(query: SearchQuery) async throws -> PlantsFamilyDTO
+    func getPlants(query: SearchQuery) async throws -> PlantsDTO
+    func getFamilies(query: SearchQuery) async throws -> FamiliesDTO
     func getPlantDetails(by id: Int) async throws -> PlantDetailsDTO
 }
 struct PlantDetailsRequest: APIRequest {
@@ -24,7 +24,7 @@ struct PlantDetailsRequest: APIRequest {
 }
 
 struct PlantsFeedRequest: APIRequest {
-    typealias Response = PlantsFeedDTO
+    typealias Response = PlantsDTO
     
     let query: SearchQuery
     let endpoint: String = APIHost.plant.rawValue
@@ -50,7 +50,7 @@ struct PlantsFeedRequest: APIRequest {
 }
 
 struct PlantsFamilyRequest: APIRequest {
-    typealias Response = PlantsFamilyDTO
+    typealias Response = FamiliesDTO
     
     let query: SearchQuery
     let endpoint: String = APIHost.plant.rawValue
@@ -79,11 +79,11 @@ struct PlantsFeedProviderImpl: PlantsFeedProvider {
         return try await client.send(PlantDetailsRequest(id: id))
     }
     
-    func getPlants(query: SearchQuery) async throws -> PlantsFeedDTO {
+    func getPlants(query: SearchQuery) async throws -> PlantsDTO {
         return try await client.send(PlantsFeedRequest(query: query))
     }
     
-    func getFamilies(query: SearchQuery) async throws -> PlantsFamilyDTO {
+    func getFamilies(query: SearchQuery) async throws -> FamiliesDTO {
         return try await client.send(PlantsFamilyRequest(query: query))
     }
 }

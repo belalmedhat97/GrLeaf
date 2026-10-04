@@ -7,15 +7,17 @@
 
 import Foundation
 import NetworkKit
-protocol ExploreDependecies {
+protocol ExploreDependencies {
     var seeAllUseCase: SeeAllUseCase { get }
     var genusUseCase: GenusUseCase { get }
     var locationManager: LocationManager { get }
     var uiMapper: ExploreUIMapper { get }
+    var tdwgResolver: TDWGResolver { get }
+
 
 
 }
-struct ExploreDependeciesImpl: ExploreDependecies {
+struct ExploreDependenciesImpl: ExploreDependencies {
     var client: NetworkClient
     var router: MainTabViewRouter
     
@@ -23,6 +25,7 @@ struct ExploreDependeciesImpl: ExploreDependecies {
     let genusUseCase: GenusUseCase
     let locationManager: LocationManager
     var uiMapper: ExploreUIMapper
+    let tdwgResolver: TDWGResolver
     init(appContainer: AppDependencies) {
         self.client = appContainer.client
         self.router = appContainer.tabRouter
@@ -30,6 +33,7 @@ struct ExploreDependeciesImpl: ExploreDependecies {
         self.seeAllUseCase = SeeAllUseCaseImpl(repository: SeeAllRepositoryImpl(provider: SeeAllProviderImpl(client: client)))
         self.locationManager = LocationManagerImpl()
         self.uiMapper = ExploreUIMapper()
+        self.tdwgResolver = TDWGResolver()
     }
     
 }

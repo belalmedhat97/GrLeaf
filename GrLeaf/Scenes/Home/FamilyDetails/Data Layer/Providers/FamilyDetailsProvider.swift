@@ -8,7 +8,7 @@
 import Foundation
 import NetworkKit
 protocol FamilyDetailsProvider {
-    func getPlantsForFamily(by name: String) async throws -> PlantsFeedDTO
+    func getPlantsForFamily(by name: String) async throws -> PlantsDTO
 }
 struct FamilyDetailsProviderImpl: FamilyDetailsProvider {
     
@@ -17,7 +17,7 @@ struct FamilyDetailsProviderImpl: FamilyDetailsProvider {
         self.client = client
     }
     
-    func getPlantsForFamily(by name: String) async throws -> PlantsFeedDTO {
+    func getPlantsForFamily(by name: String) async throws -> PlantsDTO {
         return try await client.send(PlantsFeedRequest(query: .init(filterParams: ["filter[family_name]": name])))
     }
 }

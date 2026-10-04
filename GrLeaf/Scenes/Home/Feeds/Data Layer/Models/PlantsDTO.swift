@@ -6,7 +6,7 @@
 //
 
 import Foundation
-struct PlantsFeedDTO: Decodable, Sendable {
+struct PlantsDTO: Decodable, Sendable {
     let data: [PlantInformationDTO]
     let links: PaginationLinksDTO
     let meta: MetaDTO
@@ -83,7 +83,7 @@ struct MetaDTO: Decodable {
     let total: Int
 }
 
-extension PlantsFeedDTO {
+extension PlantsDTO {
     func toEntity() -> PlantsFeedEntity {
         PlantsFeedEntity(
             plants: data.map { $0.toEntity() },
