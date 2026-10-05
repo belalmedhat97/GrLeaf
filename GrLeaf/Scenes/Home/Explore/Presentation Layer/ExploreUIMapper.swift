@@ -13,12 +13,14 @@ struct ExploreUIMapper {
         case plants(Int)
         case genus(Int)
         case families(Int)
+        case continents
         
         fileprivate var title: String {
             switch self {
             case .plants: "Plants"
             case .genus: "Genus"
             case .families: "Families"
+            case .continents: "Continents"
             }
         }
         
@@ -32,6 +34,22 @@ struct ExploreUIMapper {
 
             case .families(let families):
                 families > 20 ? "See All" : nil
+
+            case .continents:
+                nil
+            }
+        }
+
+        fileprivate var subtitle: String? {
+            switch self {
+            case .plants:
+                "Discover plants near you"
+            case .genus:
+                "Featured genus of the week"
+            case .families:
+                "Explore botanical families"
+            case .continents:
+                "Explore plants around the world"
             }
         }
     }
@@ -92,7 +110,11 @@ struct ExploreUIMapper {
     }
     
     func mapSectionHeader(_ type: ExploreSection) -> SectionHeaderModel {
-        return .init(title: type.title, buttonTitle: type.hasMoreTitle)
+        return .init(
+            title: type.title,
+            subtitle: type.subtitle,
+            buttonTitle: type.hasMoreTitle
+        )
     }
     
     func mapError(_ description: String) -> ViewStateModel {

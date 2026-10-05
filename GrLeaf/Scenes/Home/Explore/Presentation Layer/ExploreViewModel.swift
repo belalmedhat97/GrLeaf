@@ -31,7 +31,8 @@ final class ExploreViewModel {
         exploreInformation = .init(
             familyState: .loading,
             genusState: .loading,
-            distributionsState: .loading
+            distributionsState: .loading,
+            continentState: .loading
         )
         
     }
@@ -183,6 +184,16 @@ final class ExploreViewModel {
         }
     }
     
+    private func loadContinents() {
+        let header = dependencies.uiMapper.mapSectionHeader(.continents)
+        exploreInformation.continentState = .loaded(
+            .init(
+                header: header,
+                items: Continent.allCases
+            )
+        )
+    }
+    
     // MARK: - Screen
     
     func loadScreen() async {
@@ -206,6 +217,10 @@ final class ExploreViewModel {
             
             group.addTask { [weak self] in
                 await self?.loadGenusSection()
+            }
+
+            group.addTask { [weak self] in
+                await self?.loadContinents()
             }
         }
     }

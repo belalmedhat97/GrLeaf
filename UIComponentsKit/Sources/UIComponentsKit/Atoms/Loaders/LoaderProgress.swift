@@ -58,6 +58,7 @@ enum SkeletonType {
         case families
         case genuies
         case plants
+        case continents
     }
     case horizontalSection(SectionType)
 }
@@ -99,6 +100,11 @@ struct Skeleton: View {
                     case .genuies:
                         GenusCard(.init(genusName: "genus",
                                         familyName: "family"))
+                    case .continents:
+                        ContinentChip(
+                            continent: .africa,
+                            action: {}
+                        )
                     }
                     
                 })

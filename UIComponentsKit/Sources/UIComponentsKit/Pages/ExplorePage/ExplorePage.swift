@@ -19,6 +19,8 @@ struct ExplorePage: View {
                 PlantsDistributionSectionTemplate(model.distributionsState)
                 GenusSectionTemplate(model.genusState)
                 FamilySectionTemplate(model.familyState)
+                ContinentSectionTemplate(model.continentState,
+                                         onSelect: {_ in })
             }
         }.padding(.vertical, Tokens.Layout.size(.sixteen))
 
@@ -28,5 +30,6 @@ struct ExplorePage: View {
 #Preview {
     ExplorePage(.init(familyState: .empty(.empty),
                       genusState: .failed(.network),
-                      distributionsState: .idle))
+                      distributionsState: .idle,
+                      continentState: .loading))
 }

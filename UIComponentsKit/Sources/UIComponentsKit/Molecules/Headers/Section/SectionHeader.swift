@@ -16,10 +16,19 @@ struct SectionHeader: View {
         self.onHeaderTap = onHeaderTap
     }
     var body: some View {
-        HStack() {
-            BasicLabel(.init(text: model.title,
-                             style: .primary))
+        HStack(alignment: .bottom) {
+            VStack(alignment: .leading, spacing: Tokens.Layout.size(.eight)) {
+                BasicLabel(.init(text: model.title,
+                                 style: .primary))
+
+                if let subtitle = model.subtitle {
+                    BasicLabel(.init(text: subtitle,
+                                     style: .hint))
+                }
+            }
+
             Spacer()
+
             if let buttonTitle = model.buttonTitle {
                 BasicButton(.init(title: buttonTitle,
                                   style: .clear))
@@ -33,5 +42,11 @@ struct SectionHeader: View {
 }
 
 #Preview {
-    SectionHeader(.init(title: "Family", buttonTitle: "See All"))
+    SectionHeader(
+        .init(
+            title: "Browse by Family",
+            subtitle: "Explore botanical families",
+            buttonTitle: "See All"
+        )
+    )
 }

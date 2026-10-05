@@ -1374,8 +1374,8 @@
             filePath = "GrLeaf/Scenes/Home/Explore/Presentation Layer/ExploreViewModel.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "133"
-            endingLineNumber = "133"
+            startingLineNumber = "134"
+            endingLineNumber = "134"
             landmarkName = "loadPlants()"
             landmarkType = "7">
          </BreakpointContent>
@@ -1406,8 +1406,8 @@
             filePath = "GrLeaf/Scenes/Home/Explore/Presentation Layer/ExploreViewModel.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "287"
-            endingLineNumber = "287"
+            startingLineNumber = "291"
+            endingLineNumber = "291"
             landmarkName = "refreshLocationState()"
             landmarkType = "7">
          </BreakpointContent>
@@ -1422,9 +1422,9 @@
             filePath = "GrLeaf/Scenes/Home/Explore/Presentation Layer/ExploreViewModel.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "271"
-            endingLineNumber = "271"
-            landmarkName = "refreshLocationState()"
+            startingLineNumber = "275"
+            endingLineNumber = "275"
+            landmarkName = "openSettings()"
             landmarkType = "7">
          </BreakpointContent>
       </BreakpointProxy>
