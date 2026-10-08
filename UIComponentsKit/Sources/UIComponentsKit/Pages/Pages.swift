@@ -22,9 +22,15 @@ public enum Pages {
         }
 
         @MainActor public static func continentDetails(
-            _ model: ContinentDetailsPageModel
+            _ model: ContinentDetailsPageModel,
+            onSelectPlant: @escaping (FeaturedCardModel) -> Void = { _ in },
+            onSeeAllPlants: @escaping () -> Void = {}
         ) -> some View {
-            ContinentDetailsPage(model)
+            ContinentDetailsPage(
+                model,
+                onSelectPlant: onSelectPlant,
+                onSeeAllPlants: onSeeAllPlants
+            )
         }
         
         @MainActor public static func explore(

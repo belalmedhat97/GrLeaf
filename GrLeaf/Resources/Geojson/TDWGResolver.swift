@@ -13,7 +13,7 @@ actor TDWGResolver {
     private let level3Features: [TDWGFeature]
     private let level4Features: [TDWGFeature]
     
-    init() {
+    @MainActor init() {
         
         do {
             level3Features = try TDWGResourceLoader.load(level: 3)

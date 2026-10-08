@@ -2,26 +2,36 @@ import SwiftUI
 
 struct ContinentDetailsPage: View {
     @Bindable private var model: ContinentDetailsPageModel
+    private let onSelectPlant: (FeaturedCardModel) -> Void
+    private let onSeeAllPlants: () -> Void
 
-    init(_ model: ContinentDetailsPageModel) {
+    init(
+        _ model: ContinentDetailsPageModel,
+        onSelectPlant: @escaping (FeaturedCardModel) -> Void = { _ in },
+        onSeeAllPlants: @escaping () -> Void = {}
+    ) {
         self.model = model
+        self.onSelectPlant = onSelectPlant
+        self.onSeeAllPlants = onSeeAllPlants
     }
 
     var body: some View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: Tokens.Layout.size(.twentyFour)) {
+                ContinentPillSelectorTemplate(
+                    model.continentSelectorState
+                )
                 ContinentDetailsHeaderTemplate(
                     model.headerState,
                     plantsCounterState: model.plantsCounterState
-                )
-                ContinentPillSelectorTemplate(
-                    model.continentSelectorState
                 )
                 ContinentCountriesTemplate(
                     model.countriesSectionState
                 )
                 ContinentPlantsTemplate(
-                    model.plantsSectionState
+                    model.plantsSectionState,
+                    onSelect: onSelectPlant,
+                    onSeeAll: onSeeAllPlants
                 )
             }
             .padding(Tokens.Layout.size(.sixteen))
@@ -72,9 +82,9 @@ private extension ContinentDetailsPageModel {
                 onSelectCountry: { _ in }
             )),
             plantsSectionState: .loaded(.init(
-                title: "Plants from Asia",
-                state: .loaded(previewPlants),
-                onSelectPlant: { _ in }
+                header: .init(title: "Plants from Asia"),
+                items: previewPlants,
+                spacing: Tokens.Layout.size(.sixteen)
             )),
             plantsCounterState: .loaded(.init(
                 count: 335_407,

@@ -45,17 +45,27 @@ struct ContinentDetailsUIMapper {
     func mapPlantsSection(
         state: ViewState<[FeaturedCardModel]>,
         locationTitle: String,
-        showsSeeAll: Bool,
-        onSelect: @escaping (FeaturedCardModel) -> Void,
-        onSeeAll: @escaping () -> Void
-    ) -> UIComponentsKit.ViewState<ContinentPlantsSectionModel> {
-        .loaded(.init(
-            title: plantsTitle(locationTitle: locationTitle),
-            seeAllTitle: showsSeeAll ? "See All" : nil,
-            state: state,
-            onSelectPlant: onSelect,
-            onSeeAll: onSeeAll
-        ))
+        showsSeeAll: Bool
+    ) -> ViewState<GenericHorizontalSectionModel<FeaturedCardModel>> {
+        switch state {
+        case .idle:
+            .idle
+        case .loading:
+            .loading
+        case .loaded(let plants):
+            .loaded(.init(
+                header: .init(
+                    title: plantsTitle(locationTitle: locationTitle),
+                    buttonTitle: showsSeeAll ? "See All" : nil
+                ),
+                items: plants,
+                spacing: 16
+            ))
+        case .empty(let state):
+            .empty(state)
+        case .failed(let state):
+            .failed(state)
+        }
     }
 
     func mapPlantsCounter(count: Int) -> ViewState<PlantsCounterModel> {

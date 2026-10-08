@@ -9,7 +9,11 @@ struct ContinentDetailsView: View {
     }
 
     var body: some View {
-        Pages.Screens.continentDetails(viewModel.pageModel)
+        Pages.Screens.continentDetails(
+            viewModel.pageModel,
+            onSelectPlant: { viewModel.openPlant($0) },
+            onSeeAllPlants: { viewModel.openAllPlants() }
+        )
         .task {
             await viewModel.loadIfNeeded()
         }

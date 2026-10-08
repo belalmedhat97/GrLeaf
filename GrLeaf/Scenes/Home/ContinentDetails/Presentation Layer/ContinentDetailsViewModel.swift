@@ -199,9 +199,7 @@ final class ContinentDetailsViewModel {
         pageModel.plantsSectionState = dependencies.mapper.mapPlantsSection(
             state: plantsState,
             locationTitle: selectedCountryTitle ?? selectedContinent.title,
-            showsSeeAll: plantsTotal > 20,
-            onSelect: { [weak self] in self?.openPlant($0) },
-            onSeeAll: { [weak self] in self?.openAllPlants() }
+            showsSeeAll: plantsTotal > 20
         )
     }
 
