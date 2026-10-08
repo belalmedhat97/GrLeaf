@@ -45,12 +45,16 @@ struct ContinentDetailsUIMapper {
     func mapPlantsSection(
         state: ViewState<[FeaturedCardModel]>,
         locationTitle: String,
-        onSelect: @escaping (FeaturedCardModel) -> Void
+        showsSeeAll: Bool,
+        onSelect: @escaping (FeaturedCardModel) -> Void,
+        onSeeAll: @escaping () -> Void
     ) -> UIComponentsKit.ViewState<ContinentPlantsSectionModel> {
         .loaded(.init(
             title: plantsTitle(locationTitle: locationTitle),
+            seeAllTitle: showsSeeAll ? "See All" : nil,
             state: state,
-            onSelectPlant: onSelect
+            onSelectPlant: onSelect,
+            onSeeAll: onSeeAll
         ))
     }
 

@@ -7,6 +7,8 @@
 
 import SwiftUI
 
+// A feedback molecule composed from icon and text atoms.
+
 struct BasicToast: View {
     @Bindable private var model: BasicToastModel
 
@@ -54,5 +56,4 @@ struct BasicToast: View {
                      type: .success))
     
 }
-
 

@@ -7,6 +7,8 @@
 
 import Foundation
 import MapKit
+
+// Supporting models for organism-level map experiences.
 public struct PlantMapModel {    
     let country: String
     let coordinates: CLLocationCoordinate2D

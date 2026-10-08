@@ -16,11 +16,16 @@ struct SeeAllViewUIMapper {
     func getHeader(_ elementsCount: Int) -> SeeAllHeaderModel {
         let title: BasicLabelModel = .init(text: type.title,
                                            style: .headline2)
-        let itemsCount: String = elementsCount == 0 ? " " : "\(elementsCount)"
-        let itemsAvailable: BasicLabelModel = .init(text: itemsCount + " " + type.itemName,
-                                                    style: .hint)
-        let header: SeeAllHeaderModel = SeeAllHeaderModel(title: title, itemsAvailable: itemsAvailable)
-        return header
+        return SeeAllHeaderModel(
+            title: title,
+            plantsCounter: type.showsPlantCount
+                ? .init(
+                    count: elementsCount,
+                    isLoading: elementsCount == 0,
+                    accessibilityLabel: "\(elementsCount) plants"
+                )
+                : nil
+        )
     }
     
     
@@ -51,5 +56,16 @@ struct SeeAllViewUIMapper {
                                      rank: rank)
         }
         return plantCards
+    }
+}
+
+private extension SeeAllPageType {
+    var showsPlantCount: Bool {
+        switch self {
+        case .plant, .plantsByGenus, .plantsByContinent, .plantsByDistribution:
+            true
+        case .family, .genus, .continent:
+            false
+        }
     }
 }

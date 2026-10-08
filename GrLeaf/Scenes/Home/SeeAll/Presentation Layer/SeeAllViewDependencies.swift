@@ -23,6 +23,7 @@ enum SeeAllPageType: Hashable {
     case continent
     case plantsByGenus(String)
     case plantsByContinent(Continent)
+    case plantsByDistribution(title: String, codes: [String])
 
     var title: String {
         switch self {
@@ -32,6 +33,7 @@ enum SeeAllPageType: Hashable {
         case .continent: "All Continents"
         case .plantsByGenus(let genus): "Plants in \(genus)"
         case .plantsByContinent(let continent): "Plants in \(continent.rawValue)"
+        case .plantsByDistribution(let title, _): "Plants in \(title)"
         }
     }
 
@@ -40,7 +42,7 @@ enum SeeAllPageType: Hashable {
         case .family: "Families"
         case .genus: "Genera"
         case .continent: "Continents"
-        case .plant, .plantsByGenus, .plantsByContinent: "Plants"
+        case .plant, .plantsByGenus, .plantsByContinent, .plantsByDistribution: "Plants"
         }
     }
 }
@@ -71,17 +73,12 @@ struct SeeAllViewDependenciesImpl: SeeAllViewDependencies {
         return searchField
     }
     var header: SeeAllHeaderModel {
-        let title: BasicLabelModel = .init(text: type.title,
-                                           style: .headline2)
-        
-        let itemsAvailable: BasicLabelModel = .init(text: "No \(type.itemName)",
-                                                    style: .hint)
-        return SeeAllHeaderModel(title: title, itemsAvailable: itemsAvailable)
+        uiMapper.getHeader(0)
     }
     
     var content: SeeAllContent {
         switch type {
-        case .plant, .plantsByGenus, .plantsByContinent:
+        case .plant, .plantsByGenus, .plantsByContinent, .plantsByDistribution:
             .plants(
                 .init(
                     header: header,

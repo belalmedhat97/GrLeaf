@@ -6,6 +6,8 @@
 //
 
 import SwiftUI
+
+// Model for toast feedback molecules.
 @Observable
 public class BasicToastModel: Identifiable {
     public let id = UUID()
@@ -25,5 +27,4 @@ public class BasicToastModel: Identifiable {
         self.type = type
     }
 }
-
 

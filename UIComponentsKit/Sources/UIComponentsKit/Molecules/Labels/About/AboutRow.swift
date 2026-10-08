@@ -7,6 +7,8 @@
 
 
 import SwiftUI
+
+// A reusable label-value molecule.
 struct AboutRow: View {
     let label: String
     let value: String

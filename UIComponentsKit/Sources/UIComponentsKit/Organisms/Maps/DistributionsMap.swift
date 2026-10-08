@@ -7,6 +7,8 @@
 
 import SwiftUI
 import MapKit
+
+// A complete interactive map experience.
 struct DistributionsMap: View {
     private let model: [PlantMapModel]
     init(_ model: [PlantMapModel]) {

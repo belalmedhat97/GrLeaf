@@ -5,6 +5,8 @@
 //  Created by belal medhat on 21/08/2026.
 //
 import SwiftUI
+
+// A reusable state-message molecule.
 struct ViewStateCard: View {
     private let model: ViewStateModel
     init(_ model: ViewStateModel) {

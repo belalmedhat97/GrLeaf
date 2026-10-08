@@ -22,6 +22,7 @@ struct TDWGRegion: Sendable, Equatable {
 
 struct TDWGFeature: Sendable {
     let code: String
+    let level3Code: String
     let name: String
     let countryCode: String?
     let level1Code: String

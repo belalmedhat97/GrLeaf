@@ -18,11 +18,6 @@ struct SeeAllHeader: View {
                 Atoms.Labels.primary(model.title)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.bottom, Tokens.Layout.size(.twelve))
-                Atoms.Labels.primary(model.itemsAvailable)
-                    .padding(.horizontal, 10)
-                    .padding(.vertical, 5)
-                    .background(Color.gray.opacity(0.2))
-                    .clipShape(RoundedRectangle(cornerRadius: 15))
             }
         }
         
@@ -35,9 +30,14 @@ struct SeeAllHeader: View {
                       isMultiline: true,
                                        multilineTextAlignment: .leading)
     
-    let itemsAvailable: BasicLabelModel = .init(text: "123234 plants",
-                                       style: .hint)
-                                                    
-        SeeAllHeader(.init(title: title,
-                       itemsAvailable: itemsAvailable))
+    SeeAllHeader(
+        .init(
+            title: title,
+            plantsCounter: .init(
+                count: 123_234,
+                isLoading: false,
+                accessibilityLabel: "123234 plants"
+            )
+        )
+    )
 }

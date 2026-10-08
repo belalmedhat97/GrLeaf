@@ -6,6 +6,8 @@
 //
 
 import Foundation
+
+// Model for state-message molecules.
 public struct ViewStateModel {
     let title: String
     let body: String

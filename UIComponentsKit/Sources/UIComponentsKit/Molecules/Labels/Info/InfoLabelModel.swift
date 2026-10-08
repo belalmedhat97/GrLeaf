@@ -6,6 +6,8 @@
 //
 
 import SwiftUI
+
+// Model for the composed info-label molecule.
 public struct InfoLabelModel: Identifiable {
     public var id = UUID()
     let icon: RoundedImageModel?

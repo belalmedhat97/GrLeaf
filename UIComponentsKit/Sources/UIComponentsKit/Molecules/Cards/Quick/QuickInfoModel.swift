@@ -6,6 +6,8 @@
 //
 
 import Foundation
+
+// Model for the quick-info molecule.
 public struct QuickInfoModel: Identifiable {
     public let id: UUID = UUID()
     let title: String

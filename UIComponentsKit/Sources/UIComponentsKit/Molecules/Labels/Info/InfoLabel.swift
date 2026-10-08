@@ -6,6 +6,8 @@
 //
 
 import SwiftUI
+
+// A composed label that combines image and text atoms.
 struct InfoLabel: View {
     private let model: InfoLabelModel
     init(_ model: InfoLabelModel) {

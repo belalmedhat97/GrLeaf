@@ -12,8 +12,15 @@ struct SearchViewUIMapper {
     func getHeader(_ elementsCount: Int? = nil) -> SeeAllHeaderModel {
         let title: BasicLabelModel = .init(text: "All Plants",
                                            style: .headline2)
-        let itemsAvailable: BasicLabelModel = .init(text: "\(elementsCount ?? 0)" + " " + "Plants", style: .hint)
-        let header: SeeAllHeaderModel = SeeAllHeaderModel(title: title, itemsAvailable: itemsAvailable)
+        let count = elementsCount ?? 0
+        let header = SeeAllHeaderModel(
+            title: title,
+            plantsCounter: .init(
+                count: count,
+                isLoading: elementsCount == nil,
+                accessibilityLabel: "\(count) plants"
+            )
+        )
         return header
     }
     

@@ -6,6 +6,8 @@
 //
 
 import Foundation
+
+// Model for the family card molecule.
 public struct FamilyCardModel: Hashable {
     public let id: Int
     public let name: String

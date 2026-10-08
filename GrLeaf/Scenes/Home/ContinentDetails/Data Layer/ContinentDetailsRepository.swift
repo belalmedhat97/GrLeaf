@@ -22,10 +22,20 @@ final class ContinentDetailsRepositoryImpl: ContinentDetailsRepository {
         }
 
         return groupedFeatures.map { id, features in
-            ContinentCountryDTO(
+            let distributionCodes = Set(
+                features.compactMap { feature -> String? in
+                    let code = feature.level3Code
+                        .trimmingCharacters(in: .whitespacesAndNewlines)
+                        .uppercased()
+                    return code.count == 3 ? code : nil
+                }
+            )
+            .sorted()
+
+            return ContinentCountryDTO(
                 id: id,
                 name: Locale.current.localizedString(forRegionCode: id) ?? features[0].name,
-                distributionCodes: features.map(\.code)
+                distributionCodes: distributionCodes
             )
         }
     }

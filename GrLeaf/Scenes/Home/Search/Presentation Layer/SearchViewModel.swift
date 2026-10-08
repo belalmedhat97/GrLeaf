@@ -51,14 +51,14 @@ final class SearchViewModel {
             let result = try await dependencies.searchUseCase.getPlants(query: query)
             guard !result.plants.isEmpty else {
                 let emptyState = self.dependencies.uiMapper.getEmptyState()
-                screenItems.header.itemsAvailable = self.dependencies.uiMapper.getHeader(result.total).itemsAvailable
+                screenItems.header.plantsCounter = self.dependencies.uiMapper.getHeader(result.total).plantsCounter
                 screenItems.listState = .empty(emptyState)
                 return }
             
             canLoadMore = result.pagination.current == result.pagination.last ? false : true
             let plants = self.dependencies.uiMapper.mapPlantsToCard(result.plants)
             plantsCards.append(contentsOf: plants)
-            screenItems.header.itemsAvailable = self.dependencies.uiMapper.getHeader(result.total).itemsAvailable
+            screenItems.header.plantsCounter = self.dependencies.uiMapper.getHeader(result.total).plantsCounter
             screenItems.listState = .loaded(self.dependencies.uiMapper.getList(from: plantsCards))
         } catch {
             print(error)
@@ -114,4 +114,3 @@ final class SearchViewModel {
         }
     }
 }
-

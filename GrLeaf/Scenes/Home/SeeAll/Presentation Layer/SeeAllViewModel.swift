@@ -73,6 +73,8 @@ final class SeeAllViewModel {
                 await getPlants(by: query)
             case .plantsByContinent(let continent):
                 await getPlants(in: continent, by: searchQuery)
+            case .plantsByDistribution(_, let codes):
+                await getPlants(in: codes, by: searchQuery)
             }
         }
     }
@@ -103,7 +105,7 @@ final class SeeAllViewModel {
 //            let info: SeeAllPageModel<FeaturedCardModel> = .init(header: self.dependencies.uiMapper.getHeader(result.total),
 //                                                                 searchField: searchField,
 //                                                                 listState: .loaded(self.dependencies.uiMapper.getList(from: plantsCards)))
-            seeAllInformation.header.itemsAvailable = self.dependencies.uiMapper.getHeader(result.total).itemsAvailable
+            seeAllInformation.header.plantsCounter = self.dependencies.uiMapper.getHeader(result.total).plantsCounter
             seeAllInformation.listState = .loaded(self.dependencies.uiMapper.getList(from: plantsCards))
 //            self.content = .plants(info)
         } catch {
@@ -164,12 +166,16 @@ final class SeeAllViewModel {
     }
 
     private func getPlants(in continent: Continent, by query: SearchQuery) async {
+        await getPlants(in: continent.tdwgLevel1Codes.sorted(), by: query)
+    }
+
+    private func getPlants(in distributionCodes: [String], by query: SearchQuery) async {
         do {
             var results: [PlantEntity] = []
             var total = 0
             var hasMorePages = false
 
-            for code in continent.tdwgLevel1Codes.sorted() {
+            for code in distributionCodes {
                 let result = try await dependencies.seeAllUseCase.getPlantsByDistribution(
                     zone: code,
                     query: query
@@ -183,7 +189,7 @@ final class SeeAllViewModel {
             let uniquePlants = Dictionary(grouping: results, by: \.id)
                 .compactMap(\.value.first)
             plantsCards.append(contentsOf: dependencies.uiMapper.mapPlantsToCard(uniquePlants))
-            seeAllInformation.header.itemsAvailable = dependencies.uiMapper.getHeader(total).itemsAvailable
+            seeAllInformation.header.plantsCounter = dependencies.uiMapper.getHeader(total).plantsCounter
             seeAllInformation.listState = .loaded(dependencies.uiMapper.getList(from: plantsCards))
             content = .plants(seeAllInformation)
         } catch {
@@ -198,7 +204,7 @@ final class SeeAllViewModel {
         searchText = query
         searchQuery.search = query
         switch dependencies.type {
-        case .plant, .plantsByGenus, .plantsByContinent:
+        case .plant, .plantsByGenus, .plantsByContinent, .plantsByDistribution:
             plantsCards.removeAll()
             await loadInformation()
         case .family:
@@ -219,7 +225,7 @@ final class SeeAllViewModel {
             filterParams: query)
         searchField.isActiveFilter = true
         switch dependencies.type {
-        case .plant, .plantsByGenus, .plantsByContinent:
+        case .plant, .plantsByGenus, .plantsByContinent, .plantsByDistribution:
             plantsCards.removeAll()
             await loadInformation()
         case .family:
@@ -235,7 +241,7 @@ final class SeeAllViewModel {
     
     func openDetails(_ type: SeeAllPageType, for id: Int) {
         switch type {
-        case .plant, .plantsByGenus, .plantsByContinent:
+        case .plant, .plantsByGenus, .plantsByContinent, .plantsByDistribution:
             dependencies.navigation.openPlant(id)
         case .family:
             let info = FamilyInfoScreenModel.init(id: String(id),
@@ -263,7 +269,7 @@ final class SeeAllViewModel {
     func onLoadMore(_ currentItemId: Int) async {
         var lastItemId = 0
         switch dependencies.type {
-        case .plant, .plantsByGenus, .plantsByContinent:
+        case .plant, .plantsByGenus, .plantsByContinent, .plantsByDistribution:
             guard let lastCard = plantsCards.last else { return }
             lastItemId = lastCard.id
         case .family:

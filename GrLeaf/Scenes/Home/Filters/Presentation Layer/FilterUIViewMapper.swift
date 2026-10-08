@@ -20,7 +20,7 @@ struct FilterUIMapper {
         
         var sections: [FilterSectionInfo]
         switch type {
-        case .plant, .plantsByGenus, .plantsByContinent:
+        case .plant, .plantsByGenus, .plantsByContinent, .plantsByDistribution:
             sections = getPlantsFilterConfig()
         case .family, .genus, .continent:
             sections = getSpeciesFiltersConfig()

@@ -7,6 +7,8 @@
 
 import SwiftUI
 
+// Coordinates presentation of toast molecules.
+
 // The styling categories for your toasts
 public enum ToastType {
     case success

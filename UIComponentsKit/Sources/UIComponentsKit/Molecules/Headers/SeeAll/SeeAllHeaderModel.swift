@@ -8,9 +8,13 @@
 import Foundation
 public struct SeeAllHeaderModel {
     let title: BasicLabelModel
-    public var itemsAvailable: BasicLabelModel
-    public init(title: BasicLabelModel, itemsAvailable: BasicLabelModel) {
+    public var plantsCounter: PlantsCounterModel?
+
+    public init(
+        title: BasicLabelModel,
+        plantsCounter: PlantsCounterModel? = nil
+    ) {
         self.title = title
-        self.itemsAvailable = itemsAvailable
+        self.plantsCounter = plantsCounter
     }
 }

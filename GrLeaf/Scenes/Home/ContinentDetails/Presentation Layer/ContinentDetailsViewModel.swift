@@ -12,6 +12,7 @@ final class ContinentDetailsViewModel {
     private var countriesState: UIComponentsKit.ViewState<[SelectionMenuOption]> = .loading
     private var plantsState: UIComponentsKit.ViewState<[FeaturedCardModel]> = .loading
     private var countriesByID: [String: ContinentCountryEntity] = [:]
+    private var plantsTotal = 0
     private var loadTask: Task<Void, Never>?
     private var reloadGeneration = 0
     private var hasLoaded = false
@@ -69,6 +70,26 @@ final class ContinentDetailsViewModel {
         dependencies.router.pushExplore(.plantDetails(String(plant.id)))
     }
 
+    func openAllPlants() {
+        guard plantsTotal > 20 else { return }
+
+        if let countryID = selectedCountryID,
+           let country = countriesByID[countryID] {
+            dependencies.router.pushExplore(
+                .seeAll(
+                    .plantsByDistribution(
+                        title: country.name,
+                        codes: country.distributionCodes
+                    )
+                )
+            )
+        } else {
+            dependencies.router.pushExplore(
+                .seeAll(.plantsByContinent(selectedContinent))
+            )
+        }
+    }
+
     private func startReload(loadCountries: Bool) {
         loadTask?.cancel()
         reloadGeneration += 1
@@ -89,6 +110,7 @@ final class ContinentDetailsViewModel {
             countriesByID.removeAll()
         }
         plantsState = .loading
+        plantsTotal = 0
         updatePlantsSection()
         pageModel.plantsCounterState = .loading
     }
@@ -136,6 +158,7 @@ final class ContinentDetailsViewModel {
             guard generation == reloadGeneration else { return }
 
             let cards = dependencies.mapper.mapPlants(result.plants)
+            plantsTotal = result.total
             updatePlantsCount(result.total)
             plantsState = cards.isEmpty
                 ? .empty(dependencies.mapper.noPlants)
@@ -176,7 +199,9 @@ final class ContinentDetailsViewModel {
         pageModel.plantsSectionState = dependencies.mapper.mapPlantsSection(
             state: plantsState,
             locationTitle: selectedCountryTitle ?? selectedContinent.title,
-            onSelect: { [weak self] in self?.openPlant($0) }
+            showsSeeAll: plantsTotal > 20,
+            onSelect: { [weak self] in self?.openPlant($0) },
+            onSeeAll: { [weak self] in self?.openAllPlants() }
         )
     }
 

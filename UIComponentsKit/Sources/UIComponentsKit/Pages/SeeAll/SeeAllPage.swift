@@ -42,6 +42,13 @@ struct SeeAllPage<Item: Hashable, Content: View>: View {
                 Spacer()
             }
         }.padding(.horizontal, 16)
+        .toolbar {
+            if let plantsCounter = model.header.plantsCounter {
+                ToolbarItem(placement: .topBarTrailing) {
+                    PlantsCounter(plantsCounter)
+                }
+            }
+        }
     }
 }
 
@@ -51,15 +58,19 @@ struct SeeAllPage<Item: Hashable, Content: View>: View {
                                        isMultiline: true,
                                        multilineTextAlignment: .leading)
     
-    let itemsAvailable: BasicLabelModel = .init(text: "123234 plants",
-                                                style: .hint)
     let searchField: SearchInputFieldModel = .init(placeholder: "Search plants", text: "", style: .primary, onFilterTap: {})
     
     let list: SeeAllListModel = .init(items: Array(1...20),
                                       rows: [GridItem(.flexible())],
                                       spacing: Tokens.Layout.size(.sixteen))
-    SeeAllPage(.init(header: .init(title: title,
-                                   itemsAvailable: itemsAvailable), searchField: searchField,
+    SeeAllPage(.init(header: .init(
+        title: title,
+        plantsCounter: .init(
+            count: 123_234,
+            isLoading: false,
+            accessibilityLabel: "123234 plants"
+        )
+    ), searchField: searchField,
                      listState: .loaded(list)),
                cell: { item in
         

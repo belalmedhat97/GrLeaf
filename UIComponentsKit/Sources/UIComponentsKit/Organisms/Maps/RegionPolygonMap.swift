@@ -1,6 +1,8 @@
 import SwiftUI
 import MapKit
 
+// A complete geographic visualization.
+
 public struct RegionPolygonModel: Identifiable {
     public let id: String
     public let coordinates: [CLLocationCoordinate2D]

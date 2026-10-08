@@ -7,6 +7,8 @@
 
 import SwiftUI
 
+// A compact icon-and-text information molecule.
+
 struct QuickInfoCard: View {
     private let model: QuickInfoModel
     init(_ model: QuickInfoModel) {

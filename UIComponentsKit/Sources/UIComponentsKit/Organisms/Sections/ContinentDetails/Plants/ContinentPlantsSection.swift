@@ -19,7 +19,10 @@ struct ContinentPlantsSection: View {
             case .loaded(let plants):
                 GenericHorizontalSection(
                     .init(
-                        header: .init(title: model.title),
+                        header: .init(
+                            title: model.title,
+                            buttonTitle: model.seeAllTitle
+                        ),
                         items: plants,
                         spacing: Tokens.Layout.size(.sixteen)
                     )
@@ -28,6 +31,8 @@ struct ContinentPlantsSection: View {
                         .onTapGesture {
                             model.onSelectPlant(plant)
                         }
+                } onHeaderTap: {
+                    model.onSeeAll()
                 }
             case .failed(let error), .empty(let error):
                 ViewStateCard(error)

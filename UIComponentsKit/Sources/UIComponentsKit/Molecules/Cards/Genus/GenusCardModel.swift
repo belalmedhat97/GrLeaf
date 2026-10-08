@@ -6,6 +6,8 @@
 //
 
 import Foundation
+
+// Model for the genus card molecule.
 public struct GenusCardModel: Hashable {
     public let id: Int
     public let genusName: String

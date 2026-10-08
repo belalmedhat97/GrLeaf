@@ -38,6 +38,7 @@ enum TDWGResourceLoader {
 
             return TDWGFeature(
                 code: feature.properties.code,
+                level3Code: feature.properties.code,
                 name: feature.properties.name,
                 countryCode: nil,
                 level1Code: String(feature.properties.level1Code),
@@ -63,6 +64,7 @@ enum TDWGResourceLoader {
 
             return TDWGFeature(
                 code: feature.properties.code,
+                level3Code: feature.properties.level3Code,
                 name: feature.properties.name,
                 countryCode: feature.properties.isoCode,
                 level1Code: String(feature.properties.level1Code),
