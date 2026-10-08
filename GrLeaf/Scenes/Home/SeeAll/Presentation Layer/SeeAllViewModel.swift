@@ -11,6 +11,8 @@ import SwiftUI
 enum SeeAllContent {
     case plants(SeeAllPageModel<FeaturedCardModel>)
     case families(SeeAllPageModel<FamilyCardModel>)
+    case genera(SeeAllPageModel<GenusCardModel>)
+    case continents(SeeAllPageModel<Continent>)
 }
 @Observable
 @MainActor
@@ -22,6 +24,7 @@ final class SeeAllViewModel {
     var router: MainTabViewRouter
     private var plantsCards: [FeaturedCardModel] = []
     var familyCards: [FamilyCardModel] = []
+    private var genusCards: [GenusCardModel] = []
     var canLoadMore = true
     var searchText: String = ""
     var searchQuery: SearchQuery = .init()
@@ -58,6 +61,18 @@ final class SeeAllViewModel {
                 await getPlants(by: searchQuery)
             case .family:
                 await getFamilies(by: searchQuery)
+            case .genus:
+                await getGenera(by: searchQuery)
+            case .continent:
+                loadContinents()
+            case .plantsByGenus(let genus):
+                var query = searchQuery
+                var filters = query.filterParams ?? [:]
+                filters["genus"] = genus
+                query.filterParams = filters
+                await getPlants(by: query)
+            case .plantsByContinent(let continent):
+                await getPlants(in: continent, by: searchQuery)
             }
         }
     }
@@ -110,6 +125,71 @@ final class SeeAllViewModel {
             print(error)
         }
     }
+
+    private func getGenera(by query: SearchQuery) async {
+        do {
+            let result = try await dependencies.seeAllUseCase.getGenuses(query: query)
+            canLoadMore = result.links.current != result.links.last
+            let genera = result.data.map {
+                GenusCardModel(
+                    id: $0.id,
+                    genusName: $0.name,
+                    familyName: $0.family?.name ?? "",
+                    slug: $0.slug
+                )
+            }
+            genusCards.append(contentsOf: genera)
+            content = .genera(
+                .init(
+                    header: dependencies.uiMapper.getHeader(result.total),
+                    searchField: searchField,
+                    listState: .loaded(dependencies.uiMapper.getList(from: genusCards))
+                )
+            )
+        } catch {
+            print(error)
+        }
+    }
+
+    private func loadContinents() {
+        let continents = Continent.allCases
+        canLoadMore = false
+        content = .continents(
+            .init(
+                header: dependencies.uiMapper.getHeader(continents.count),
+                searchField: searchField,
+                listState: .loaded(dependencies.uiMapper.getList(from: continents))
+            )
+        )
+    }
+
+    private func getPlants(in continent: Continent, by query: SearchQuery) async {
+        do {
+            var results: [PlantEntity] = []
+            var total = 0
+            var hasMorePages = false
+
+            for code in continent.tdwgLevel1Codes.sorted() {
+                let result = try await dependencies.seeAllUseCase.getPlantsByDistribution(
+                    zone: code,
+                    query: query
+                )
+                results.append(contentsOf: result.plants)
+                total += result.total
+                hasMorePages = hasMorePages || result.pagination.current != result.pagination.last
+            }
+
+            canLoadMore = hasMorePages
+            let uniquePlants = Dictionary(grouping: results, by: \.id)
+                .compactMap(\.value.first)
+            plantsCards.append(contentsOf: dependencies.uiMapper.mapPlantsToCard(uniquePlants))
+            seeAllInformation.header.itemsAvailable = dependencies.uiMapper.getHeader(total).itemsAvailable
+            seeAllInformation.listState = .loaded(dependencies.uiMapper.getList(from: plantsCards))
+            content = .plants(seeAllInformation)
+        } catch {
+            print(error)
+        }
+    }
     
     
     
@@ -118,12 +198,17 @@ final class SeeAllViewModel {
         searchText = query
         searchQuery.search = query
         switch dependencies.type {
-        case .plant:
+        case .plant, .plantsByGenus, .plantsByContinent:
             plantsCards.removeAll()
-            await getPlants(by: searchQuery)
+            await loadInformation()
         case .family:
             familyCards.removeAll()
             await getFamilies(by: searchQuery)
+        case .genus:
+            genusCards.removeAll()
+            await getGenera(by: searchQuery)
+        case .continent:
+            loadContinents()
         }
     }
     
@@ -134,37 +219,61 @@ final class SeeAllViewModel {
             filterParams: query)
         searchField.isActiveFilter = true
         switch dependencies.type {
-        case .plant:
+        case .plant, .plantsByGenus, .plantsByContinent:
             plantsCards.removeAll()
-            await getPlants(by: searchQuery)
+            await loadInformation()
         case .family:
             familyCards.removeAll()
             await getFamilies(by: searchQuery)
+        case .genus:
+            genusCards.removeAll()
+            await getGenera(by: searchQuery)
+        case .continent:
+            loadContinents()
         }
     }
     
     func openDetails(_ type: SeeAllPageType, for id: Int) {
         switch type {
-        case .plant:
-            router.push(.plantDetails(String(id)))
+        case .plant, .plantsByGenus, .plantsByContinent:
+            dependencies.navigation.openPlant(id)
         case .family:
             let info = FamilyInfoScreenModel.init(id: String(id),
                                                   name: "family.name",
                                                   slug: "family.slug",
                                                   division: "Division")
             router.push(.familyDetails(info))
+        case .genus, .continent:
+            break
         }
+    }
+
+    func openFamilyDetails(_ family: FamilyCardModel) {
+        dependencies.navigation.openFamily(family)
+    }
+
+    func openGenusDetails(_ genus: GenusCardModel) {
+        dependencies.navigation.openGenus(genus)
+    }
+
+    func openContinentDetails(_ continent: Continent) {
+        dependencies.navigation.openContinent(continent)
     }
     
     func onLoadMore(_ currentItemId: Int) async {
         var lastItemId = 0
         switch dependencies.type {
-        case .plant:
+        case .plant, .plantsByGenus, .plantsByContinent:
             guard let lastCard = plantsCards.last else { return }
             lastItemId = lastCard.id
         case .family:
             guard let lastCard = familyCards.last else { return }
             lastItemId = lastCard.id
+        case .genus:
+            guard let lastCard = genusCards.last else { return }
+            lastItemId = lastCard.id
+        case .continent:
+            return
         }
         if currentItemId == lastItemId {
             searchQuery.page += 1
@@ -191,4 +300,3 @@ final class SeeAllViewModel {
         print("seeAll is deinit")
     }
 }
-

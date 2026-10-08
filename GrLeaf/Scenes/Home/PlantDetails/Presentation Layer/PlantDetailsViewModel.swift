@@ -31,7 +31,7 @@ final class PlantDetailsViewModel {
             guard let info = self.uiMapper.asPlantDetailsPageModel else { return }
             state = .loaded(info)
         } catch {
-            state = .failed(error)
+            state = .failed(self.uiMapper.mapError(error.localizedDescription))
             print(error)
         }
     }

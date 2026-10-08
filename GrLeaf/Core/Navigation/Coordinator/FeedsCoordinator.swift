@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import UIComponentsKit
 enum FeedsRoutes: Hashable {
     case familyDetails(FamilyInfoScreenModel)
     case plantDetails(String)

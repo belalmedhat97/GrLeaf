@@ -115,5 +115,11 @@ struct PlantDetailsUIMapper {
         return .init(header: title, taxonomies: taxonomy)
     }
     
-    
+    func mapError(_ description: String) -> ViewStateModel {
+        return .init(title: "Something went wrong",
+                     body: description,
+                     icon: .server,
+                     action: nil)
+    }
+
 }

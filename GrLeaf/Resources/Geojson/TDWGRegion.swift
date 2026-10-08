@@ -24,6 +24,7 @@ struct TDWGFeature: Sendable {
     let code: String
     let name: String
     let countryCode: String?
+    let level1Code: String
     let geometry: TDWGGeometry
     let boundingBox: TDWGBoundingBox
 }

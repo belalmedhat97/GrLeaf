@@ -14,10 +14,10 @@ struct SeeAllViewUIMapper {
         self.type = type
     }
     func getHeader(_ elementsCount: Int) -> SeeAllHeaderModel {
-        let title: BasicLabelModel = .init(text: type == .plant ? "All Plants" : "All Families",
+        let title: BasicLabelModel = .init(text: type.title,
                                            style: .headline2)
         let itemsCount: String = elementsCount == 0 ? " " : "\(elementsCount)"
-        let itemsAvailable: BasicLabelModel = .init(text: itemsCount + " " + (type == .plant ? "Plants" : " Families"),
+        let itemsAvailable: BasicLabelModel = .init(text: itemsCount + " " + type.itemName,
                                                     style: .hint)
         let header: SeeAllHeaderModel = SeeAllHeaderModel(title: title, itemsAvailable: itemsAvailable)
         return header

@@ -99,7 +99,12 @@ struct ExploreUIMapper {
     
     func mapGenus(_ items: [GenusInformationEntity]) -> [GenusCardModel] {
         items.map { genus in
-            GenusCardModel(genusName: genus.name, familyName: genus.family?.name ?? "")
+            GenusCardModel(
+                id: genus.id,
+                genusName: genus.name,
+                familyName: genus.family?.name ?? "",
+                slug: genus.slug
+            )
         }
     }
     

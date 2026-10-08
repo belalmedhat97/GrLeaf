@@ -60,7 +60,12 @@ enum SkeletonType {
         case plants
         case continents
     }
+
     case horizontalSection(SectionType)
+    case continentDetailsHeader
+    case geographySelector
+    case countriesSection
+    case plantsCounter
 }
 
 struct Skeleton: View {
@@ -75,12 +80,11 @@ struct Skeleton: View {
         Group {
             switch type {
             case .horizontalSection(let sectionType):
-                
                 GenericHorizontalSection(.init(header: .init(title: "Families",
                                                              buttonTitle: "See All"),
                                                items: Array(1...20),
                                                spacing: Tokens.Layout.size(.sixteen)),
-                                         cell: { item in
+                                         cell: { _ in
                     switch sectionType {
                     case .plants:
                         FeaturedCard(.init(id: 1,
@@ -106,13 +110,60 @@ struct Skeleton: View {
                             action: {}
                         )
                     }
-                    
                 })
+            case .continentDetailsHeader:
+                ContinentDetailsHeaderSkeleton()
+            case .geographySelector:
+                GeographySelectorSkeleton()
+            case .countriesSection:
+                VStack(alignment: .leading, spacing: Tokens.Layout.size(.twelve)) {
+                    Text("Countries in Continent")
+                        .font(.title2.bold())
+                    GeographySelectorSkeleton()
+                }
+            case .plantsCounter:
+                Capsule()
+                    .fill(.secondary.opacity(0.2))
+                    .frame(width: 104, height: 36)
             }
-        }.disabled(true)
-            .redacted(reason: .placeholder)
-            .shimmering()
-        
+        }
+        .disabled(true)
+        .redacted(reason: .placeholder)
+        .shimmering()
+        .accessibilityHidden(true)
+    }
+}
+
+private struct ContinentDetailsHeaderSkeleton: View {
+    var body: some View {
+        HStack(spacing: Tokens.Layout.size(.sixteen)) {
+            VStack(alignment: .leading, spacing: Tokens.Layout.size(.eight)) {
+                Text("EXPLORE")
+                    .font(.caption.weight(.semibold))
+                Text("Native Plants Finder")
+                    .font(.largeTitle.bold())
+                Text("Discover plants by geographic origin")
+                    .font(.subheadline)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+
+            RoundedRectangle(cornerRadius: Tokens.Layout.size(.sixteen))
+                .fill(.secondary.opacity(0.2))
+                .frame(width: 128, height: 128)
+        }
+    }
+}
+
+private struct GeographySelectorSkeleton: View {
+    var body: some View {
+        HStack(spacing: Tokens.Layout.size(.eight)) {
+            ForEach(0..<4, id: \.self) { index in
+                Capsule()
+                    .fill(.secondary.opacity(0.2))
+                    .frame(width: index.isMultiple(of: 2) ? 96 : 120, height: 40)
+            }
+        }
+        .clipped()
     }
 }
 struct ShimmerModifier: ViewModifier {

@@ -10,14 +10,17 @@ import SwiftUI
 struct ContinentSectionTemplate: View {
 
     private let state: ViewState<GenericHorizontalSectionModel<Continent>>
-    private let onSelect: (String) -> Void
+    private let onSelect: (Continent) -> Void
+    private let onSeeAll: () -> Void
 
     init(
         _ state: ViewState<GenericHorizontalSectionModel<Continent>>,
-        onSelect: @escaping (String) -> Void
+        onSelect: @escaping (Continent) -> Void,
+        onSeeAll: @escaping () -> Void = {}
     ) {
         self.state = state
         self.onSelect = onSelect
+        self.onSeeAll = onSeeAll
     }
 
     var body: some View {
@@ -31,9 +34,11 @@ struct ContinentSectionTemplate: View {
                 ContinentChip(
                     continent: continent,
                     action: {
-                        onSelect(continent.title)
+                        onSelect(continent)
                     }
                 )
+            } onHeaderTap: {
+                onSeeAll()
             }
         case .failed(let error):
             ViewStateCard(error)

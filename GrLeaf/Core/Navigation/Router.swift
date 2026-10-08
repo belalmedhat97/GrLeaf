@@ -224,6 +224,7 @@ class MainTabViewRouter: AppRouter {
     typealias sheets = FeedsSheets
     
     var path = NavigationPath()
+    var explorePath = NavigationPath()
     var sheet: sheets?
     var sheetDismissAction: ((SheetResult<Any>) -> Void)?
 }

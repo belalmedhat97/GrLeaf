@@ -19,6 +19,7 @@ final class ExploreViewModel {
     var exploreInformation: ExplorePageModel
     
     private let dependencies: ExploreDependencies
+    var router: MainTabViewRouter
     private var lastAuthorizationStatus: CLAuthorizationStatus
     var alert: UIAppAlert?
     
@@ -26,6 +27,7 @@ final class ExploreViewModel {
     
     init(_ dependencies: ExploreDependencies) {
         self.dependencies = dependencies
+        self.router = dependencies.router
         self.lastAuthorizationStatus =
         dependencies.locationManager.authorizationStatus
         exploreInformation = .init(
@@ -35,6 +37,42 @@ final class ExploreViewModel {
             continentState: .loading
         )
         
+    }
+
+    func handleSelection(_ selection: ExploreSelection) {
+        switch selection {
+        case .plant(let plant):
+            router.pushExplore(.plantDetails(String(plant.id)))
+        case .genus(let genus):
+            let identifier = genus.slug.isEmpty ? genus.genusName : genus.slug
+            router.pushExplore(.genusDetails(identifier))
+        case .family(let family):
+            let info = FamilyInfoScreenModel(
+                id: String(family.id),
+                name: family.name,
+                slug: family.slug,
+                division: family.division
+            )
+            router.pushExplore(.familyDetails(info))
+        case .continent(let continent):
+            router.pushExplore(.continentDetails(continent))
+        }
+    }
+
+    func handleSeeAll(_ section: ExploreSection) {
+        let type: SeeAllPageType
+        switch section {
+        case .plants:
+            type = .plant
+        case .genera:
+            type = .genus
+        case .families:
+            type = .family
+        case .continents:
+            type = .continent
+        }
+
+        router.pushExplore(.seeAll(type))
     }
     
     // MARK: - Families

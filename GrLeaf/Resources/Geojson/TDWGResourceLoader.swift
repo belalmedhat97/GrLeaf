@@ -40,6 +40,7 @@ enum TDWGResourceLoader {
                 code: feature.properties.code,
                 name: feature.properties.name,
                 countryCode: nil,
+                level1Code: String(feature.properties.level1Code),
                 geometry: geometry,
                 boundingBox: makeBoundingBox(
                     geometry: geometry
@@ -64,6 +65,7 @@ enum TDWGResourceLoader {
                 code: feature.properties.code,
                 name: feature.properties.name,
                 countryCode: feature.properties.isoCode,
+                level1Code: String(feature.properties.level1Code),
                 geometry: geometry,
                 boundingBox: makeBoundingBox(
                     geometry: geometry

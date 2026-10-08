@@ -20,7 +20,26 @@ public enum Continent: String, CaseIterable, Identifiable, Sendable {
 
     public var id: Self { self }
 
-    var title: String {
+    public var tdwgLevel1Codes: Set<String> {
+        switch self {
+        case .europe:
+            ["1"]
+        case .africa:
+            ["2"]
+        case .asia:
+            ["3", "4"]
+        case .oceania:
+            ["5", "6"]
+        case .northAmerica:
+            ["7"]
+        case .southAmerica:
+            ["8"]
+        case .antarctica:
+            ["9"]
+        }
+    }
+
+    public var title: String {
         switch self {
         case .africa:
             "Africa"

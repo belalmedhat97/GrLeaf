@@ -13,9 +13,7 @@ protocol ExploreDependencies {
     var locationManager: LocationManager { get }
     var uiMapper: ExploreUIMapper { get }
     var tdwgResolver: TDWGResolver { get }
-
-
-
+    var router: MainTabViewRouter { get set }
 }
 struct ExploreDependenciesImpl: ExploreDependencies {
     var client: NetworkClient

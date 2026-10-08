@@ -20,7 +20,10 @@ struct HomeTabView: View {
                               factory: viewModel.feedsUIViewFactory)
                 }
                 Tab("Explore", systemImage: "magnifyingglass") {
-                    ExploreView(viewModel.ExploreViewModel)
+                    ExploreView(
+                        viewModel.ExploreViewModel,
+                        factory: viewModel.exploreUIViewFactory
+                    )
                 }
                 Tab("Settings", systemImage: "gear") {
                     EmptyView()

@@ -23,6 +23,8 @@ struct PlantDetailsView: View {
                 Pages.Screens.plant(information)
             case .failed(let error):
                 EmptyView()
+            case .empty(_):
+                EmptyView()
             }
         }
             .task {

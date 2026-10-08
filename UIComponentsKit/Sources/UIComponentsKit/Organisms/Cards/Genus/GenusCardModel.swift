@@ -7,11 +7,20 @@
 
 import Foundation
 public struct GenusCardModel: Hashable {
-    let genusName: String
-    let familyName: String
-    public init(genusName: String,
-                familyName: String) {
+    public let id: Int
+    public let genusName: String
+    public let familyName: String
+    public let slug: String
+
+    public init(
+        id: Int = 0,
+        genusName: String,
+        familyName: String,
+        slug: String = ""
+    ) {
+        self.id = id
         self.genusName = genusName
         self.familyName = familyName
+        self.slug = slug
     }
 }

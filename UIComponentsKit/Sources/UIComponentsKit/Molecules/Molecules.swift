@@ -56,6 +56,17 @@ public enum Molecules {
         @MainActor public static func family(_ model: FamilyCardModel) -> some View {
             return FamilyCard(model)
         }
+
+        @MainActor public static func genus(_ model: GenusCardModel) -> some View {
+            return GenusCard(model)
+        }
+
+        @MainActor public static func continent(
+            _ continent: Continent,
+            action: @escaping () -> Void
+        ) -> some View {
+            return ContinentChip(continent: continent, action: action)
+        }
         
         @MainActor public static func quick(_ model: QuickInfoModel) -> some View {
             return QuickInfoCard(model)

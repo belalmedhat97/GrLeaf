@@ -20,9 +20,23 @@ public enum Pages {
         @MainActor public static func familyDetails(_ model: FamilyDetailsPageModel) -> some View {
             FamilyDetailsPage(model)
         }
+
+        @MainActor public static func continentDetails(
+            _ model: ContinentDetailsPageModel
+        ) -> some View {
+            ContinentDetailsPage(model)
+        }
         
-        @MainActor public static func explore(_ model: ExplorePageModel) -> some View {
-            ExplorePage(model)
+        @MainActor public static func explore(
+            _ model: ExplorePageModel,
+            onSelect: @escaping (ExploreSelection) -> Void = { _ in },
+            onSeeAll: @escaping (ExploreSection) -> Void = { _ in }
+        ) -> some View {
+            ExplorePage(
+                model,
+                onSelect: onSelect,
+                onSeeAll: onSeeAll
+            )
         }
     }
     public enum Sheets {

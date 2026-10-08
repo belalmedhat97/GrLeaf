@@ -24,10 +24,12 @@ struct TDWGLevel3GeoJSON: Decodable, Sendable {
 
             let name: String
             let code: String
+            let level1Code: Int
 
             enum CodingKeys: String, CodingKey {
                 case name = "LEVEL3_NAM"
                 case code = "LEVEL3_COD"
+                case level1Code = "LEVEL1_COD"
             }
         }
     }
@@ -53,6 +55,7 @@ struct TDWGLevel4GeoJSON: Decodable, Sendable {
             let code: String
             let shortCode: String
             let level3Code: String
+            let level1Code: Int
 
             enum CodingKeys: String, CodingKey {
                 case isoCode = "ISO_Code"
@@ -60,6 +63,7 @@ struct TDWGLevel4GeoJSON: Decodable, Sendable {
                 case code = "Level4_cod"
                 case shortCode = "Level4_2"
                 case level3Code = "Level3_cod"
+                case level1Code = "Level1_cod"
             }
         }
     }

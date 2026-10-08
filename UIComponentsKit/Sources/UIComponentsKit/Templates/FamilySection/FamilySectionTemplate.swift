@@ -9,8 +9,17 @@ import SwiftUI
 
 struct FamilySectionTemplate: View {
     private let state: ViewState<GenericHorizontalSectionModel<FamilyCardModel>>
-    init(_ state: ViewState<GenericHorizontalSectionModel<FamilyCardModel>>) {
+    private let onSelect: (FamilyCardModel) -> Void
+    private let onSeeAll: () -> Void
+
+    init(
+        _ state: ViewState<GenericHorizontalSectionModel<FamilyCardModel>>,
+        onSelect: @escaping (FamilyCardModel) -> Void = { _ in },
+        onSeeAll: @escaping () -> Void = {}
+    ) {
         self.state = state
+        self.onSelect = onSelect
+        self.onSeeAll = onSeeAll
     }
     var body: some View {
         switch state {
@@ -21,8 +30,9 @@ struct FamilySectionTemplate: View {
         case .loaded(let info):
             GenericHorizontalSection(info) { family in
                 FamilyCard(family)
+                    .onTapGesture { onSelect(family) }
             } onHeaderTap: {
-                print("")
+                onSeeAll()
             }
         case .failed(let error):
             ViewStateCard(error)
