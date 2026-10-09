@@ -39,7 +39,3 @@ enum SegmentItemStyle {
         }
     }
 }
-enum SegmentItemStatus {
-    case inactive
-    case active
-}

@@ -21,9 +21,6 @@ extension Tokens {
             public enum Rectangle {
                 public static let green = ImageResource.rectangleGreen
             }
-            public enum circles {
-                public static let checkmark = ImageResource.checkmarkCircleFill
-            }
             
             public enum Generics {
                 public static let shield = ImageResource.shieldGreen

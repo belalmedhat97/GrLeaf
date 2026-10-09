@@ -99,7 +99,6 @@ class GridImageViewModel: ObservableObject {
     @Published var isLoading = false
     
     let url: URL?
-    private var downloadTask: Task<Void, Never>?
     
     init(url: URL?) {
         self.url = url
@@ -128,10 +127,5 @@ class GridImageViewModel: ObservableObject {
         }
         
         isLoading = false
-    }
-    
-    func cancelLoading() {
-        // Optional: If you want to cancel when scrolled deeply away,
-        // but keeping it running allows off-screen images to finish loading into cache!
     }
 }

@@ -90,14 +90,6 @@ public final class ToastManager {
         restartDismissTimer(duration: duration)
     }
 
-    public func hide() {
-        dismissTask?.cancel()
-
-        withAnimation(.easeInOut(duration: 0.25)) {
-            toast.isShowing = false
-        }
-    }
-
     private func restartDismissTimer(
         duration: Duration
     ) {

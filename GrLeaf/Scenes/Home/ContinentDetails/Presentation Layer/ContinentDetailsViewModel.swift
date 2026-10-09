@@ -195,10 +195,8 @@ final class ContinentDetailsViewModel {
     }
 
     private func updatePlantsSection() {
-        let selectedCountryTitle = selectedCountryID.flatMap { countriesByID[$0]?.name }
         pageModel.plantsSectionState = dependencies.mapper.mapPlantsSection(
             state: plantsState,
-            locationTitle: selectedCountryTitle ?? selectedContinent.title,
             showsSeeAll: plantsTotal > 20
         )
     }

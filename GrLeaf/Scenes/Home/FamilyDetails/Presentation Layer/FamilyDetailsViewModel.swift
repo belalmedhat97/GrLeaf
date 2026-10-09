@@ -10,8 +10,6 @@ import UIComponentsKit
 import SwiftUI
 @Observable
 final class FamilyDetailsViewModel {
-    var header: BasicHeaderModel?
-    var familyDetails: FamilyDetailsSectionModel<FeaturedCardModel>?
     var familyInformation: FamilyDetailsPageModel
     private let dependencies: FamilyDependencies
     init(_ dependencies: FamilyDependencies) {
@@ -24,7 +22,15 @@ final class FamilyDetailsViewModel {
     func getDetails() async {
         do {
             familyInformation.state = .loading
+            familyInformation.plantsCounterState = .loading
             let response = try await dependencies.familyDetailsUseCase.getPlantsInFamily(by: dependencies.info.name)
+            familyInformation.plantsCounterState = .loaded(
+                .init(
+                    count: response.total,
+                    isLoading: false,
+                    accessibilityLabel: "\(response.total.formatted()) plants"
+                )
+            )
             let plantsCards: [FeaturedCardModel] = response.plants.map { plant in
                 let url = URL(string: plant.imageUrl)
                 let title = plant.commonName
@@ -63,28 +69,8 @@ final class FamilyDetailsViewModel {
                                             body: error.localizedDescription,
                                             icon: .server)
             familyInformation.state = .failed(errorState)
+            familyInformation.plantsCounterState = .idle
             print("loading families failed")
         }
-    }
-    
-    func setHeader() -> BasicHeaderModel {
-        return .init(primarylabelModel: .init(text: "\(dependencies.info.name + " " + "family")",
-                                              style: .primary,
-                                              isMultiline: true,
-                                              multilineTextAlignment: .leading),
-                     primaryLabelAlignment: .leading,
-                     secondarylabelModel: .init(text: dependencies.info.slug,
-                                                style: .secondary,
-                                                isMultiline: true,
-                                                multilineTextAlignment: .leading),
-                     secondaryLabelAlignment: .leading)
-    }
-    
-    func novoHeader() -> FamilyHeaderModel {
-        return .init(name: "\(dependencies.info.name)",
-                     subtitle: dependencies.info.slug + " " + "family",
-                     division: dependencies.info.division)
-        
-        
     }
 }

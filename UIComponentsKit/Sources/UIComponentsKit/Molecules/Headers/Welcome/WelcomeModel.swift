@@ -6,12 +6,6 @@
 //
 
 import Foundation
-public enum WelcomeHeaderItemAlignment {
-    case leading
-    case center
-    case trailing
-}
-
 public struct WelcomeModel {
     var circularImageModel: CircularImageModel?
     var primarylabelModel: BasicLabelModel

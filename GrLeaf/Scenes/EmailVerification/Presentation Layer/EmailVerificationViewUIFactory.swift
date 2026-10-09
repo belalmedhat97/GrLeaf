@@ -83,10 +83,4 @@ enum EmailVerificationViewUIFactory {
         }
         return BasicButtonModel.init(title: title, style: style)
     }
-    
-    static func buildToast(message: String, type: ToastType) -> BasicToastModel {
-        return .init(
-                     text: "Reset link sent, check your email.",
-                     type: .success)
-    }
 }

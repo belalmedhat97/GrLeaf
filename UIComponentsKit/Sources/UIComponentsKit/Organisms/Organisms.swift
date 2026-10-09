@@ -23,23 +23,7 @@ public enum Organisms {
         }
     }
     
-    public enum Sections {
-        @MainActor public static func featured<Item: Hashable, Content: View>(
-                    _ model: FeaturedSectionModel<Item>,
-                    @ViewBuilder cell: @escaping (Item) -> Content,
-                    onHeaderTap: @escaping ()->() = {}
-                ) -> some View {
-                    FeaturedSection(model, cell: cell, onHeaderTap: onHeaderTap)
-                }
-        
-        @MainActor public static func family<Item: Hashable, Content: View>(
-                    _ model: GenericHorizontalSectionModel<Item>,
-                    @ViewBuilder cell: @escaping (Item) -> Content,
-                    onHeaderTap: @escaping ()->() = {}
-                ) -> some View {
-                    GenericHorizontalSection(model, cell: cell, onHeaderTap: onHeaderTap)
-                }
-        
+    public enum Sections {        
         @MainActor public static func familyDetails<Item: Hashable, Content: View>(
                     _ model: FamilyDetailsSectionModel<Item>,
                     @ViewBuilder cell: @escaping (Item) -> Content

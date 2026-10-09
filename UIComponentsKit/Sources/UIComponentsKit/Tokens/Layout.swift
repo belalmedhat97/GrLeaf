@@ -48,32 +48,12 @@ extension Tokens {
             return value.rawValue
         }
         
-        public static func margin(_ value: Value) -> CGFloat {
-            return size(value)
-        }
-        
         public static func padding(_ value: Value) -> CGFloat {
             return size(value)
         }
         
         public static func radius(_ value: Value) -> CGFloat {
             return value.rawValue
-        }
-        
-        // MARK: - Padding Edges
-        public enum PaddingEdge {
-            case rightLeft(Value), topBottom(Value), left(Value), right(Value), top(Value), bottom(Value)
-            
-            public var edgeInsets: EdgeInsets {
-                switch self {
-                case .rightLeft(let v): return EdgeInsets(top: 0, leading: v.rawValue, bottom: 0, trailing: v.rawValue)
-                case .topBottom(let v): return EdgeInsets(top: v.rawValue, leading: 0, bottom: v.rawValue, trailing: 0)
-                case .left(let v): return EdgeInsets(top: 0, leading: v.rawValue, bottom: 0, trailing: 0)
-                case .right(let v): return EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: v.rawValue)
-                case .top(let v): return EdgeInsets(top: v.rawValue, leading: 0, bottom: 0, trailing: 0)
-                case .bottom(let v): return EdgeInsets(top: 0, leading: 0, bottom: v.rawValue, trailing: 0)
-                }
-            }
         }
     }
 }

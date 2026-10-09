@@ -29,15 +29,6 @@ struct ForgotPasswordDataProviderImpl: ForgotPasswordDataProvider {
         self.client = client
     }
     func reset(for email: String) async throws -> Void {
-        let response : EmptyResponse = try await client.send(ForgotPasswordRequest(email: email))
-        return
-//        switch response {
-//        case .success:
-//            return
-//        case .failure(let error):
-//            throw ErrorMapper.map(error)
-//        }
-        
-        
+        _ = try await client.send(ForgotPasswordRequest(email: email)) as EmptyResponse
     }
 }

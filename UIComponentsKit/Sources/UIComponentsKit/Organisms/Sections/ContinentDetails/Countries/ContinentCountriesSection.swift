@@ -17,10 +17,7 @@ struct ContinentCountriesSection: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: Tokens.Layout.size(.twelve)) {
-            Text(model.title)
-                .font(.title2.bold())
-
+        VStack(alignment: .leading) {
             switch model.state {
             case .idle, .loading:
                 CountryPillSkeleton()

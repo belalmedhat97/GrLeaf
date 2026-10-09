@@ -33,7 +33,7 @@ struct FeaturedSection<Item: Hashable, Content: View>: View {
                     }
                     .frame(width: Tokens.Layout.size(.sixtyFour))
                 }
-            }.padding(.horizontal, Tokens.Layout.padding(.sixteen))
+            }
             HorizontalGrid(
                 items: model.items,
                 spacing: model.spacing,

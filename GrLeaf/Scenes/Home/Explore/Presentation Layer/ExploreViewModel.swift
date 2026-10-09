@@ -242,7 +242,15 @@ final class ExploreViewModel {
         guard !Task.isCancelled else {
             return
         }
-        
+
+        await loadContent()
+    }
+
+    func refreshContent() async {
+        await loadContent()
+    }
+
+    private func loadContent() async {
         await withTaskGroup(of: Void.self) { group in
             
             group.addTask { [weak self] in

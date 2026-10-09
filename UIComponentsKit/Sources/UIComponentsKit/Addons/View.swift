@@ -84,11 +84,6 @@ extension View {
     }
 }
 
-extension View {
-    public func skelton(_ isLoading: Bool) -> some View {
-        self.modifier(SkeltonModifier(isLoading: isLoading))
-    }
-}
 extension String {
 
     var familyGradient: [Color] {

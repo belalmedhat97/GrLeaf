@@ -32,7 +32,7 @@ struct ContinentDetailsPage: View {
                     model.plantsSectionState,
                     onSelect: onSelectPlant,
                     onSeeAll: onSeeAllPlants
-                )
+                ).padding(.horizontal, -Tokens.Layout.size(.sixteen))
             }
             .padding(Tokens.Layout.size(.sixteen))
         }
@@ -82,7 +82,7 @@ private extension ContinentDetailsPageModel {
                 onSelectCountry: { _ in }
             )),
             plantsSectionState: .loaded(.init(
-                header: .init(title: "Plants from Asia"),
+                header: .init(title: "Plants"),
                 items: previewPlants,
                 spacing: Tokens.Layout.size(.sixteen)
             )),

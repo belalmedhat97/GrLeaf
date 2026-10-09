@@ -8,43 +8,6 @@
 import SwiftUI
 
 
-struct HeroBadge: View {
-    let text: String
-    
-    var body: some View {
-        Text(text)
-            .font(.system(size: 12, weight: .bold))
-            .foregroundColor(.white)
-            .padding(.horizontal, 12)
-            .padding(.vertical, 4)
-            .background(Color.white.opacity(0.22))
-            .cornerRadius(20)
-            .overlay(
-                RoundedRectangle(cornerRadius: 20)
-                    .stroke(Color.white.opacity(0.3), lineWidth: 1)
-            )
-    }
-}
-
-struct GlassIconButton: View {
-    let iconName: String
-    var action: () -> Void
-    
-    var body: some View {
-        Button(action: action) {
-            Image(systemName: iconName)
-                .font(.system(size: 18, weight: .semibold))
-                .foregroundColor(.white)
-                .frame(width: 40, height: 40)
-                .background(Color.white.opacity(0.22))
-                .clipShape(Circle())
-                .overlay(
-                    Circle()
-                        .stroke(Color.white.opacity(0.3), lineWidth: 1)
-                )
-        }
-    }
-}
 // MARK: - 4. ORGANISMS
 struct HeroHeader: View {
     let model: HeroHeaderModel

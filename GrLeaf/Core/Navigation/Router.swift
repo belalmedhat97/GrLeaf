@@ -80,48 +80,8 @@ enum Sheets: Identifiable, Hashable {
     }
 }
 
-
-@MainActor
-@Observable
-final class Router: @MainActor AppRouter {
-    typealias screens = Screens
-    typealias sheets = Sheets
-    
-    var path = NavigationPath()
-    var sheet: sheets?
-    internal var sheetDismissAction: ((SheetResult<Any>) -> Void)?
-
-    // MARK: - Stack Navigation
-    
-    func push(_ screen: screens) {
-        path.append(screen)
-    }
-    
-    func pop() {
-        guard !path.isEmpty else { return }
-        path.removeLast()
-    }
-    
-    func popToRoot() {
-        path = NavigationPath()
-    }
-    
-    func resetPath() {
-        path = NavigationPath()
-    }
-    // MARK: - Sheet Navigation
-    
-    func presentSheet(_ screen: sheets, onDismiss: ((SheetResult<Any>) -> Void)? = nil) {
-        self.sheet = screen
-        self.sheetDismissAction = onDismiss
-    }
-    
-    func dismissSheet(_ info: SheetResult<Any>) {
-        self.sheet = nil
-        let action = sheetDismissAction
-        self.sheetDismissAction = nil
-        action?(info)
-    }
+enum AppSheet: Hashable {
+    case emailVerification(email: String)
 }
 
 
@@ -206,17 +166,6 @@ class AuthRouter: AppRouter {
         action?(info)
     }
 }
-
-@Observable
-class FeedsRouter: AppRouter {
-    typealias screens = FeedsRoutes
-    typealias sheets = FeedsSheets
-    
-    var path = NavigationPath()
-    var sheet: sheets?
-    var sheetDismissAction: ((SheetResult<Any>) -> Void)?
-}
-
 
 @Observable
 class MainTabViewRouter: AppRouter {

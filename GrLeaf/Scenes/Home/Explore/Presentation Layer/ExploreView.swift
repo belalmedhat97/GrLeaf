@@ -27,6 +27,9 @@ struct ExploreView: View {
                 onSeeAll: viewModel.handleSeeAll
             )
             .uiAlert($viewModel.alert)
+            .refreshable {
+                await viewModel.refreshContent()
+            }
             .task {
                 await viewModel.loadScreen()
             }

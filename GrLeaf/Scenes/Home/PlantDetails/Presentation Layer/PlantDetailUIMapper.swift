@@ -8,14 +8,6 @@
 import Foundation
 import UIComponentsKit
 import SwiftUI
-enum detailsSections {
-    case heroHeader
-    case quickInfo(SectionTitleModel, QuickInfoModel)
-    case about(SectionTitleModel, AboutCardModel)
-    case map(SectionTitleModel, [PlantMapModel], [String])
-    case taxonomy(SectionTitleModel, [TaxonomyNodeModel])
-    
-}
 struct PlantDetailsUIMapper {
     var details: PlantDetailsEntity?
     var countries: [CountryEntity] = []

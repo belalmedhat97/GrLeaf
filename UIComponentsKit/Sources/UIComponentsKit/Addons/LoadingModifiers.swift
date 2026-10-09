@@ -19,16 +19,6 @@ struct LoaderModifier: ViewModifier {
     }
 }
 
-struct SkeltonModifier: ViewModifier {
-    var isLoading: Bool
-
-    func body(content: Content) -> some View {
-        content
-            .disabled(isLoading)
-            .redacted(reason: isLoading ? .placeholder : [])
-    }
-}
-
 struct ShimmerModifier: ViewModifier {
     func body(content: Content) -> some View {
         content

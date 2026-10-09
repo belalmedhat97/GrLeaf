@@ -7,14 +7,16 @@
 
 import SwiftUI
 
-struct GenericHorizontalSection<Item: Hashable, Content: View>: View {
+public struct GenericHorizontalSection<Item: Hashable, Content: View>: View {
     private let model: GenericHorizontalSectionModel<Item>
     private let cell: (Item) -> Content
     var onHeaderTap: ()->() = {}
     
-    init(_ model: GenericHorizontalSectionModel<Item>,
-         @ViewBuilder cell: @escaping (Item) -> Content,
-         onHeaderTap: @escaping ()->() = {}) {
+    public init(
+        _ model: GenericHorizontalSectionModel<Item>,
+        @ViewBuilder cell: @escaping (Item) -> Content,
+        onHeaderTap: @escaping () -> Void = {}
+    ) {
         self.model = model
         self.cell = cell
         self.onHeaderTap = onHeaderTap

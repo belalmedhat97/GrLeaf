@@ -9,11 +9,17 @@ import Foundation
 import UIComponentsKit
 import SwiftUI
 
+enum FeedsSection {
+    case plantPerDay
+    case featured
+    case family
+}
+
 enum FeedsResult {
     case plantPerDay(PerDaySectionModel)
     case features([FeaturedCardModel])
     case family([FamilyCardModel])
-    case error(String)
+    case error(FeedsSection, String)
     case cancelled
 }
 
@@ -23,18 +29,20 @@ final class FeedsViewModel {
         case plant
         case family
     }
-    var plantPerDaySection: PerDaySectionModel?
-    var featuredSection: FeaturedSectionModel<FeaturedCardModel>?
-    var familySection: GenericHorizontalSectionModel<FamilyCardModel>?
+    var feedsInformation: FeedsPageModel
     private var feedTask: Task<Void, Never>?
     
-    var isLoading: Bool = false
     private let dependencies: FeedsDependencies
     var router: MainTabViewRouter
 
     init(_ dependencies: FeedsDependencies) {
         self.dependencies = dependencies
         self.router = dependencies.router
+        self.feedsInformation = .init(
+            plantPerDayState: .loading,
+            featuredState: .loading,
+            familyState: .loading
+        )
     }
     // MARK: - Public
     
@@ -103,9 +111,7 @@ final class FeedsViewModel {
     }
     
     func loadFeedsIfNeeded() {
-        guard familySection == nil,
-              featuredSection == nil,
-              plantPerDaySection == nil else { return }
+        guard !feedsInformation.isContentLoaded else { return }
         
         startLoadingFeeds()
     }
@@ -122,13 +128,14 @@ final class FeedsViewModel {
             guard let self else { return }
             
             await MainActor.run {
-                self.isLoading = true
+                self.feedsInformation.plantPerDayState = .loading
+                self.feedsInformation.featuredState = .loading
+                self.feedsInformation.familyState = .loading
             }
             
             await self.performLoadFeeds()
             
             await MainActor.run {
-                self.isLoading = false
                 self.feedTask = nil
             }
         }
@@ -142,7 +149,7 @@ final class FeedsViewModel {
                 } catch is CancellationError {
                     return .cancelled
                 } catch {
-                    return .error("loading families failed")
+                    return .error(.family, error.localizedDescription)
                 }
             }
             
@@ -152,7 +159,7 @@ final class FeedsViewModel {
                 } catch is CancellationError {
                     return .cancelled
                 } catch {
-                    return .error("loading featured failed")
+                    return .error(.featured, error.localizedDescription)
                 }
             }
             
@@ -162,7 +169,7 @@ final class FeedsViewModel {
                 } catch is CancellationError {
                     return .cancelled
                 } catch {
-                    return .error("loading plant failed")
+                    return .error(.plantPerDay, error.localizedDescription)
                 }
             }
             
@@ -170,25 +177,51 @@ final class FeedsViewModel {
                 switch result {
                 case .family(let value):
                     await MainActor.run {
-                        familySection = .init(header: .init(title: "Families",
-                                              buttonTitle: "See All"),
-                                              items: value,
-                                              spacing: 16)
+                        feedsInformation.familyState = .loaded(
+                            .init(
+                                header: .init(
+                                    title: "Families",
+                                    buttonTitle: "See All"
+                                ),
+                                items: value,
+                                spacing: 16
+                            )
+                        )
                     }
                 case .features(let value):
                     await MainActor.run {
-                        featuredSection = .init(sectionTitle: "Featured",
-                                                buttonTitle: "See All",
-                                                items: value,
-                                                rows: [GridItem(.fixed(500))],
-                                                spacing: 16)
+                        feedsInformation.featuredState = .loaded(
+                            .init(
+                                header: .init(
+                                    title: "Featured",
+                                    buttonTitle: "See All"
+                                ),
+                                items: value,
+                                spacing: 16
+                            )
+                        )
                     }
                 case .plantPerDay(let value):
                     await MainActor.run {
-                        plantPerDaySection = value
+                        feedsInformation.plantPerDayState = .loaded(value)
                     }
-                case .error(let message):
-                    ToastManager.shared.show(message: message, type: .error)
+                case .error(let section, let message):
+                    let state = ViewStateModel(
+                        title: "Something Went Wrong",
+                        body: message,
+                        icon: .server
+                    )
+                    await MainActor.run {
+                        switch section {
+                        case .plantPerDay:
+                            feedsInformation.plantPerDayState = .failed(state)
+                        case .featured:
+                            feedsInformation.featuredState = .failed(state)
+                        case .family:
+                            feedsInformation.familyState = .failed(state)
+                        }
+                        ToastManager.shared.show(message: message, type: .error)
+                    }
                 case .cancelled:
                     break
                 }
@@ -201,7 +234,10 @@ final class FeedsViewModel {
         case .plant:
             router.push(.plantDetails(String(id)))
         case .family:
-            guard let family = familySection?.items.filter({ $0.id == id }).first else { return }
+            guard case .loaded(let section) = feedsInformation.familyState,
+                  let family = section.items.first(where: { $0.id == id }) else {
+                return
+            }
             let info = FamilyInfoScreenModel.init(id: String(family.id), name: family.name, slug: family.slug, division: family.division)
             router.push(.familyDetails(info))
 

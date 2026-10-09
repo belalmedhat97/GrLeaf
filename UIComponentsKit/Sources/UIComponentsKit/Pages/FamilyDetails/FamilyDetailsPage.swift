@@ -39,7 +39,11 @@ struct FamilyDetailsPage: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             
         }
-        
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                PlantsCounterTemplate(model.plantsCounterState)
+            }
+        }
     }
 }
 
@@ -49,14 +53,6 @@ struct FamilyDetailsPage: View {
         subtitle:  "Plant family",
         division: "family.division"
     )
-    let featuredCard = FeaturedCardModel(id: 1,
-                                         iconUrl: URL(string: "https://gravatar.com/avatar/230a8a612ced284312914275ba00eb15?s=400&d=robohash&r=x")!,
-                                         title: "Monstera Deliciosa")
-    var sectionModel = FamilyDetailsSectionModel<FeaturedCardModel>(sectionTitle: "Plants in family",
-                                                                    buttonTitle: "See All",
-                                                                    items: [featuredCard],
-                                                                    columns: [GridItem(.adaptive(minimum: 250))],
-                                                                    spacing: Tokens.Layout.size(.thirtyTwo))
     FamilyDetailsPage(.init(header: headerModel))
 }
 

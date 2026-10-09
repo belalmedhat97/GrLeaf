@@ -53,18 +53,6 @@ public enum Atoms {
         }
     }
     
-    public enum Toasts {
-        @MainActor public static func primary(_ model: BasicToastModel) -> some View {
-            return BasicToast(model)
-        }
-    }
-    
-    public enum Shapes {
-        @MainActor public static func dragPill() -> some View {
-            return DragPill()
-        }
-    }
-    
     public enum Views {
         @MainActor public static func loader() -> some View {
             return LoaderProgress()

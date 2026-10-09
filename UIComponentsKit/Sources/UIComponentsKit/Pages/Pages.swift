@@ -33,6 +33,22 @@ public enum Pages {
             )
         }
         
+        @MainActor public static func feeds(
+            _ model: FeedsPageModel,
+            onSelectPlant: @escaping (Int) -> Void = { _ in },
+            onSelectFamily: @escaping (FamilyCardModel) -> Void = { _ in },
+            onSeeAllPlants: @escaping () -> Void = {},
+            onSeeAllFamilies: @escaping () -> Void = {}
+        ) -> some View {
+            FeedsPage(
+                model,
+                onSelectPlant: onSelectPlant,
+                onSelectFamily: onSelectFamily,
+                onSeeAllPlants: onSeeAllPlants,
+                onSeeAllFamilies: onSeeAllFamilies
+            )
+        }
+
         @MainActor public static func explore(
             _ model: ExplorePageModel,
             onSelect: @escaping (ExploreSelection) -> Void = { _ in },

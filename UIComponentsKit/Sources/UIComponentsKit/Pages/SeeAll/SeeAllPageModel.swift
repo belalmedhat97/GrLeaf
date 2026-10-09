@@ -7,10 +7,6 @@
 
 import Foundation
 import SwiftUI
-enum SeeAllCellType {
-    case plant
-    case family
-}
 @Observable
 public class SeeAllPageModel<Item: Hashable> {
     public var header: SeeAllHeaderModel

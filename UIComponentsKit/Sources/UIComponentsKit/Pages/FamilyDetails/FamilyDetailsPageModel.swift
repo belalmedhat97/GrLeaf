@@ -10,6 +10,8 @@ import Foundation
 public class FamilyDetailsPageModel {
     let header: FamilyHeaderModel
     public var state: ViewState<FamilyDetailsSectionModel<FeaturedCardModel>> = .idle
+    public var plantsCounterState: ViewState<PlantsCounterModel> = .idle
+
     public init(header: FamilyHeaderModel) {
         self.header = header
     }

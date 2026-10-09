@@ -21,7 +21,7 @@ struct PlantDetailsView: View {
                 Atoms.Views.loader()
             case .loaded(let information):
                 Pages.Screens.plant(information)
-            case .failed(let error):
+            case .failed:
                 EmptyView()
             case .empty(_):
                 EmptyView()

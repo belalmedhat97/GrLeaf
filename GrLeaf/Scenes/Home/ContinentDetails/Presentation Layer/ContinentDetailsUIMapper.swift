@@ -44,7 +44,6 @@ struct ContinentDetailsUIMapper {
 
     func mapPlantsSection(
         state: ViewState<[FeaturedCardModel]>,
-        locationTitle: String,
         showsSeeAll: Bool
     ) -> ViewState<GenericHorizontalSectionModel<FeaturedCardModel>> {
         switch state {
@@ -55,7 +54,7 @@ struct ContinentDetailsUIMapper {
         case .loaded(let plants):
             .loaded(.init(
                 header: .init(
-                    title: plantsTitle(locationTitle: locationTitle),
+                    title: plantsTitle,
                     buttonTitle: showsSeeAll ? "See All" : nil
                 ),
                 items: plants,
@@ -80,8 +79,8 @@ struct ContinentDetailsUIMapper {
         "Countries in \(continentTitle)"
     }
 
-    func plantsTitle(locationTitle: String) -> String {
-        "Plants from \(locationTitle)"
+    var plantsTitle: String {
+        "Plants"
     }
 
     func plantsCountAccessibilityLabel(count: Int) -> String {
