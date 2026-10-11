@@ -25,6 +25,12 @@ struct HomeTabView: View {
                         factory: viewModel.exploreUIViewFactory
                     )
                 }
+                Tab("Favorites", systemImage: "heart") {
+                    FavoritesView(
+                        viewModel.favoritesViewModel,
+                        factory: viewModel.feedsUIViewFactory
+                    )
+                }
                 Tab("Profile", systemImage: "person.fill") {
                     ProfileView(viewModel.profileViewModel)
                 }

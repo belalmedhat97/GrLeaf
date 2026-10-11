@@ -174,6 +174,7 @@ class MainTabViewRouter: AppRouter {
     
     var path = NavigationPath()
     var explorePath = NavigationPath()
+    var favoritesPath = NavigationPath()
     var sheet: sheets?
     var sheetDismissAction: ((SheetResult<Any>) -> Void)?
 }

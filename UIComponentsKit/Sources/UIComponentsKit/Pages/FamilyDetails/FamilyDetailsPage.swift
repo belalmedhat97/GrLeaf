@@ -63,4 +63,3 @@ struct FamilyDetailsPage: View {
     )
     FamilyDetailsPage(.init(header: headerModel), onSelectPlant: { _ in })
 }
-

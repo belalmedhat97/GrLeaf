@@ -13,6 +13,7 @@ protocol HomeTabDependencies {
     var feedsUIViewFactory: FeedsUIViewFactory { get }
     var exploreDependencies: ExploreDependencies { get }
     var exploreUIViewFactory: ExploreUIViewFactory { get }
+    var favoritesDependencies: FavoritesDependencies { get }
     var profileDependencies: ProfileDependencies { get }
 }
 struct HomeTabDependenciesImpl: HomeTabDependencies {
@@ -21,6 +22,7 @@ struct HomeTabDependenciesImpl: HomeTabDependencies {
     let feedsDependencies: FeedsDependencies
     let exploreDependencies: ExploreDependencies
     let exploreUIViewFactory: ExploreUIViewFactory
+    let favoritesDependencies: FavoritesDependencies
     let profileDependencies: ProfileDependencies
     init(appContainer: AppDependencies) {
         self.appContainer = appContainer
@@ -28,6 +30,7 @@ struct HomeTabDependenciesImpl: HomeTabDependencies {
         self.exploreDependencies = ExploreDependenciesImpl(appContainer: appContainer)
         self.exploreUIViewFactory = ExploreUIViewFactory(appContainer: appContainer)
         self.feedsUIViewFactory = FeedsUIViewFactory(appContainer: appContainer)
+        self.favoritesDependencies = FavoritesDependenciesImpl(appContainer: appContainer)
         self.profileDependencies = ProfileDependenciesImpl(appContainer: appContainer)
 
     }

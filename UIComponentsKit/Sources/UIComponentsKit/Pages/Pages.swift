@@ -24,6 +24,18 @@ public enum Pages {
             FamilyDetailsPage(model, onSelectPlant: onSelectPlant)
         }
 
+        @MainActor public static func favorites(
+            _ model: FavoritesPageModel,
+            onSelectPlant: @escaping (FeaturedCardModel) -> Void,
+            onLoadMore: @escaping (FeaturedCardModel) -> Void
+        ) -> some View {
+            FavoritesPage(
+                model,
+                onSelectPlant: onSelectPlant,
+                onLoadMore: onLoadMore
+            )
+        }
+
         @MainActor public static func continentDetails(
             _ model: ContinentDetailsPageModel,
             onSelectPlant: @escaping (FeaturedCardModel) -> Void = { _ in },

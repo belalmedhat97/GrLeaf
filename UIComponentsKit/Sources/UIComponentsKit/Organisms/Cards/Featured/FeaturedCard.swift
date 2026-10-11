@@ -1,165 +1,195 @@
-//
-//  FeaturedCard.swift
-//  UIComponentsKit
-//
-//  Created by belal medhat on 21/05/2026.
-//
 import SwiftUI
+
 struct FeaturedCard: View {
     private let model: FeaturedCardModel
-    private let cardCornerRadius: CGFloat = 24
+    private let cornerRadius: CGFloat = 24
 
     init(_ model: FeaturedCardModel) {
         self.model = model
     }
 
     var body: some View {
-        GeometryReader { innerSpace in
-            VStack(spacing: 0) {
-                
-                // MARK: - Image Section (Fills exactly 60% of card height)
-                RemoteCachedImage(
-                    url: model.iconUrl,
-                    content: { image in
-                        image
-                            .resizable()
-                            .scaledToFill()
-                    },
-                    placeholder: {
-                        Color.gray.opacity(0.2)
-                            .overlay(
-                                Image(systemName: "leaf")
-                                    .font(.title2)
-                                    .foregroundStyle(.secondary)
-                            )
-                    }
-                )
-                .frame(width: innerSpace.size.width, height: innerSpace.size.height * 0.55)
-                .background(Color.gray.opacity(0.1))
-                .clipped()
-                
-                // MARK: - Details Section (Claims remaining bottom 40%)
-                VStack(alignment: .leading, spacing: 16) {
-                    
-                    // Title with truncation on tight cells
-                    VStack(alignment: .leading, spacing: 8) {
-                        BasicLabel(.init(text: model.title, style: .headline2, isMultiline: true, multilineTextAlignment: .leading))
-//                            .lineLimit(1)
-                        
-                        // Subtitle (Scientific Name)
-                        if let scientific = model.scientificName {
-                            BasicLabel(.init(text: scientific, style: .secondary))
-                                .font(.caption)
-                                .italic()
-                                .lineLimit(1)
-                        }
-                    }
-
-
-//                    Spacer(minLength: 4)
-
-                    // Metadata Grid (Organically spaced without compression)
-                    VStack(spacing: 8) {
-                        HStack(spacing: 8) {
-                            MetaChip(title: "Family", icon: "leaf", text: model.family ?? "-")
-                            MetaChip(title: "Genus", icon: "tree", text: model.genus ?? "-")
-                        }
-                        .frame(maxWidth: .infinity)
-                        
-                        HStack(spacing: 8) {
-                            MetaChip(title: "Year", icon: "calendar", text: "\(model.year ?? 0)")
-                            MetaChip(title: "Rank", icon: "tag", text: model.rank ?? "-")
-                        }
-                        .frame(maxWidth: .infinity)
-                    }
-                }
-                .padding(.horizontal, 16)
-                .padding(.vertical, 16)
-                // Assigns exact complementary height to description panel
-                .frame(
-                    width: innerSpace.size.width,
-                    alignment: .topLeading
-                )
-                .background(Color.white)
-            }
-            .frame(width: innerSpace.size.width, height: innerSpace.size.height)
+        VStack(spacing: .zero) {
+            FeaturedCardImageSection(
+                imageURL: model.iconUrl,
+                title: model.title,
+                scientificName: model.scientificName
+            )
+            FeaturedCardMetadataSection(
+                family: model.family,
+                genus: model.genus,
+                year: model.year,
+                rank: model.rank
+            )
         }
-        .frame(width: 300, height: 500)
-        
-        .background(Color.white)
+        .frame(width: 280, height: 340)
+        .background(.white)
         .clipShape(
-            RoundedRectangle(cornerRadius: Tokens.Layout.radius(.thirtyTwo))
+            RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
         )
-        // MARK: - Premium Diffused Shadow
-        .shadow(color: Color.black.opacity(0.2), radius: 6, x: 0, y: 4)
-        .padding(.bottom, 6)
+        .shadow(
+            color: .black.opacity(0.12),
+            radius: 12,
+            x: 0,
+            y: 6
+        )
+        .padding(.bottom, 8)
+    }
+}
+
+private struct FeaturedCardImageSection: View {
+    let imageURL: URL?
+    let title: String
+    let scientificName: String?
+
+    var body: some View {
+        ZStack(alignment: .bottomLeading) {
+            RemoteCachedImage(
+                url: imageURL,
+                content: { image in
+                    image
+                        .resizable()
+                        .scaledToFill()
+                },
+                placeholder: {
+                    Color.gray.opacity(0.16)
+                        .overlay {
+                            Image(systemName: "leaf")
+                                .font(.system(size: 36, weight: .medium))
+                                .foregroundStyle(.secondary)
+                        }
+                }
+            )
+            .frame(width: 280, height: 250)
+            .clipped()
+
+            LinearGradient(
+                colors: [.clear, .black.opacity(0.72)],
+                startPoint: .center,
+                endPoint: .bottom
+            )
+            .allowsHitTesting(false)
+
+            FeaturedCardTitle(
+                title: title,
+                scientificName: scientificName
+            )
+            .padding(12)
+        }
+        .frame(width: 280, height: 250)
+        .clipShape(
+            RoundedRectangle(cornerRadius: 22, style: .continuous)
+        )
+    }
+}
+
+private struct FeaturedCardTitle: View {
+    let title: String
+    let scientificName: String?
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(title)
+                .font(.headline.weight(.bold))
+                .foregroundStyle(.white)
+                .lineLimit(2)
+
+            if let scientificName, !scientificName.isEmpty {
+                Text(scientificName)
+                    .font(.subheadline)
+                    .italic()
+                    .foregroundStyle(.white.opacity(0.9))
+                    .lineLimit(1)
+            }
+        }
+    }
+}
+
+private struct FeaturedCardMetadataSection: View {
+    let family: String?
+    let genus: String?
+    let year: Int?
+    let rank: String?
+
+    var body: some View {
+        HStack(spacing: .zero) {
+            FeaturedCardMetadataItem(
+                icon: "leaf",
+                title: "Family",
+                value: family ?? "-"
+            )
+            FeaturedCardMetadataDivider()
+            FeaturedCardMetadataItem(
+                icon: "tree",
+                title: "Genus",
+                value: genus ?? "-"
+            )
+            FeaturedCardMetadataDivider()
+            FeaturedCardMetadataItem(
+                icon: "calendar",
+                title: "Year",
+                value: year.map(String.init) ?? "-"
+            )
+            FeaturedCardMetadataDivider()
+            FeaturedCardMetadataItem(
+                icon: "tag",
+                title: "Rank",
+                value: rank ?? "-"
+            )
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(.white)
+    }
+}
+
+private struct FeaturedCardMetadataItem: View {
+    let icon: String
+    let title: String
+    let value: String
+
+    var body: some View {
+        VStack(spacing: 5) {
+            Image(systemName: icon)
+                .font(.system(size: 18, weight: .medium))
+                .foregroundStyle(Tokens.Colors.Backgrounds.darkGreen)
+
+            Text(title)
+                .font(.caption)
+                .foregroundStyle(.secondary)
+
+            Text(value)
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(.primary)
+                .lineLimit(1)
+                .minimumScaleFactor(0.65)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.horizontal, 4)
+    }
+}
+
+private struct FeaturedCardMetadataDivider: View {
+    var body: some View {
+        Rectangle()
+            .fill(Color.secondary.opacity(0.22))
+            .frame(width: 1, height: 56)
     }
 }
 
 #Preview {
-        FeaturedCard(
-            .init(
-                id: 1,
-                iconUrl: URL(
-                    string: "https://gravatar.com/avatar/230a8a612ced284312914275ba00eb15?s=400&d=robohash&r=x"
-                ),
-                title: "Monstera Deliciosa",
-                scientificName: "Monstera deliciosa Liebm.",
-                family: "Araceae",
-                genus: "Monstera",
-                year: 1849,
-                rank: "Species",
-                synonyms: [
-                    "Philodendron pertusum Kunth & C.D.Bouché",
-                    "Monstera borsigiana Engl.",
-                    "Tornelia fragrans Gut."
-                ]
-            )
+    FeaturedCard(
+        .init(
+            id: 1,
+            iconUrl: URL(
+                string: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e"
+            ),
+            title: "Evergreen oak",
+            scientificName: "Quercus rotundifolia",
+            family: "Fagaceae",
+            genus: "Quercus",
+            year: 1785,
+            rank: "Species"
         )
-//        .frame(width: 200, height: 300)
-        .padding()
-}
-
-
-struct MetaChip: View {
-    let title: String  // e.g., "FAMILY"
-    let icon: String   // e.g., "leaf"
-    let text: String   // e.g., "Araceae"
-    
-    var body: some View {
-        HStack(spacing: 10) {
-            // MARK: - Icon
-            Image(systemName: icon)
-                .font(.title3) // Slightly larger to balance the double-line text layout
-                .foregroundStyle(.secondary)
-                .frame(width: 24) // Keeps icons aligned across all chips
-            
-            // MARK: - Text Content Stack
-            VStack(alignment: .leading, spacing: 2) {
-                // Category Title
-                Text(title.uppercased())
-                    .font(.system(size: 10, weight: .bold))
-                    .foregroundStyle(.secondary.opacity(0.8))
-                
-                // Value Data text
-                Text(text)
-                    .font(.footnote.weight(.bold))
-                    .foregroundStyle(.primary)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.85) // Gracefully shrinks slightly if the string is tight
-            }
-        }
-        .padding(.vertical, 12)
-        .padding(.horizontal, 14)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(
-            RoundedRectangle(cornerRadius: 14, style: .continuous)
-                .fill(Color(.systemGroupedBackground).opacity(0.4)) // Clean subtle tint
-        )
-        // MARK: - Explicit Border Outlines
-        .overlay(
-            RoundedRectangle(cornerRadius: 14, style: .continuous)
-                .stroke(Color.black.opacity(0.15), lineWidth: 1.2)
-        )
-    }
+    )
+    .padding()
 }
