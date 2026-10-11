@@ -8,15 +8,22 @@
 import Foundation
 import UIComponentsKit
 
+@MainActor
 @Observable
 final class PlantDetailsViewModel {
     private var dependencies: PlantDetailsDependencies
+
     var uiMapper: PlantDetailsUIMapper = PlantDetailsUIMapper()
     var information: PlantDetailsPageModel?
     var state: ViewState<PlantDetailsPageModel> = .idle
 
     init(_ dependencies: PlantDetailsDependencies) {
         self.dependencies = dependencies
+    }
+
+    var shareText: String {
+        guard let plant = uiMapper.details?.plant else { return "" }
+        return "\(plant.scientificName) — \(plant.slug)"
     }
     
     func getDetails() async {

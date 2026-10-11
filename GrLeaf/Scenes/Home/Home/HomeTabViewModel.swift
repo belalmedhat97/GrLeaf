@@ -13,11 +13,13 @@ final class HomeTabViewModel {
     let feedsUIViewFactory: FeedsUIViewFactory
     let ExploreViewModel: ExploreViewModel
     let exploreUIViewFactory: ExploreUIViewFactory
+    let profileViewModel: ProfileViewModel
     init(_ dependencies: HomeTabDependencies) {
         self.dependencies = dependencies
         self.feedsViewModel = .init(dependencies.feedsDependencies)
         self.feedsUIViewFactory = dependencies.feedsUIViewFactory
         self.ExploreViewModel = .init(dependencies.exploreDependencies)
         self.exploreUIViewFactory = dependencies.exploreUIViewFactory
+        self.profileViewModel = .init(dependencies.profileDependencies)
     }
 }

@@ -17,7 +17,15 @@ struct ExploreUIViewFactory {
             )
         case .familyDetails(let info):
             FamilyDetailsView(
-                .init(FamilyDependenciesImpl(info: info, appContainer: appContainer))
+                .init(
+                    FamilyDependenciesImpl(
+                        info: info,
+                        appContainer: appContainer,
+                        openPlant: {
+                            appContainer.tabRouter.pushExplore(.plantDetails(String($0)))
+                        }
+                    )
+                )
             )
         case .genusDetails(let genus):
             SeeAllView(

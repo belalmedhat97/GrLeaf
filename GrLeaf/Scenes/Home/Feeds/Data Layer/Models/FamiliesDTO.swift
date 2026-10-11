@@ -69,11 +69,11 @@ struct DivisionClassDTO: Decodable, Sendable {
     let name: String
     let slug: String
     let links: DivisionClassLinksDTO
-    let division: DivisionDTO
+    let division: DivisionDTO?
 }
 
 struct DivisionClassLinksDTO: Decodable, Sendable {
-    let division: String
+    let division: String?
 }
 
 struct DivisionDTO: Decodable, Sendable {
@@ -146,7 +146,7 @@ extension DivisionClassDTO {
             id: id,
             name: name,
             slug: slug,
-            division: division.toEntity()
+            division: division?.toEntity()
         )
     }
 }

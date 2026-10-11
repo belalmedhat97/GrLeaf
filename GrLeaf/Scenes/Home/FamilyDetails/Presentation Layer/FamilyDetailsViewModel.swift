@@ -19,6 +19,10 @@ final class FamilyDetailsViewModel {
                                        division: dependencies.info.division))
     }
     
+    func openPlant(_ plant: FeaturedCardModel) {
+        dependencies.openPlant(plant.id)
+    }
+
     func getDetails() async {
         do {
             familyInformation.state = .loading

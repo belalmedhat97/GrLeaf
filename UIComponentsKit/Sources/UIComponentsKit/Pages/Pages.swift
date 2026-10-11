@@ -17,8 +17,11 @@ public enum Pages {
             SeeAllPage(model, cell: cell)
         }
         
-        @MainActor public static func familyDetails(_ model: FamilyDetailsPageModel) -> some View {
-            FamilyDetailsPage(model)
+        @MainActor public static func familyDetails(
+            _ model: FamilyDetailsPageModel,
+            onSelectPlant: @escaping (FeaturedCardModel) -> Void
+        ) -> some View {
+            FamilyDetailsPage(model, onSelectPlant: onSelectPlant)
         }
 
         @MainActor public static func continentDetails(
@@ -58,6 +61,28 @@ public enum Pages {
                 model,
                 onSelect: onSelect,
                 onSeeAll: onSeeAll
+            )
+        }
+
+        @MainActor public static func profile(
+            _ model: ProfilePageModel,
+            onAction: @escaping (ProfilePageAction) -> Void,
+            onRetry: @escaping () -> Void
+        ) -> some View {
+            ProfilePage(model, onAction: onAction, onRetry: onRetry)
+        }
+
+        @MainActor public static func profileEditor(
+            kind: ProfileEditorKind,
+            initialValue: String = "",
+            isSaving: Bool = false,
+            onSave: @escaping (String) -> Void
+        ) -> some View {
+            ProfileEditorPage(
+                kind: kind,
+                initialValue: initialValue,
+                isSaving: isSaving,
+                onSave: onSave
             )
         }
     }

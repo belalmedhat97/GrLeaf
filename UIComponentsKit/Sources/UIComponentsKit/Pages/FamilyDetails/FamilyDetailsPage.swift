@@ -9,8 +9,14 @@
 import SwiftUI
 struct FamilyDetailsPage: View {
     private let model: FamilyDetailsPageModel
-    init(_ model: FamilyDetailsPageModel) {
+    private let onSelectPlant: (FeaturedCardModel) -> Void
+
+    init(
+        _ model: FamilyDetailsPageModel,
+        onSelectPlant: @escaping (FeaturedCardModel) -> Void
+    ) {
         self.model = model
+        self.onSelectPlant = onSelectPlant
     }
     var body: some View {
         VStack(spacing: 32) {
@@ -26,9 +32,11 @@ struct FamilyDetailsPage: View {
                     FamilyDetailsSection(plants) { plant in
                         Molecules.Cards.featured(plant)
                             .frame(maxWidth: .infinity, minHeight: 450)
+                            .contentShape(Rectangle())
+                            .onTapGesture {
+                                onSelectPlant(plant)
+                            }
                             .padding(.horizontal, Tokens.Layout.size(.sixteen))
-                    } onHeaderTap: {
-                        print("")
                     }
                 case .empty(let model):
                     ViewStateCard(model)
@@ -53,6 +61,6 @@ struct FamilyDetailsPage: View {
         subtitle:  "Plant family",
         division: "family.division"
     )
-    FamilyDetailsPage(.init(header: headerModel))
+    FamilyDetailsPage(.init(header: headerModel), onSelectPlant: { _ in })
 }
 

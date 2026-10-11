@@ -19,7 +19,17 @@ struct FeedsUIViewFactory {
         case .plantDetails(let id):
             PlantDetailsView(.init(PlantDetailsDependenciesImpl(appContainer: appContainer, id: id)))
         case .familyDetails(let info):
-            FamilyDetailsView(.init(FamilyDependenciesImpl(info: info, appContainer: appContainer)))
+            FamilyDetailsView(
+                .init(
+                    FamilyDependenciesImpl(
+                        info: info,
+                        appContainer: appContainer,
+                        openPlant: {
+                            appContainer.tabRouter.push(.plantDetails(String($0)))
+                        }
+                    )
+                )
+            )
         case .seeAll(let type):
             SeeAllView(.init(SeeAllViewDependenciesImpl(type:  type, appContainer: appContainer)))
         case .search:

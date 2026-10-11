@@ -111,7 +111,7 @@ struct PlantDetailsSpeciesDTO: Decodable, Sendable {
     let imageUrl: String?
     let genus: String?
     let family: String?
-    let duration: String?
+    let duration: PlantDetailsDurationDTO?
     let ediblePart: [String]?
     let edible: Bool?
     let commonNames: [String: [String]]
@@ -157,6 +157,20 @@ struct PlantDetailsSpeciesDTO: Decodable, Sendable {
         case synonyms
         case growth
         case links
+    }
+}
+
+struct PlantDetailsDurationDTO: Decodable, Sendable {
+    let values: [String]
+
+    init(from decoder: Decoder) throws {
+        let container = try decoder.singleValueContainer()
+
+        if let values = try? container.decode([String].self) {
+            self.values = values
+        } else {
+            self.values = [try container.decode(String.self)]
+        }
     }
 }
 
@@ -465,7 +479,7 @@ extension PlantDetailsSpeciesDTO {
             imageUrl: imageUrl,
             genus: genus,
             family: family,
-            duration: duration,
+            duration: duration?.values,
             ediblePart: ediblePart,
             edible: edible ?? false,
             commonNames: commonNames,

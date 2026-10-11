@@ -10,6 +10,7 @@ protocol FamilyDependencies {
     var authCoordinator: AuthCoordinator { get }
     var familyDetailsUseCase: FamilyDetailsUseCase { get }
     var info: FamilyInfoScreenModel { get }
+    var openPlant: (Int) -> Void { get }
 }
 struct FamilyDependenciesImpl: FamilyDependencies {
         
@@ -17,11 +18,16 @@ struct FamilyDependenciesImpl: FamilyDependencies {
     var appContainer: AppDependencies
     var authCoordinator: AuthCoordinator
     var familyDetailsUseCase: FamilyDetailsUseCase
+    var openPlant: (Int) -> Void
 
-    init(info: FamilyInfoScreenModel,
-         appContainer: AppDependencies) {
+    init(
+        info: FamilyInfoScreenModel,
+        appContainer: AppDependencies,
+        openPlant: @escaping (Int) -> Void = { _ in }
+    ) {
         self.info = info
         self.appContainer = appContainer
+        self.openPlant = openPlant
         self.authCoordinator = AuthCoordinator(router: AuthRouter())
         let provider = FamilyDetailsProviderImpl(client: appContainer.client)
         let repo = FamilyDetailsRepositoryImpl(provider: provider)

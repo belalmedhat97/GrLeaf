@@ -61,13 +61,6 @@ struct FamilyHeader: View {
             .padding(.horizontal, 20)
         }
         .frame(maxWidth: .infinity)
-        .overlay(alignment: .topTrailing) {
-            Circle()
-                .fill(Tokens.Colors.Backgrounds.lightGreen)
-                .frame(width: 180, height: 180)
-                .offset(x: 90, y: -90)
-                .ignoresSafeArea(edges: .top)
-        }
     }
 }
 public struct FamilyHeaderModel {

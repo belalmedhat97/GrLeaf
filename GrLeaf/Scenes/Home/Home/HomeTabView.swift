@@ -8,7 +8,7 @@
 import SwiftUI
 import UIComponentsKit
 struct HomeTabView: View {
-    @State var viewModel: HomeTabViewModel
+    @State private var viewModel: HomeTabViewModel
 
     init(_ viewModel: HomeTabViewModel) {
         self.viewModel = viewModel
@@ -25,8 +25,8 @@ struct HomeTabView: View {
                         factory: viewModel.exploreUIViewFactory
                     )
                 }
-                Tab("Settings", systemImage: "gear") {
-                    EmptyView()
+                Tab("Profile", systemImage: "person.fill") {
+                    ProfileView(viewModel.profileViewModel)
                 }
             }.tint(Tokens.Colors.Backgrounds.darkGreen)
     }

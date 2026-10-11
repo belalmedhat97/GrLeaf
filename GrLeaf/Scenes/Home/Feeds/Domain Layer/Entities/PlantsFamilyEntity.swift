@@ -37,7 +37,7 @@ struct DivisionClassEntity: Hashable {
     let id: Int
     let name: String
     let slug: String
-    let division: DivisionEntity
+    let division: DivisionEntity?
 }
 
 struct DivisionEntity: Hashable {

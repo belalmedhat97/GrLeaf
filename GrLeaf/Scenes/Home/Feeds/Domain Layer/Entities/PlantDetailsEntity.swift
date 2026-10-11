@@ -66,7 +66,7 @@ struct PlantDetailsSpeciesEntity: Sendable {
     let imageUrl: String?
     let genus: String?
     let family: String?
-    let duration: String?
+    let duration: [String]?
     let ediblePart: [String]?
     let edible: Bool
     let commonNames: [String: [String]]
