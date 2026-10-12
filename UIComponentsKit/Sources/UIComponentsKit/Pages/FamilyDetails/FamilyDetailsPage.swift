@@ -9,11 +9,11 @@
 import SwiftUI
 struct FamilyDetailsPage: View {
     private let model: FamilyDetailsPageModel
-    private let onSelectPlant: (FeaturedCardModel) -> Void
+    private let onSelectPlant: (PlantCardModel) -> Void
 
     init(
         _ model: FamilyDetailsPageModel,
-        onSelectPlant: @escaping (FeaturedCardModel) -> Void
+        onSelectPlant: @escaping (PlantCardModel) -> Void
     ) {
         self.model = model
         self.onSelectPlant = onSelectPlant
@@ -30,7 +30,7 @@ struct FamilyDetailsPage: View {
                     LoaderProgress()
                 case .loaded(let plants):
                     FamilyDetailsSection(plants) { plant in
-                        Molecules.Cards.featured(plant)
+                        Molecules.Cards.plant(plant)
                             .frame(maxWidth: .infinity, minHeight: 450)
                             .contentShape(Rectangle())
                             .onTapGesture {

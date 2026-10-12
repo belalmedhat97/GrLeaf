@@ -10,7 +10,7 @@ final class ContinentDetailsViewModel {
     private var selectedContinent: Continent
     private var selectedCountryID: String?
     private var countriesState: UIComponentsKit.ViewState<[SelectionMenuOption]> = .loading
-    private var plantsState: UIComponentsKit.ViewState<[FeaturedCardModel]> = .loading
+    private var plantsState: UIComponentsKit.ViewState<[PlantCardModel]> = .loading
     private var countriesByID: [String: ContinentCountryEntity] = [:]
     private var plantsTotal = 0
     private var loadTask: Task<Void, Never>?
@@ -66,7 +66,7 @@ final class ContinentDetailsViewModel {
         startReload(loadCountries: false)
     }
 
-    func openPlant(_ plant: FeaturedCardModel) {
+    func openPlant(_ plant: PlantCardModel) {
         dependencies.router.pushExplore(.plantDetails(String(plant.id)))
     }
 

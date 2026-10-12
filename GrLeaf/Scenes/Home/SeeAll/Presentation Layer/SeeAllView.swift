@@ -9,6 +9,7 @@ import SwiftUI
 import UIComponentsKit
 struct SeeAllView: View {
     @State var viewModel: SeeAllViewModel
+
     init(_ viewModel: SeeAllViewModel) {
         _viewModel = State(initialValue: viewModel)
     }
@@ -17,7 +18,7 @@ struct SeeAllView: View {
             switch viewModel.content {
             case .plants(let page):
                 Pages.Screens.seeAll(page) { item in
-                    Molecules.Cards.featured(item)
+                    Molecules.Cards.plant(item)
                         .onTapGesture {
                             viewModel.openDetails(.plant, for: item.id)
                         }.onAppear {

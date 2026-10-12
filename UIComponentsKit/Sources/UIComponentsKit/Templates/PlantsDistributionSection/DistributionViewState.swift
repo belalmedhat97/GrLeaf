@@ -7,6 +7,6 @@
 
 import Foundation
 public enum DistributionViewState {
-    case enabled(GenericHorizontalSectionModel<FeaturedCardModel>)
+    case enabled(GenericHorizontalSectionModel<PlantCardModel>)
     case disabled(LocationCardModel)
 }

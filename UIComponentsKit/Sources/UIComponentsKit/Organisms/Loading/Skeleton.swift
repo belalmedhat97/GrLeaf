@@ -35,7 +35,7 @@ struct Skeleton: View {
                     cell: { _ in
                         switch sectionType {
                         case .plants:
-                            FeaturedCard(
+                            PlantCard(
                                 .init(
                                     id: 1,
                                     iconUrl: nil,

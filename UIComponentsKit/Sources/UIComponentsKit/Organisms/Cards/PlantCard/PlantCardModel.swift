@@ -1,12 +1,12 @@
 //
-//  FeaturedCardModel.swift
+//  PlantCardModel.swift
 //  UIComponentsKit
 //
 //  Created by belal medhat on 22/05/2026.
 //
 
 import Foundation
-public struct FeaturedCardModel: Hashable {
+public struct PlantCardModel: Hashable {
     public let id: Int
     let iconUrl: URL?
     let title: String

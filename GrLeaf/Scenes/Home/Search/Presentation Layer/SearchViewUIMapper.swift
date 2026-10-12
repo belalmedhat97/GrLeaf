@@ -33,8 +33,8 @@ struct SearchViewUIMapper {
         return seeAll
     }
     
-    func mapPlantsToCard(_ result: [PlantEntity]) -> [FeaturedCardModel] {
-        let plantCards: [FeaturedCardModel] = result.map { plant in
+    func mapPlantsToCard(_ result: [PlantEntity]) -> [PlantCardModel] {
+        let plantCards: [PlantCardModel] = result.map { plant in
             let url = URL(string: plant.imageUrl)
             let title = plant.commonName
             let scientificName = plant.scientificName
@@ -42,7 +42,7 @@ struct SearchViewUIMapper {
             let genus = plant.genus
             let year = plant.year
             let rank = plant.rank
-            return FeaturedCardModel(id: plant.id,
+            return PlantCardModel(id: plant.id,
                                      iconUrl: url,
                                      title: title ?? "",
                                      scientificName: scientificName,

@@ -23,12 +23,12 @@ public final class FavoritesPageModel {
 }
 
 public struct FavoritesCollectionModel {
-    public let plants: [FeaturedCardModel]
+    public let plants: [PlantCardModel]
     let columns: [GridItem]
     let spacing: CGFloat
 
     public init(
-        plants: [FeaturedCardModel],
+        plants: [PlantCardModel],
         columns: [GridItem],
         spacing: CGFloat
     ) {

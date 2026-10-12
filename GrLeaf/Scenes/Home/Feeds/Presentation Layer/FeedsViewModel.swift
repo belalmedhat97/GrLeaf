@@ -17,7 +17,7 @@ enum FeedsSection {
 
 enum FeedsResult {
     case plantPerDay(PerDaySectionModel)
-    case features([FeaturedCardModel])
+    case features([PlantCardModel])
     case family([FamilyCardModel])
     case error(FeedsSection, String)
     case cancelled
@@ -46,10 +46,10 @@ final class FeedsViewModel {
     }
     // MARK: - Public
     
-    private func loadFeatured() async throws -> [FeaturedCardModel] {
+    private func loadFeatured() async throws -> [PlantCardModel] {
         let weekOfYear = Calendar.current.component(.weekOfYear, from: Date())
         let response = try await dependencies.plantsFeedsUseCase.getPlants(query: .init(page: weekOfYear))
-        let featuredPlantCards: [FeaturedCardModel] = response.plants.map { plant in
+        let featuredPlantCards: [PlantCardModel] = response.plants.map { plant in
             let url = URL(string: plant.imageUrl)
             let title = plant.commonName
             let scientificName = plant.scientificName
@@ -57,7 +57,7 @@ final class FeedsViewModel {
             let genus = plant.genus
             let year = plant.year
             let rank = plant.rank
-            return FeaturedCardModel(id: plant.id,
+            return PlantCardModel(id: plant.id,
                                      iconUrl: url,
                                      title: title ?? "",
                                      scientificName: scientificName,

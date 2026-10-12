@@ -77,7 +77,7 @@ struct ExploreUIMapper {
         })
     }
     
-    func mapPlants(_ items: [PlantEntity]) -> [FeaturedCardModel] {
+    func mapPlants(_ items: [PlantEntity]) -> [PlantCardModel] {
         items.map { plant in
             let url = URL(string: plant.imageUrl)
             let title = plant.commonName
@@ -86,7 +86,7 @@ struct ExploreUIMapper {
             let genus = plant.genus
             let year = plant.year
             let rank = plant.rank
-            return FeaturedCardModel(id: plant.id,
+            return PlantCardModel(id: plant.id,
                                      iconUrl: url,
                                      title: title ?? "",
                                      scientificName: scientificName,

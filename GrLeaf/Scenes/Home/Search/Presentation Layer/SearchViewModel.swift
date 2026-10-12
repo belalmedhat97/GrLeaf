@@ -13,15 +13,15 @@ import SwiftUI
 final class SearchViewModel {
     private let dependencies: SearchViewDependencies
     private let searchField: SearchInputFieldModel
-    private var plantsCards: [FeaturedCardModel] = []
+    private var plantsCards: [PlantCardModel] = []
     private var canLoadMore = true
     private var searchQuery: SearchQuery = .init()
-    var screenItems: SeeAllPageModel<FeaturedCardModel>
+    var screenItems: SeeAllPageModel<PlantCardModel>
     
     init(_ dependencies: SearchViewDependencies) {
         self.dependencies = dependencies
         self.searchField = dependencies.uiMapper.setSearchField()
-        let info: SeeAllPageModel<FeaturedCardModel> = .init(header: dependencies.uiMapper.getHeader(),
+        let info: SeeAllPageModel<PlantCardModel> = .init(header: dependencies.uiMapper.getHeader(),
                                                              searchField: searchField,
                                                              listState: .loading)
         screenItems = info

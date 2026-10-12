@@ -3,9 +3,9 @@ import SwiftUI
 import UIComponentsKit
 
 struct FavoritesUIMapper {
-    func mapPlants(_ plants: [PlantEntity]) -> [FeaturedCardModel] {
+    func mapPlants(_ plants: [PlantEntity]) -> [PlantCardModel] {
         plants.map { plant in
-            FeaturedCardModel(
+            PlantCardModel(
                 id: plant.id,
                 iconUrl: URL(string: plant.imageUrl),
                 title: plant.commonName ?? "",
@@ -18,7 +18,7 @@ struct FavoritesUIMapper {
         }
     }
 
-    func makeCollection(_ plants: [FeaturedCardModel]) -> FavoritesCollectionModel {
+    func makeCollection(_ plants: [PlantCardModel]) -> FavoritesCollectionModel {
         .init(
             plants: plants,
             columns: [GridItem(.flexible())],

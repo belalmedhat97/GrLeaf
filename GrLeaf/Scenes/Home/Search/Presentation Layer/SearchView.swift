@@ -14,7 +14,7 @@ struct SearchView: View {
     }
     var body: some View {
         Pages.Screens.seeAll(viewModel.screenItems) { item in
-            Molecules.Cards.featured(item)
+            Molecules.Cards.plant(item)
                 .onTapGesture {
                     viewModel.openDetails(for: item.id)
                 }.onAppear {

@@ -32,6 +32,12 @@ public enum Molecules {
         @MainActor public static func primary<SegmentType: SegmentItemProtocol>(_ model: SegmentControlModel<SegmentType>) -> some View {
             return SegmentControl(model)
         }
+
+        @MainActor public static func cardLayout(
+            _ selection: Binding<PlantCardLayout>
+        ) -> some View {
+            return CardLayoutSegmentControl(selection: selection)
+        }
     }
     
     public enum Lists {
@@ -49,8 +55,12 @@ public enum Molecules {
     }
     
     public enum Cards {
-        @MainActor public static func featured(_ model: FeaturedCardModel) -> some View {
-            return FeaturedCard(model)
+        @MainActor public static func plant(_ model: PlantCardModel) -> some View {
+            return PlantCard(model)
+        }
+
+        @MainActor public static func plantRow(_ model: PlantCardModel) -> some View {
+            return PlantRowCard(model)
         }
         
         @MainActor public static func family(_ model: FamilyCardModel) -> some View {

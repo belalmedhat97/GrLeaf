@@ -52,7 +52,7 @@ struct FamilyDetailsSection<Item: Hashable, Content: View>: View {
                        spacing: Tokens.Layout.size(.thirtyTwo)),
                  cell: { item in
         
-        FeaturedCard(.init(id: 1,
+        PlantCard(.init(id: 1,
                            iconUrl: URL(string: "https://gravatar.com/avatar/230a8a612ced284312914275ba00eb15?s=400&d=robohash&r=x")!,
                            title: "Monstera Deliciosa"))
      .frame(height: 450)

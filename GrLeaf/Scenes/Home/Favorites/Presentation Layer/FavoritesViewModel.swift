@@ -11,7 +11,7 @@ final class FavoritesViewModel {
     private let dependencies: FavoritesDependencies
     private let mapper: FavoritesUIMapper
     private let debouncer = Debouncer(duration: .milliseconds(500))
-    private var plants: [FeaturedCardModel] = []
+    private var plants: [PlantCardModel] = []
     private var searchQuery = SearchQuery()
     private var canLoadMore = true
     private var hasLoaded = false
@@ -49,13 +49,13 @@ final class FavoritesViewModel {
         await loadPlants()
     }
 
-    func openPlant(_ plant: FeaturedCardModel) {
+    func openPlant(_ plant: PlantCardModel) {
         router.favoritesPath.append(
             FeedsRoutes.plantDetails(String(plant.id))
         )
     }
 
-    func loadMoreIfNeeded(_ plant: FeaturedCardModel) {
+    func loadMoreIfNeeded(_ plant: PlantCardModel) {
         guard canLoadMore, plants.last?.id == plant.id else { return }
         searchQuery.page += 1
         Task {

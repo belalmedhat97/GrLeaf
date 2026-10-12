@@ -52,7 +52,7 @@ struct FeaturedSection<Item: Hashable, Content: View>: View {
                           rows: [GridItem(.fixed(150))],
                           spacing: Tokens.Layout.size(.sixteen)),
                     cell: { item in
-        FeaturedCard(.init(id: 1,
+        PlantCard(.init(id: 1,
                            iconUrl: URL(string: "https://gravatar.com/avatar/230a8a612ced284312914275ba00eb15?s=400&d=robohash&r=x")!,
                            title: "Monstera Deliciosa"))
 //        .frame(minWidth: 350, minHeight: 400, maxHeight: .infinity)

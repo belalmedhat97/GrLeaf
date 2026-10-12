@@ -1,13 +1,13 @@
 import SwiftUI
 
 struct ContinentPlantsTemplate: View {
-    private let state: ViewState<GenericHorizontalSectionModel<FeaturedCardModel>>
-    private let onSelect: (FeaturedCardModel) -> Void
+    private let state: ViewState<GenericHorizontalSectionModel<PlantCardModel>>
+    private let onSelect: (PlantCardModel) -> Void
     private let onSeeAll: () -> Void
 
     init(
-        _ state: ViewState<GenericHorizontalSectionModel<FeaturedCardModel>>,
-        onSelect: @escaping (FeaturedCardModel) -> Void = { _ in },
+        _ state: ViewState<GenericHorizontalSectionModel<PlantCardModel>>,
+        onSelect: @escaping (PlantCardModel) -> Void = { _ in },
         onSeeAll: @escaping () -> Void = {}
     ) {
         self.state = state
@@ -23,7 +23,7 @@ struct ContinentPlantsTemplate: View {
             Skeleton(.horizontalSection(.plants))
         case .loaded(let plants):
             GenericHorizontalSection(plants) { plant in
-                FeaturedCard(plant)
+                PlantCard(plant)
                     .onTapGesture { onSelect(plant) }
             } onHeaderTap: {
                 onSeeAll()

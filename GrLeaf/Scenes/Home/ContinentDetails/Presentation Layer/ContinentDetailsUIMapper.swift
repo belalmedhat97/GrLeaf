@@ -43,9 +43,9 @@ struct ContinentDetailsUIMapper {
     }
 
     func mapPlantsSection(
-        state: ViewState<[FeaturedCardModel]>,
+        state: ViewState<[PlantCardModel]>,
         showsSeeAll: Bool
-    ) -> ViewState<GenericHorizontalSectionModel<FeaturedCardModel>> {
+    ) -> ViewState<GenericHorizontalSectionModel<PlantCardModel>> {
         switch state {
         case .idle:
             .idle
@@ -91,9 +91,9 @@ struct ContinentDetailsUIMapper {
         countries.map { .init(id: $0.id, title: $0.name) }
     }
 
-    func mapPlants(_ plants: [PlantEntity]) -> [FeaturedCardModel] {
+    func mapPlants(_ plants: [PlantEntity]) -> [PlantCardModel] {
         plants.map {
-            FeaturedCardModel(
+            PlantCardModel(
                 id: $0.id,
                 iconUrl: URL(string: $0.imageUrl),
                 title: $0.commonName ?? "",

@@ -8,12 +8,12 @@
 import SwiftUI
 struct PlantsDistributionSectionTemplate: View {
     private let state: ViewState<DistributionViewState>
-    private let onSelect: (FeaturedCardModel) -> Void
+    private let onSelect: (PlantCardModel) -> Void
     private let onSeeAll: () -> Void
 
     init(
         _ state: ViewState<DistributionViewState>,
-        onSelect: @escaping (FeaturedCardModel) -> Void = { _ in },
+        onSelect: @escaping (PlantCardModel) -> Void = { _ in },
         onSeeAll: @escaping () -> Void = {}
     ) {
         self.state = state
@@ -30,7 +30,7 @@ struct PlantsDistributionSectionTemplate: View {
             switch location {
             case .enabled(let plants):
                 GenericHorizontalSection(plants) { plant in
-                    FeaturedCard(plant)
+                    PlantCard(plant)
                         .onTapGesture { onSelect(plant) }
                 } onHeaderTap: {
                     onSeeAll()

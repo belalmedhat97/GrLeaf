@@ -16,18 +16,18 @@ public enum Pages {
                                                                             cell: @escaping (Item) -> Content) -> some View {
             SeeAllPage(model, cell: cell)
         }
-        
+
         @MainActor public static func familyDetails(
             _ model: FamilyDetailsPageModel,
-            onSelectPlant: @escaping (FeaturedCardModel) -> Void
+            onSelectPlant: @escaping (PlantCardModel) -> Void
         ) -> some View {
             FamilyDetailsPage(model, onSelectPlant: onSelectPlant)
         }
 
         @MainActor public static func favorites(
             _ model: FavoritesPageModel,
-            onSelectPlant: @escaping (FeaturedCardModel) -> Void,
-            onLoadMore: @escaping (FeaturedCardModel) -> Void
+            onSelectPlant: @escaping (PlantCardModel) -> Void,
+            onLoadMore: @escaping (PlantCardModel) -> Void
         ) -> some View {
             FavoritesPage(
                 model,
@@ -38,7 +38,7 @@ public enum Pages {
 
         @MainActor public static func continentDetails(
             _ model: ContinentDetailsPageModel,
-            onSelectPlant: @escaping (FeaturedCardModel) -> Void = { _ in },
+            onSelectPlant: @escaping (PlantCardModel) -> Void = { _ in },
             onSeeAllPlants: @escaping () -> Void = {}
         ) -> some View {
             ContinentDetailsPage(

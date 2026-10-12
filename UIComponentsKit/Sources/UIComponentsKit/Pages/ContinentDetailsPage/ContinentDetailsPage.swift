@@ -2,12 +2,12 @@ import SwiftUI
 
 struct ContinentDetailsPage: View {
     @Bindable private var model: ContinentDetailsPageModel
-    private let onSelectPlant: (FeaturedCardModel) -> Void
+    private let onSelectPlant: (PlantCardModel) -> Void
     private let onSeeAllPlants: () -> Void
 
     init(
         _ model: ContinentDetailsPageModel,
-        onSelectPlant: @escaping (FeaturedCardModel) -> Void = { _ in },
+        onSelectPlant: @escaping (PlantCardModel) -> Void = { _ in },
         onSeeAllPlants: @escaping () -> Void = {}
     ) {
         self.model = model
@@ -113,7 +113,7 @@ private extension ContinentDetailsPageModel {
         )
     }
 
-    static var previewPlants: [FeaturedCardModel] {
+    static var previewPlants: [PlantCardModel] {
         [
             .init(
                 id: 1,

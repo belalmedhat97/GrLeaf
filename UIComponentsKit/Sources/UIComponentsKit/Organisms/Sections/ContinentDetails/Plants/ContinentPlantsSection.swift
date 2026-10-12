@@ -27,7 +27,7 @@ struct ContinentPlantsSection: View {
                         spacing: Tokens.Layout.size(.sixteen)
                     )
                 ) { plant in
-                    FeaturedCard(plant)
+                    PlantCard(plant)
                         .onTapGesture {
                             model.onSelectPlant(plant)
                         }

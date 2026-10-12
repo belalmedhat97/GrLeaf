@@ -9,7 +9,7 @@ import Foundation
 import UIComponentsKit
 import SwiftUI
 enum SeeAllContent {
-    case plants(SeeAllPageModel<FeaturedCardModel>)
+    case plants(SeeAllPageModel<PlantCardModel>)
     case families(SeeAllPageModel<FamilyCardModel>)
     case genera(SeeAllPageModel<GenusCardModel>)
     case continents(SeeAllPageModel<Continent>)
@@ -22,19 +22,19 @@ final class SeeAllViewModel {
     private var searchField: SearchInputFieldModel
     private let debouncer = Debouncer(duration: .milliseconds(500))
     var router: MainTabViewRouter
-    private var plantsCards: [FeaturedCardModel] = []
+    private var plantsCards: [PlantCardModel] = []
     var familyCards: [FamilyCardModel] = []
     private var genusCards: [GenusCardModel] = []
     var canLoadMore = true
     var searchText: String = ""
     var searchQuery: SearchQuery = .init()
-    var seeAllInformation: SeeAllPageModel<FeaturedCardModel>
+    var seeAllInformation: SeeAllPageModel<PlantCardModel>
     init(_ dependencies: SeeAllViewDependencies) {
         self.dependencies = dependencies
         self.searchField = dependencies.searchField
         self.content = dependencies.content
         self.router = dependencies.router
-        let info: SeeAllPageModel<FeaturedCardModel> = .init(header: dependencies.uiMapper.getHeader(0),
+        let info: SeeAllPageModel<PlantCardModel> = .init(header: dependencies.uiMapper.getHeader(0),
                                                              searchField: dependencies.searchField,
                                                              listState: .loading)
         seeAllInformation = info
@@ -91,7 +91,7 @@ final class SeeAllViewModel {
                                            body: "We couldn't find any plants matching your search. Try adjusting your filters or explore our full collection.",
                                            icon: icon)
                 
-                let info: SeeAllPageModel<FeaturedCardModel> = .init(header: self.dependencies.uiMapper.getHeader(result.total),
+                let info: SeeAllPageModel<PlantCardModel> = .init(header: self.dependencies.uiMapper.getHeader(result.total),
                                                                      searchField: searchField,
                                                                      listState: .empty(model))
                 seeAllInformation.listState = .empty(model)
@@ -102,7 +102,7 @@ final class SeeAllViewModel {
             canLoadMore = result.pagination.current == result.pagination.last ? false : true
             let plants = self.dependencies.uiMapper.mapPlantsToCard(result.plants)
             plantsCards.append(contentsOf: plants)
-//            let info: SeeAllPageModel<FeaturedCardModel> = .init(header: self.dependencies.uiMapper.getHeader(result.total),
+//            let info: SeeAllPageModel<PlantCardModel> = .init(header: self.dependencies.uiMapper.getHeader(result.total),
 //                                                                 searchField: searchField,
 //                                                                 listState: .loaded(self.dependencies.uiMapper.getList(from: plantsCards)))
             seeAllInformation.header.plantsCounter = self.dependencies.uiMapper.getHeader(result.total).plantsCounter

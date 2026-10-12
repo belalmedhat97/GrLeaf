@@ -3,12 +3,12 @@ import Foundation
 @Observable
 public final class FeedsPageModel {
     public var plantPerDayState: ViewState<PerDaySectionModel>
-    public var featuredState: ViewState<GenericHorizontalSectionModel<FeaturedCardModel>>
+    public var featuredState: ViewState<GenericHorizontalSectionModel<PlantCardModel>>
     public var familyState: ViewState<GenericHorizontalSectionModel<FamilyCardModel>>
 
     public init(
         plantPerDayState: ViewState<PerDaySectionModel>,
-        featuredState: ViewState<GenericHorizontalSectionModel<FeaturedCardModel>>,
+        featuredState: ViewState<GenericHorizontalSectionModel<PlantCardModel>>,
         familyState: ViewState<GenericHorizontalSectionModel<FamilyCardModel>>
     ) {
         self.plantPerDayState = plantPerDayState

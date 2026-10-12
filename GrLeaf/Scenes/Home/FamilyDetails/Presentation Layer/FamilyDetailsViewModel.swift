@@ -19,7 +19,7 @@ final class FamilyDetailsViewModel {
                                        division: dependencies.info.division))
     }
     
-    func openPlant(_ plant: FeaturedCardModel) {
+    func openPlant(_ plant: PlantCardModel) {
         dependencies.openPlant(plant.id)
     }
 
@@ -35,7 +35,7 @@ final class FamilyDetailsViewModel {
                     accessibilityLabel: "\(response.total.formatted()) plants"
                 )
             )
-            let plantsCards: [FeaturedCardModel] = response.plants.map { plant in
+            let plantsCards: [PlantCardModel] = response.plants.map { plant in
                 let url = URL(string: plant.imageUrl)
                 let title = plant.commonName
                 let scientificName = plant.scientificName
@@ -43,7 +43,7 @@ final class FamilyDetailsViewModel {
                 let genus = plant.genus
                 let year = plant.year
                 let rank = plant.rank
-                return FeaturedCardModel(id: plant.id,
+                return PlantCardModel(id: plant.id,
                                          iconUrl: url,
                                          title: title ?? "",
                                          scientificName: scientificName,

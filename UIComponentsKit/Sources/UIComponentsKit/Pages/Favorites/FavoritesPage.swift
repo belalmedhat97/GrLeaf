@@ -2,13 +2,13 @@ import SwiftUI
 
 struct FavoritesPage: View {
     private let model: FavoritesPageModel
-    private let onSelectPlant: (FeaturedCardModel) -> Void
-    private let onLoadMore: (FeaturedCardModel) -> Void
+    private let onSelectPlant: (PlantCardModel) -> Void
+    private let onLoadMore: (PlantCardModel) -> Void
 
     init(
         _ model: FavoritesPageModel,
-        onSelectPlant: @escaping (FeaturedCardModel) -> Void,
-        onLoadMore: @escaping (FeaturedCardModel) -> Void
+        onSelectPlant: @escaping (PlantCardModel) -> Void,
+        onLoadMore: @escaping (PlantCardModel) -> Void
     ) {
         self.model = model
         self.onSelectPlant = onSelectPlant
@@ -52,8 +52,8 @@ private struct FavoritesHeaderSection: View {
 
 private struct FavoritesContentSection: View {
     let state: ViewState<FavoritesCollectionModel>
-    let onSelectPlant: (FeaturedCardModel) -> Void
-    let onLoadMore: (FeaturedCardModel) -> Void
+    let onSelectPlant: (PlantCardModel) -> Void
+    let onLoadMore: (PlantCardModel) -> Void
 
     var body: some View {
         Group {
@@ -68,7 +68,7 @@ private struct FavoritesContentSection: View {
                     columns: collection.columns,
                     spacing: collection.spacing
                 ) { plant in
-                    Molecules.Cards.featured(plant)
+                    Molecules.Cards.plant(plant)
                         .contentShape(Rectangle())
                         .onTapGesture {
                             onSelectPlant(plant)
