@@ -15,6 +15,8 @@ final class PlantDetailsViewModel {
 
     var uiMapper: PlantDetailsUIMapper = PlantDetailsUIMapper()
     var information: PlantDetailsPageModel?
+    var isSaved = false
+    var isSavingFavorite = false
     var state: ViewState<PlantDetailsPageModel> = .idle
 
     init(_ dependencies: PlantDetailsDependencies) {
@@ -26,6 +28,32 @@ final class PlantDetailsViewModel {
         return "\(plant.scientificName) — \(plant.slug)"
     }
     
+    func saveFavorite() async {
+        guard !isSaved, !isSavingFavorite,
+              let plant = uiMapper.details?.plant,
+              let species = plant.mainSpecies else { return }
+
+        isSavingFavorite = true
+        defer { isSavingFavorite = false }
+
+        let favorite = CreateFavoriteEntity(
+            family: species.family ?? plant.family.name,
+            genus: species.genus ?? plant.genus.name,
+            year: species.year,
+            rank: species.rank ?? "species",
+            plantID: dependencies.id,
+            imageURL: plant.imageUrl ?? ""
+        )
+
+        do {
+            try await dependencies.favoritesUseCase.createFavorite(favorite)
+            isSaved = true
+            ToastManager.shared.show(message: "Plant saved to favorites", type: .success)
+        } catch {
+            ToastManager.shared.show(message: error.localizedDescription, type: .error)
+        }
+    }
+
     func getDetails() async {
         state = .loading
         do {

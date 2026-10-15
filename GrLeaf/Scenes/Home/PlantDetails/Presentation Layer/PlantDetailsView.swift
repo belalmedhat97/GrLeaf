@@ -9,7 +9,6 @@ import SwiftUI
 import UIComponentsKit
 struct PlantDetailsView: View {
     private let viewModel: PlantDetailsViewModel
-    @State private var isSaved = false
     init(_ viewModel: PlantDetailsViewModel) {
         self.viewModel = viewModel
     }
@@ -33,8 +32,14 @@ struct PlantDetailsView: View {
         }
         .toolbar {
             PlantDetailActions(
-                isSaved: $isSaved,
-                shareText: viewModel.shareText
+                isSaved: viewModel.isSaved,
+                isSaving: viewModel.isSavingFavorite,
+                shareText: viewModel.shareText,
+                onSave: {
+                    Task {
+                        await viewModel.saveFavorite()
+                    }
+                }
             )
         }
     }

@@ -16,7 +16,7 @@ actor TokenManager: TokenProvider {
         self.secrets = secrets
     }
     func accessToken() async throws -> String {
-        try await secrets.load()
+        try await secrets.load(for: .userToken)
     }
     
     func accessKey() async throws -> String {

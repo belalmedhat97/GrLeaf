@@ -30,7 +30,7 @@ final class AppContainer: AppDependencies {
         self.homeCoordinator = HomeCoordinator(router: HomeRouter())
         let enviroment = APIEnvironmentBuilder()
         let loggerInterceptor = LoggerInterceptor(logger: ConsoleLogger())
-        let authenticationManager = AuthenticationManagerImpl(tokenProvider: TokenManager(secrets: SecretsManagerImpl(key: .userToken)))
+        let authenticationManager = AuthenticationManagerImpl(tokenProvider: TokenManager(secrets: SecretsManagerImpl()))
         self.client = ApiClient(builder: URLRequestBuilder(environment: enviroment),
                                 authentication: authenticationManager,
                                 interceptors: [loggerInterceptor])

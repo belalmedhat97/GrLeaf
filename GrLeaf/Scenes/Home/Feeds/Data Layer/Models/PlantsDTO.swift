@@ -27,7 +27,7 @@ struct PlantInformationDTO: Decodable, Sendable {
        let scientificName: String?
        let slug: String?
        let status: String?
-       let synonyms: [String]
+       let synonyms: [String]?
        let year: Int?
     
     enum CodingKeys: String, CodingKey {
@@ -109,7 +109,7 @@ extension PlantInformationDTO {
             scientificName: scientificName,
             slug: slug,
             status: status,
-            synonyms: synonyms,
+            synonyms: synonyms ?? [],
             year: year,
             links: links.toEntity(),
             imageUrl: imageUrl ?? ""

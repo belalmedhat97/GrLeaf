@@ -24,15 +24,15 @@ final class SessionManagerImpl: SessionManager {
     }
     
     func save(for token: String) throws {
-        try tokenManager.save(token)
+        try tokenManager.save(token, for: .userToken)
     }
     
     func getToken() throws -> String {
-        let token = try tokenManager.load()
+        let token = try tokenManager.load(for: .userToken)
         return token
     }
     
     func invalidate() throws {
-        try tokenManager.clear()
+        try tokenManager.clear(for: .userToken)
     }
 }

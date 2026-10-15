@@ -381,7 +381,7 @@ struct PlantDetailsSpeciesSummaryDTO: Decodable, Sendable {
     let familyCommonName: String?
     let genusId: Int?
     let imageUrl: String?
-    let synonyms: [String]
+    let synonyms: [String]?
     let genus: String?
     let family: String?
     let links: PlantDetailsLinksDTO
@@ -668,7 +668,7 @@ extension PlantDetailsSpeciesSummaryDTO {
             familyCommonName: familyCommonName,
             genusId: genusId,
             imageUrl: imageUrl,
-            synonyms: synonyms,
+            synonyms: synonyms ?? [],
             genus: genus,
             family: family,
             links: links.toEntity()

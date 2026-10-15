@@ -9,6 +9,7 @@ import Foundation
 import NetworkKit
 protocol PlantDetailsDependencies {
     var plantDetailsUseCase: PlantDetailsUseCase { get }
+    var favoritesUseCase: FavoritesUseCase { get }
     var uiMapper: PlantDetailsUIMapper { get set }
     var id: String { get }
 }
@@ -21,6 +22,16 @@ struct PlantDetailsDependenciesImpl: PlantDetailsDependencies {
         let repo = PlantDetailsRepositoryImpl(provider: provider)
         return PlantDetailsUseCaseImpl(repository: repo)
     }
+    var favoritesUseCase: FavoritesUseCase {
+        let provider = FavoritesDataProviderImpl(client: client)
+        let userIDRepository = UserIDRepositoryImpl(manager: SecretsManagerImpl())
+        let repository = FavoritesRepositoryImpl(
+            provider: provider,
+            userIDRepository: userIDRepository
+        )
+        return FavoritesUseCaseImpl(repository: repository)
+    }
+
     var client: NetworkClient
     var id: String
     init(appContainer: AppDependencies, id: String) {

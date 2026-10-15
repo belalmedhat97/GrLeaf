@@ -2,7 +2,7 @@ import NetworkKit
 
 protocol ProfileDependencies {
     var useCase: ProfileUseCase { get }
-    var sessionManager: SessionManager { get }
+    var secretsManager: SecretsManager { get }
     var appState: AppState { get }
 }
 
@@ -13,8 +13,8 @@ struct ProfileDependenciesImpl: ProfileDependencies {
         ProfileUseCaseImpl(provider: ProfileDataProviderImpl(client: appContainer.client))
     }
 
-    var sessionManager: SessionManager {
-        SessionManagerImpl(tokenManager: SecretsManagerImpl(key: .userToken))
+    var secretsManager: SecretsManager {
+        SecretsManagerImpl()
     }
 
     var appState: AppState {

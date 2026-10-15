@@ -77,7 +77,10 @@ final class RegisterViewModel {
         let userInfo = SignInRequest(email: email, password: password)
         do {
             let response = try await dependencies.registerUseCase.signIn(userInfo)
-            try dependencies.userSessionUseCase.saveSession(for: response.sessionToken)
+            try dependencies.userSessionUseCase.saveSession(
+                token: response.sessionToken,
+                userID: response.objectId
+            )
             self.dependencies.appState.isAuthenticated = true
             self.goToHome()
         } catch {

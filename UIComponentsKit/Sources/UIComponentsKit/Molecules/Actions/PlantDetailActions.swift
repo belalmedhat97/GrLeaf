@@ -1,26 +1,34 @@
 import SwiftUI
 
 public struct PlantDetailActions: ToolbarContent {
-    @Binding private var isSaved: Bool
+    private let isSaved: Bool
+    private let isSaving: Bool
     private let shareText: String
+    private let onSave: () -> Void
 
-    public init(isSaved: Binding<Bool>, shareText: String) {
-        self._isSaved = isSaved
+    public init(
+        isSaved: Bool,
+        isSaving: Bool,
+        shareText: String,
+        onSave: @escaping () -> Void
+    ) {
+        self.isSaved = isSaved
+        self.isSaving = isSaving
         self.shareText = shareText
+        self.onSave = onSave
     }
 
     public var body: some ToolbarContent {
         ToolbarItem(placement: .topBarTrailing) {
-            Button {
-                isSaved.toggle()
-            } label: {
+            Button(action: onSave) {
                 CircularActionLabel(
                     systemName: isSaved ? "heart.fill" : "heart",
                     tint: isSaved ? .red : .secondary
                 )
             }
             .buttonStyle(.plain)
-            .accessibilityLabel(isSaved ? "Remove from saved plants" : "Save plant")
+            .disabled(isSaved || isSaving)
+            .accessibilityLabel(isSaved ? "Saved plant" : "Save plant")
         }
 
         if #available(iOS 26.0, *) {

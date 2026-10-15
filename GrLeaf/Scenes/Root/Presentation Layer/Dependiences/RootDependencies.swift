@@ -15,7 +15,7 @@ protocol RootDependencies {
 
 struct RootDependenciesImpl: RootDependencies {
     var readSessionUseCase: ReadSessionUseCase {
-        let authRepo = AuthManagerRepositoryImpl(manager: SessionManagerImpl(tokenManager: SecretsManagerImpl(key: .userToken)))
+        let authRepo = AuthManagerRepositoryImpl(manager: SessionManagerImpl(tokenManager: SecretsManagerImpl()))
         return ReadSessionUseCaseImpl(authManagerRepository: authRepo)
     }
     

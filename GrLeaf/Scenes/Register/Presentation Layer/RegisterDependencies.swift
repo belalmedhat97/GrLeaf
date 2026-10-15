@@ -22,8 +22,18 @@ struct RegisterDependenciesImpl: RegisterDependencies {
     }
     
     var userSessionUseCase: CreateSessionUseCase {
-        let authenticationRepository = AuthManagerRepositoryImpl(manager: SessionManagerImpl(tokenManager: SecretsManagerImpl(key: .userToken)))
-        return CreateSessionUseCaseImpl(authManagerRepository: authenticationRepository)
+        let sessionRepository = AuthManagerRepositoryImpl(
+            manager: SessionManagerImpl(
+                tokenManager: SecretsManagerImpl()
+            )
+        )
+        let userIDRepository = UserIDRepositoryImpl(
+            manager: SecretsManagerImpl()
+        )
+        return CreateSessionUseCaseImpl(
+            sessionRepository: sessionRepository,
+            userIDRepository: userIDRepository
+        )
     }
     
     var authCoordinator: AuthCoordinator {

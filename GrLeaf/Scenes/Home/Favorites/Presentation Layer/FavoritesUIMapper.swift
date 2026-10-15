@@ -3,17 +3,17 @@ import SwiftUI
 import UIComponentsKit
 
 struct FavoritesUIMapper {
-    func mapPlants(_ plants: [PlantEntity]) -> [PlantCardModel] {
-        plants.map { plant in
-            PlantCardModel(
-                id: plant.id,
-                iconUrl: URL(string: plant.imageUrl),
-                title: plant.commonName ?? "",
-                scientificName: plant.scientificName,
-                family: plant.family,
-                genus: plant.genus,
-                year: plant.year,
-                rank: plant.rank
+    func mapFavorites(_ favorites: [FavoriteEntity]) -> [PlantCardModel] {
+        favorites.compactMap { favorite in
+            guard let plantID = Int(favorite.plantID) else { return nil }
+            return PlantCardModel(
+                id: plantID,
+                iconUrl: favorite.imageURL.flatMap(URL.init(string:)),
+                title: favorite.genus ?? favorite.family ?? "Unknown Plant",
+                family: favorite.family,
+                genus: favorite.genus,
+                year: favorite.year,
+                rank: favorite.rank
             )
         }
     }

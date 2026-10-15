@@ -1,19 +1,22 @@
-import Foundation
 import NetworkKit
 
 protocol FavoritesDependencies {
-    var useCase: SeeAllUseCase { get }
+    var useCase: FavoritesUseCase { get }
     var router: MainTabViewRouter { get }
 }
 
 struct FavoritesDependenciesImpl: FavoritesDependencies {
-    let useCase: SeeAllUseCase
+    let useCase: FavoritesUseCase
     let router: MainTabViewRouter
 
     init(appContainer: AppDependencies) {
-        let provider = SeeAllProviderImpl(client: appContainer.client)
-        let repository = SeeAllRepositoryImpl(provider: provider)
-        self.useCase = SeeAllUseCaseImpl(repository: repository)
+        let provider = FavoritesDataProviderImpl(client: appContainer.client)
+        let userIDRepository = UserIDRepositoryImpl(manager: SecretsManagerImpl())
+        let repository = FavoritesRepositoryImpl(
+            provider: provider,
+            userIDRepository: userIDRepository
+        )
+        self.useCase = FavoritesUseCaseImpl(repository: repository)
         self.router = appContainer.tabRouter
     }
 }

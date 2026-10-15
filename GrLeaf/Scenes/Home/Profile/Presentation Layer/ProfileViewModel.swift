@@ -40,7 +40,7 @@ final class ProfileViewModel {
                 try await dependencies.useCase.updatePassword(value, userID: user.id)
             }
             if kind == .password {
-                try dependencies.sessionManager.invalidate()
+                try clearStoredCredentials()
                 ToastManager.shared.show(message: successMessage(for: kind), type: .success)
                 dependencies.appState.isAuthenticated = false
             } else {
@@ -57,7 +57,7 @@ final class ProfileViewModel {
     func logOut() async {
         do {
             try await dependencies.useCase.logOut()
-            try dependencies.sessionManager.invalidate()
+            try clearStoredCredentials()
             dependencies.appState.isAuthenticated = false
         } catch {
             ToastManager.shared.show(message: error.localizedDescription, type: .error)
@@ -68,11 +68,16 @@ final class ProfileViewModel {
         guard let user else { return }
         do {
             try await dependencies.useCase.deleteAccount(userID: user.id)
-            try dependencies.sessionManager.invalidate()
+            try clearStoredCredentials()
             dependencies.appState.isAuthenticated = false
         } catch {
             ToastManager.shared.show(message: error.localizedDescription, type: .error)
         }
+    }
+
+    private func clearStoredCredentials() throws {
+        try dependencies.secretsManager.clear(for: .userToken)
+        try dependencies.secretsManager.clear(for: .userObjectID)
     }
 
     private func startLoading() {

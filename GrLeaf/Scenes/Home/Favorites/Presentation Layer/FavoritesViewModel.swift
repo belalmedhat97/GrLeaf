@@ -11,9 +11,7 @@ final class FavoritesViewModel {
     private let dependencies: FavoritesDependencies
     private let mapper: FavoritesUIMapper
     private let debouncer = Debouncer(duration: .milliseconds(500))
-    private var plants: [PlantCardModel] = []
-    private var searchQuery = SearchQuery()
-    private var canLoadMore = true
+    private var favorites: [FavoriteEntity] = []
     private var hasLoaded = false
 
     init(_ dependencies: FavoritesDependencies) {
@@ -38,15 +36,12 @@ final class FavoritesViewModel {
                 await self?.search(query)
             }
         }
-        searchField.onFilterTap = { [weak self] in
-            self?.openFilter()
-        }
     }
 
     func loadIfNeeded() async {
         guard !hasLoaded else { return }
         hasLoaded = true
-        await loadPlants()
+        await loadFavorites()
     }
 
     func openPlant(_ plant: PlantCardModel) {
@@ -55,39 +50,12 @@ final class FavoritesViewModel {
         )
     }
 
-    func loadMoreIfNeeded(_ plant: PlantCardModel) {
-        guard canLoadMore, plants.last?.id == plant.id else { return }
-        searchQuery.page += 1
-        Task {
-            await loadPlants()
-        }
-    }
+    func loadMoreIfNeeded(_ plant: PlantCardModel) {}
 
-    private func loadPlants() async {
+    private func loadFavorites() async {
         do {
-            let result = try await dependencies.useCase.getPlants(query: searchQuery)
-            canLoadMore = result.pagination.current != result.pagination.last
-            let newPlants = mapper.mapPlants(result.plants)
-
-            if searchQuery.page == 1 {
-                plants = newPlants
-            } else {
-                plants.append(contentsOf: newPlants)
-            }
-
-            pageModel.plantsCounterState = .loaded(mapper.makeCounter(result.total))
-
-            if plants.isEmpty {
-                pageModel.contentState = .empty(
-                    .init(
-                        title: "No Favorite Plants",
-                        body: "Plants in your favorites will appear here.",
-                        icon: .server
-                    )
-                )
-            } else {
-                pageModel.contentState = .loaded(mapper.makeCollection(plants))
-            }
+            favorites = try await dependencies.useCase.getFavorites()
+            updateContent(with: mapper.mapFavorites(favorites))
         } catch {
             pageModel.plantsCounterState = .idle
             pageModel.contentState = .failed(
@@ -101,32 +69,32 @@ final class FavoritesViewModel {
     }
 
     private func search(_ query: String) async {
-        searchQuery = .init(
-            search: query,
-            filterParams: searchQuery.filterParams
-        )
-        canLoadMore = true
-        pageModel.contentState = .loading
-        await loadPlants()
+        let normalizedQuery = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !normalizedQuery.isEmpty else {
+            updateContent(with: mapper.mapFavorites(favorites))
+            return
+        }
+
+        let filteredFavorites = favorites.filter { favorite in
+            favorite.family?.localizedCaseInsensitiveContains(normalizedQuery) == true
+                || favorite.genus?.localizedCaseInsensitiveContains(normalizedQuery) == true
+        }
+        updateContent(with: mapper.mapFavorites(filteredFavorites))
     }
 
-    private func openFilter() {
-        router.presentSheet(.filter(searchQuery.filterParams ?? [:], .plant)) { [weak self] result in
-            guard case .success(let value) = result,
-                  let filters = value as? [String: String] else {
-                return
-            }
-            Task { @MainActor [weak self] in
-                guard let self else { return }
-                self.searchQuery = .init(
-                    search: self.pageModel.searchField.text,
-                    filterParams: filters
+    private func updateContent(with displayedPlants: [PlantCardModel]) {
+        pageModel.plantsCounterState = .loaded(mapper.makeCounter(displayedPlants.count))
+
+        if displayedPlants.isEmpty {
+            pageModel.contentState = .empty(
+                .init(
+                    title: "No Favorite Plants",
+                    body: "No favorite plants saved yet.",
+                    icon: .server
                 )
-                self.pageModel.searchField.isActiveFilter = !filters.isEmpty
-                self.canLoadMore = true
-                self.pageModel.contentState = .loading
-                await self.loadPlants()
-            }
+            )
+        } else {
+            pageModel.contentState = .loaded(mapper.makeCollection(displayedPlants))
         }
     }
 }

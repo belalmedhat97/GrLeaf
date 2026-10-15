@@ -5,19 +5,24 @@
 //  Created by belal medhat on 01/02/2026.
 //
 
-import Foundation
 protocol CreateSessionUseCase {
-    func saveSession(for token: String) throws
+    func saveSession(token: String, userID: String) throws
 }
 
-class CreateSessionUseCaseImpl: CreateSessionUseCase {
-    private let authManagerRepository: SaveSessionRepository
+final class CreateSessionUseCaseImpl: CreateSessionUseCase {
+    private let sessionRepository: SaveSessionRepository
+    private let userIDRepository: SaveUserIDRepository
 
-    init(authManagerRepository: SaveSessionRepository) {
-        self.authManagerRepository = authManagerRepository
+    init(
+        sessionRepository: SaveSessionRepository,
+        userIDRepository: SaveUserIDRepository
+    ) {
+        self.sessionRepository = sessionRepository
+        self.userIDRepository = userIDRepository
     }
-    
-    func saveSession(for token: String) throws {
-        try authManagerRepository.save(token)
+
+    func saveSession(token: String, userID: String) throws {
+        try sessionRepository.save(token)
+        try userIDRepository.saveUserID(userID)
     }
 }
