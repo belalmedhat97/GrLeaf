@@ -1,0 +1,52 @@
+//
+//  OnboardingViewModel.swift
+//  GrLeaf
+//
+//  Created by belal medhat on 22/12/2025.
+//
+
+import UIComponentsKit
+import SwiftUI
+@Observable
+final class OnboardingViewModel {
+    var buttonModel: BasicButtonModel
+    var roundedImageModel: RoundedImageModel
+    var normalImageModel: BasicImageModel
+    var primarylabelModel: BasicLabelModel
+    var secondarylabelModel: BasicLabelModel
+    var coordinator: AuthCoordinator
+
+    private var dependencies: OnboardingDependencies
+    
+    init(_ dependecnies: OnboardingDependencies) {
+        self.dependencies = dependecnies
+        self.coordinator = dependecnies.authCoordinator
+        
+        
+        buttonModel = BasicButtonModel(title: "Get Started", style: .primary)
+        
+        roundedImageModel = .init(image: Tokens.Icons.Leafs.green,
+                                  imageSize: CGSize(width: Tokens.Layout.size(.sixteen),
+                                                    height: Tokens.Layout.size(.sixteen)),
+                                  cornerRadius: Tokens.Layout.Components.appAvatarCornerRadius,
+                                  backgroundSize: CGSize(width: Tokens.Layout.Components.appAvatarSize,
+                                                         height: Tokens.Layout.Components.appAvatarSize),
+                                  backgroundColor: Tokens.Colors.Backgrounds.lightGreen)
+        
+        normalImageModel = .init(image: Tokens.Icons.Flowers.pot,
+                                 imageSize: CGSize(width: Tokens.Layout.size(.hundred) * 2, height: Tokens.Layout.size(.hundred) * 2))
+        
+        primarylabelModel =  .init(text: "Your Personal Plant Guide",
+                                   style: .primary,
+                                   isMultiline: true)
+        
+        secondarylabelModel = .init(text: "Identify, track, and care for your plants with confidence. Let's grow together.",
+                                    style: .secondary,
+                                    isMultiline: true)
+    }
+    
+    func handleButtonTap() {
+        self.dependencies.preferences.isOnboarded = true
+        self.dependencies.appState.isOnboarded = true
+    }
+}
