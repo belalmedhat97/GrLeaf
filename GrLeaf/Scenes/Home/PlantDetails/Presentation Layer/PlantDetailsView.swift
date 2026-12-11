@@ -30,17 +30,20 @@ struct PlantDetailsView: View {
         .task {
             await viewModel.getDetails()
         }
+        .toast(ToastManager.shared.toast)
         .toolbar {
-            PlantDetailActions(
-                isSaved: viewModel.isSaved,
-                isSaving: viewModel.isSavingFavorite,
-                shareText: viewModel.shareText,
-                onSave: {
-                    Task {
-                        await viewModel.saveFavorite()
+            if case .loaded = viewModel.state {
+                PlantDetailActions(
+                    isSaved: viewModel.isSaved,
+                    isUpdating: viewModel.isUpdatingFavorite,
+                    shareText: viewModel.shareText,
+                    onToggleFavorite: {
+                        Task {
+                            await viewModel.toggleFavorite()
+                        }
                     }
-                }
-            )
+                )
+            }
         }
     }
 }

@@ -23,6 +23,9 @@ struct FavoritesView: View {
             .task {
                 await viewModel.loadIfNeeded()
             }
+            .refreshable {
+                await viewModel.refresh()
+            }
             .navigationDestination(for: FeedsRoutes.self) { screen in
                 factory.makeScreen(screen)
             }

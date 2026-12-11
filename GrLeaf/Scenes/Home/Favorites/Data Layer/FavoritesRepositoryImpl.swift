@@ -10,13 +10,31 @@ struct FavoritesRepositoryImpl: FavoritesRepository {
         self.userIDRepository = userIDRepository
     }
 
-    func getFavorites() async throws -> [FavoriteEntity] {
+    func getFavorites(page: Int, pageSize: Int) async throws -> FavoritesPageEntity {
         let userID = try userIDRepository.readUserID()
-        let response = try await provider.getFavorites(userID: userID)
-        return response.results.map { $0.toEntity() }
+        let response = try await provider.getFavorites(
+            userID: userID,
+            page: page,
+            pageSize: pageSize
+        )
+        let favorites = response.results.map { $0.toEntity() }
+        let total = response.count ?? favorites.count
+        let hasMore = response.count.map { (page + 1) * pageSize < $0 }
+            ?? (favorites.count == pageSize)
+        return FavoritesPageEntity(
+            favorites: favorites,
+            total: total,
+            hasMore: hasMore
+        )
     }
 
-    func createFavorite(_ favorite: CreateFavoriteEntity) async throws {
+    func getFavorite(plantID: String) async throws -> FavoriteEntity? {
+        let userID = try userIDRepository.readUserID()
+        let response = try await provider.getFavorite(userID: userID, plantID: plantID)
+        return response.results.first?.toEntity()
+    }
+
+    func createFavorite(_ favorite: CreateFavoriteEntity) async throws -> String {
         let userID = try userIDRepository.readUserID()
         let dto = CreateFavoriteDTO(
             family: favorite.family,
@@ -27,6 +45,11 @@ struct FavoritesRepositoryImpl: FavoritesRepository {
             imageURL: favorite.imageURL,
             userID: CreateFavoriteUserPointerDTO(objectID: userID)
         )
-        let _: CreateFavoriteResponseDTO = try await provider.createFavorite(dto)
+        let response = try await provider.createFavorite(dto)
+        return response.objectID
+    }
+
+    func deleteFavorite(objectID: String) async throws {
+        try await provider.deleteFavorite(objectID: objectID)
     }
 }

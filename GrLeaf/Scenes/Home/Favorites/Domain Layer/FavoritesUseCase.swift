@@ -1,6 +1,8 @@
 protocol FavoritesUseCase {
-    func getFavorites() async throws -> [FavoriteEntity]
-    func createFavorite(_ favorite: CreateFavoriteEntity) async throws
+    func getFavorites(page: Int, pageSize: Int) async throws -> FavoritesPageEntity
+    func getFavorite(plantID: String) async throws -> FavoriteEntity?
+    func createFavorite(_ favorite: CreateFavoriteEntity) async throws -> String
+    func deleteFavorite(objectID: String) async throws
 }
 
 struct FavoritesUseCaseImpl: FavoritesUseCase {
@@ -10,11 +12,19 @@ struct FavoritesUseCaseImpl: FavoritesUseCase {
         self.repository = repository
     }
 
-    func getFavorites() async throws -> [FavoriteEntity] {
-        try await repository.getFavorites()
+    func getFavorites(page: Int, pageSize: Int) async throws -> FavoritesPageEntity {
+        try await repository.getFavorites(page: page, pageSize: pageSize)
     }
 
-    func createFavorite(_ favorite: CreateFavoriteEntity) async throws {
+    func getFavorite(plantID: String) async throws -> FavoriteEntity? {
+        try await repository.getFavorite(plantID: plantID)
+    }
+
+    func createFavorite(_ favorite: CreateFavoriteEntity) async throws -> String {
         try await repository.createFavorite(favorite)
+    }
+
+    func deleteFavorite(objectID: String) async throws {
+        try await repository.deleteFavorite(objectID: objectID)
     }
 }

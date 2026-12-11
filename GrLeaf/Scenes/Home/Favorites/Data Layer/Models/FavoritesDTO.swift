@@ -2,6 +2,7 @@ import Foundation
 
 nonisolated struct FavoritesDTO: Decodable, Sendable {
     let results: [FavoriteDTO]
+    let count: Int?
 }
 
 nonisolated struct FavoriteDTO: Decodable, Sendable {

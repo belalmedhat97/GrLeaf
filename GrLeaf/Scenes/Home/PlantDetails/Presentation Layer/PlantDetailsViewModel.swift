@@ -12,11 +12,12 @@ import UIComponentsKit
 @Observable
 final class PlantDetailsViewModel {
     private var dependencies: PlantDetailsDependencies
+    private var favoriteObjectID: String?
 
     var uiMapper: PlantDetailsUIMapper = PlantDetailsUIMapper()
     var information: PlantDetailsPageModel?
     var isSaved = false
-    var isSavingFavorite = false
+    var isUpdatingFavorite = false
     var state: ViewState<PlantDetailsPageModel> = .idle
 
     init(_ dependencies: PlantDetailsDependencies) {
@@ -28,13 +29,23 @@ final class PlantDetailsViewModel {
         return "\(plant.scientificName) — \(plant.slug)"
     }
     
-    func saveFavorite() async {
-        guard !isSaved, !isSavingFavorite,
+    func toggleFavorite() async {
+        guard !isUpdatingFavorite else { return }
+
+        if isSaved {
+            await removeFavorite()
+        } else {
+            await saveFavorite()
+        }
+    }
+
+    private func saveFavorite() async {
+        guard !isSaved,
               let plant = uiMapper.details?.plant,
               let species = plant.mainSpecies else { return }
 
-        isSavingFavorite = true
-        defer { isSavingFavorite = false }
+        isUpdatingFavorite = true
+        defer { isUpdatingFavorite = false }
 
         let favorite = CreateFavoriteEntity(
             family: species.family ?? plant.family.name,
@@ -46,9 +57,25 @@ final class PlantDetailsViewModel {
         )
 
         do {
-            try await dependencies.favoritesUseCase.createFavorite(favorite)
+            favoriteObjectID = try await dependencies.favoritesUseCase.createFavorite(favorite)
             isSaved = true
             ToastManager.shared.show(message: "Plant saved to favorites", type: .success)
+        } catch {
+            ToastManager.shared.show(message: error.localizedDescription, type: .error)
+        }
+    }
+
+    private func removeFavorite() async {
+        guard let favoriteObjectID else { return }
+
+        isUpdatingFavorite = true
+        defer { isUpdatingFavorite = false }
+
+        do {
+            try await dependencies.favoritesUseCase.deleteFavorite(objectID: favoriteObjectID)
+            self.favoriteObjectID = nil
+            isSaved = false
+            ToastManager.shared.show(message: "Plant removed from favorites", type: .success)
         } catch {
             ToastManager.shared.show(message: error.localizedDescription, type: .error)
         }
@@ -57,10 +84,16 @@ final class PlantDetailsViewModel {
     func getDetails() async {
         state = .loading
         do {
-            let result = try await dependencies.plantDetailsUseCase.getPlantDetails(by: Int(self.dependencies.id) ?? 0)
-            let countriesAlphaCodes = result.plant.mainSpecies?.distributions.native.compactMap { $0.tdwgCode }
-            guard let countriesAlphaCodes else { return }
-            let countries = try await self.dependencies.plantDetailsUseCase.getCountries(by: countriesAlphaCodes)
+            async let detailsRequest = dependencies.plantDetailsUseCase.getPlantDetails(by: Int(dependencies.id) ?? 0)
+            async let favoriteRequest = dependencies.favoritesUseCase.getFavorite(plantID: dependencies.id)
+
+            let result = try await detailsRequest
+            let countriesAlphaCodes = result.plant.mainSpecies?.distributions.native.compactMap { $0.tdwgCode } ?? []
+            let countries = try await dependencies.plantDetailsUseCase.getCountries(by: countriesAlphaCodes)
+            let savedFavorite = try await favoriteRequest
+
+            favoriteObjectID = savedFavorite?.objectID
+            isSaved = savedFavorite != nil
             self.uiMapper.details = result
             self.uiMapper.countries = countries
             guard let info = self.uiMapper.asPlantDetailsPageModel else { return }

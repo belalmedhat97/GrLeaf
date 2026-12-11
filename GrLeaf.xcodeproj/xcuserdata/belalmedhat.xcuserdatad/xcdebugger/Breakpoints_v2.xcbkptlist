@@ -1072,64 +1072,6 @@
             endingLineNumber = "17"
             landmarkName = "makeScreen(_:)"
             landmarkType = "7">
-            <Locations>
-               <Location
-                  uuid = "8B1A2EB3-CF6E-4626-8062-01FE4AC3E634 - 580c122a65557438"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "GrLeaf.HomeTabViewUIFactory.makeScreen(GrLeaf.FeedsRoutes) -&gt; some"
-                  moduleName = "GrLeaf.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/belalmedhat/Desktop/GrLeaf/GrLeaf/Scenes/Home/Home/HomeTabViewUIFactory.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "18"
-                  endingLineNumber = "18">
-               </Location>
-               <Location
-                  uuid = "8B1A2EB3-CF6E-4626-8062-01FE4AC3E634 - 580c122a65557438"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "GrLeaf.HomeTabViewUIFactory.makeScreen(GrLeaf.FeedsRoutes) -&gt; some"
-                  moduleName = "GrLeaf.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/belalmedhat/Desktop/GrLeaf/GrLeaf/Scenes/Home/Home/HomeTabViewUIFactory.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "18"
-                  endingLineNumber = "18">
-               </Location>
-               <Location
-                  uuid = "8B1A2EB3-CF6E-4626-8062-01FE4AC3E634 - 580c122a65557438"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "GrLeaf.HomeTabViewUIFactory.makeScreen(GrLeaf.FeedsRoutes) -&gt; some"
-                  moduleName = "GrLeaf.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/belalmedhat/Desktop/GrLeaf/GrLeaf/Scenes/Home/Home/HomeTabViewUIFactory.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "18"
-                  endingLineNumber = "18">
-               </Location>
-               <Location
-                  uuid = "8B1A2EB3-CF6E-4626-8062-01FE4AC3E634 - 580c122a65557438"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "GrLeaf.HomeTabViewUIFactory.makeScreen(GrLeaf.FeedsRoutes) -&gt; some"
-                  moduleName = "GrLeaf.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/belalmedhat/Desktop/GrLeaf/GrLeaf/Scenes/Home/Home/HomeTabViewUIFactory.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "18"
-                  endingLineNumber = "18">
-               </Location>
-            </Locations>
          </BreakpointContent>
       </BreakpointProxy>
       <BreakpointProxy
@@ -1782,64 +1724,6 @@
             endingLineNumber = "49"
             landmarkName = "saveFavorite()"
             landmarkType = "7">
-            <Locations>
-               <Location
-                  uuid = "5DA66EAD-06CB-48BA-96D9-741E47950663 - 6d891dd9158d8414"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "(1) suspend resume partial function for GrLeaf.PlantDetailsViewModel.saveFavorite() async -&gt; ()"
-                  moduleName = "GrLeaf.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/belalmedhat/Desktop/GrLeaf/GrLeaf/Scenes/Home/PlantDetails/Presentation%20Layer/PlantDetailsViewModel.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "49"
-                  endingLineNumber = "49">
-               </Location>
-               <Location
-                  uuid = "5DA66EAD-06CB-48BA-96D9-741E47950663 - e690604044ee990b"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "(2) await resume partial function for GrLeaf.PlantDetailsViewModel.saveFavorite() async -&gt; ()"
-                  moduleName = "GrLeaf.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/belalmedhat/Desktop/GrLeaf/GrLeaf/Scenes/Home/PlantDetails/Presentation%20Layer/PlantDetailsViewModel.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "49"
-                  endingLineNumber = "49">
-               </Location>
-               <Location
-                  uuid = "5DA66EAD-06CB-48BA-96D9-741E47950663 - 62db48902778de1a"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "(3) suspend resume partial function for GrLeaf.PlantDetailsViewModel.saveFavorite() async -&gt; ()"
-                  moduleName = "GrLeaf.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/belalmedhat/Desktop/GrLeaf/GrLeaf/Scenes/Home/PlantDetails/Presentation%20Layer/PlantDetailsViewModel.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "49"
-                  endingLineNumber = "49">
-               </Location>
-               <Location
-                  uuid = "5DA66EAD-06CB-48BA-96D9-741E47950663 - 784c5d0ca9b2bd1b"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "(4) suspend resume partial function for GrLeaf.PlantDetailsViewModel.saveFavorite() async -&gt; ()"
-                  moduleName = "GrLeaf.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/belalmedhat/Desktop/GrLeaf/GrLeaf/Scenes/Home/PlantDetails/Presentation%20Layer/PlantDetailsViewModel.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "49"
-                  endingLineNumber = "49">
-               </Location>
-            </Locations>
          </BreakpointContent>
       </BreakpointProxy>
       <BreakpointProxy

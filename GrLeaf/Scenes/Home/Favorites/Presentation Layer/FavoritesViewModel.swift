@@ -11,8 +11,13 @@ final class FavoritesViewModel {
     private let dependencies: FavoritesDependencies
     private let mapper: FavoritesUIMapper
     private let debouncer = Debouncer(duration: .milliseconds(500))
+    private let pageSize = 20
     private var favorites: [FavoriteEntity] = []
     private var hasLoaded = false
+    private var currentPage = 0
+    private var canLoadMore = true
+    private var isLoadingPage = false
+    private var totalFavorites = 0
 
     init(_ dependencies: FavoritesDependencies) {
         self.dependencies = dependencies
@@ -50,13 +55,58 @@ final class FavoritesViewModel {
         )
     }
 
-    func loadMoreIfNeeded(_ plant: PlantCardModel) {}
+    func refresh() async {
+        guard !isLoadingPage else { return }
+        currentPage = 0
+        canLoadMore = true
+        await loadFavorites()
+    }
+
+    func loadMoreIfNeeded(_ plant: PlantCardModel) {
+        guard pageModel.searchField.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+              let lastPlant = mapper.mapFavorites(favorites).last,
+              plant.id == lastPlant.id,
+              canLoadMore,
+              !isLoadingPage else { return }
+
+        Task {
+            guard !isLoadingPage else { return }
+            currentPage += 1
+            await loadFavorites()
+        }
+    }
 
     private func loadFavorites() async {
+        guard !isLoadingPage else { return }
+        isLoadingPage = true
+        defer { isLoadingPage = false }
+
         do {
-            favorites = try await dependencies.useCase.getFavorites()
-            updateContent(with: mapper.mapFavorites(favorites))
+            let page = try await dependencies.useCase.getFavorites(
+                page: currentPage,
+                pageSize: pageSize
+            )
+            canLoadMore = page.hasMore
+            totalFavorites = page.total
+
+            if currentPage == 0 {
+                favorites = page.favorites
+            } else {
+                let existingObjectIDs = Set(favorites.map(\.objectID))
+                favorites.append(
+                    contentsOf: page.favorites.filter { !existingObjectIDs.contains($0.objectID) }
+                )
+            }
+
+            updateContent(
+                with: mapper.mapFavorites(favorites),
+                counter: totalFavorites
+            )
         } catch {
+            if currentPage > 0 {
+                currentPage -= 1
+                return
+            }
             pageModel.plantsCounterState = .idle
             pageModel.contentState = .failed(
                 .init(
@@ -71,7 +121,10 @@ final class FavoritesViewModel {
     private func search(_ query: String) async {
         let normalizedQuery = query.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !normalizedQuery.isEmpty else {
-            updateContent(with: mapper.mapFavorites(favorites))
+            updateContent(
+                with: mapper.mapFavorites(favorites),
+                counter: totalFavorites
+            )
             return
         }
 
@@ -82,8 +135,13 @@ final class FavoritesViewModel {
         updateContent(with: mapper.mapFavorites(filteredFavorites))
     }
 
-    private func updateContent(with displayedPlants: [PlantCardModel]) {
-        pageModel.plantsCounterState = .loaded(mapper.makeCounter(displayedPlants.count))
+    private func updateContent(
+        with displayedPlants: [PlantCardModel],
+        counter: Int? = nil
+    ) {
+        pageModel.plantsCounterState = .loaded(
+            mapper.makeCounter(counter ?? displayedPlants.count)
+        )
 
         if displayedPlants.isEmpty {
             pageModel.contentState = .empty(

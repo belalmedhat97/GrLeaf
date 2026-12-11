@@ -5,6 +5,8 @@ nonisolated struct FavoritesRequest: APIRequest {
     typealias Response = FavoritesDTO
 
     let userID: String
+    let page: Int
+    let pageSize: Int
     let endpoint = "user"
     let path = "/classes/Favorites"
     let method: HTTPMethod = .get
@@ -18,7 +20,13 @@ nonisolated struct FavoritesRequest: APIRequest {
     )
 
     var queryItems: [URLQueryItem] {
-        [URLQueryItem(name: "where", value: userPointerFilter)]
+        [
+            URLQueryItem(name: "where", value: userPointerFilter),
+            URLQueryItem(name: "limit", value: String(pageSize)),
+            URLQueryItem(name: "skip", value: String(page * pageSize)),
+            URLQueryItem(name: "count", value: "1"),
+            URLQueryItem(name: "order", value: "-createdAt")
+        ]
     }
 
     private var userPointerFilter: String {
