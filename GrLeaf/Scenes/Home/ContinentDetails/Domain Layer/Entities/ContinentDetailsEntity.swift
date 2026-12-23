@@ -1,3 +1,10 @@
+//
+//  ContinentDetailsEntity.swift
+//  GrLeaf
+//
+//  Created by belal medhat.
+//
+
 import Foundation
 
 struct ContinentCountryEntity: Identifiable, Sendable {

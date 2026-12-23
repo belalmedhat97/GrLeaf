@@ -1,3 +1,10 @@
+//
+//  ContinentDetailsView.swift
+//  GrLeaf
+//
+//  Created by belal medhat.
+//
+
 import SwiftUI
 import UIComponentsKit
 

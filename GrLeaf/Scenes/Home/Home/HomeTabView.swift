@@ -25,6 +25,9 @@ struct HomeTabView: View {
                         factory: viewModel.exploreUIViewFactory
                     )
                 }
+                Tab("AI", systemImage: "sparkles") {
+                    AIView(viewModel.aiViewModel)
+                }
                 Tab("Favorites", systemImage: "heart") {
                     FavoritesView(
                         viewModel.favoritesViewModel,

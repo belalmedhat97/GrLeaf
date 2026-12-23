@@ -1,3 +1,10 @@
+//
+//  PlantRowMetadata.swift
+//  UIComponentsKit
+//
+//  Created by belal medhat.
+//
+
 import SwiftUI
 
 struct PlantRowMetadata: View {

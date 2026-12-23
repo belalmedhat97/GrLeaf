@@ -1,3 +1,10 @@
+//
+//  FavoritesDTO.swift
+//  GrLeaf
+//
+//  Created by belal medhat.
+//
+
 import Foundation
 
 nonisolated struct FavoritesDTO: Decodable, Sendable {

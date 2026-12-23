@@ -1,3 +1,10 @@
+//
+//  SelectionMenuModel.swift
+//  UIComponentsKit
+//
+//  Created by belal medhat.
+//
+
 import Foundation
 
 public struct SelectionMenuOption: Identifiable, Hashable, Sendable {

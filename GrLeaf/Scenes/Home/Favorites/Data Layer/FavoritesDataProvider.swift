@@ -1,3 +1,10 @@
+//
+//  FavoritesDataProvider.swift
+//  GrLeaf
+//
+//  Created by belal medhat.
+//
+
 import NetworkKit
 
 protocol FavoritesDataProvider {

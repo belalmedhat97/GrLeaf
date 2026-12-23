@@ -1,3 +1,10 @@
+//
+//  ContinentPlantsTemplate.swift
+//  UIComponentsKit
+//
+//  Created by belal medhat.
+//
+
 import SwiftUI
 
 struct ContinentPlantsTemplate: View {

@@ -1,3 +1,10 @@
+//
+//  CreateFavoriteEntity.swift
+//  GrLeaf
+//
+//  Created by belal medhat.
+//
+
 struct CreateFavoriteEntity: Sendable {
     let family: String
     let genus: String

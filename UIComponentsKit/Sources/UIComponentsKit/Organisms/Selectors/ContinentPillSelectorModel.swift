@@ -1,3 +1,10 @@
+//
+//  ContinentPillSelectorModel.swift
+//  UIComponentsKit
+//
+//  Created by belal medhat.
+//
+
 public struct ContinentPillSelectorModel {
     let continents: [Continent]
     let selectedContinent: Continent

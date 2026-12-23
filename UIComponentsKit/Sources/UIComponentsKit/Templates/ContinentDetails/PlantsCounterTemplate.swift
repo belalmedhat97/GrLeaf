@@ -1,3 +1,10 @@
+//
+//  PlantsCounterTemplate.swift
+//  UIComponentsKit
+//
+//  Created by belal medhat.
+//
+
 import SwiftUI
 
 struct PlantsCounterTemplate: View {

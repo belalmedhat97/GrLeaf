@@ -1,3 +1,10 @@
+//
+//  PlantRowThumbnail.swift
+//  UIComponentsKit
+//
+//  Created by belal medhat.
+//
+
 import SwiftUI
 
 struct PlantRowThumbnail: View {

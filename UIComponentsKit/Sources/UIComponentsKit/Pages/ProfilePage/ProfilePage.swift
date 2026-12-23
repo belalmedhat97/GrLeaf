@@ -1,3 +1,10 @@
+//
+//  ProfilePage.swift
+//  UIComponentsKit
+//
+//  Created by belal medhat.
+//
+
 import SwiftUI
 
 struct ProfilePage: View {

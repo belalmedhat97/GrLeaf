@@ -1,3 +1,10 @@
+//
+//  ContinentDetailsUseCase.swift
+//  GrLeaf
+//
+//  Created by belal medhat.
+//
+
 import Foundation
 
 protocol ContinentDetailsUseCase {

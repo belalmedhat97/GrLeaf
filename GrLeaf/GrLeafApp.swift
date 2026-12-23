@@ -7,6 +7,7 @@
 
 import SwiftUI
 import NetworkKit
+import UIComponentsKit
 @main
 struct GrLeafApp: App {
     @State var appContainer = AppContainer()
@@ -14,12 +15,14 @@ struct GrLeafApp: App {
         WindowGroup {
             RootView(.init(RootDependenciesImpl(appState: appContainer.appState)),
                      factory: RootViewFactory(appContainer: appContainer))
+                .alertHost(appContainer.alertManager)
         }
     }
 }
 
 final class AppContainer: AppDependencies {
     let appState = AppState()
+    let alertManager = AlertManager()
     let authCoordinator: AuthCoordinator
     let homeCoordinator: HomeCoordinator
     let client: NetworkClient
@@ -39,6 +42,7 @@ final class AppContainer: AppDependencies {
 }
 protocol AppDependencies {
     var appState: AppState { get }
+    var alertManager: AlertManager { get }
     var authCoordinator: AuthCoordinator { get }
     var homeCoordinator: HomeCoordinator { get }
     var client: NetworkClient { get }

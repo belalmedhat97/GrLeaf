@@ -1,3 +1,10 @@
+//
+//  DeleteFavoriteRequest.swift
+//  GrLeaf
+//
+//  Created by belal medhat.
+//
+
 import NetworkKit
 
 nonisolated struct DeleteFavoriteRequest: APIRequest {

@@ -1,3 +1,10 @@
+//
+//  PlantCardImageSection.swift
+//  UIComponentsKit
+//
+//  Created by belal medhat.
+//
+
 import SwiftUI
 
 struct PlantCardImageSection: View {

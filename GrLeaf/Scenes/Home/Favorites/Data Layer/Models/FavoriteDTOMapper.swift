@@ -1,3 +1,10 @@
+//
+//  FavoriteDTOMapper.swift
+//  GrLeaf
+//
+//  Created by belal medhat.
+//
+
 extension FavoriteDTO {
     func toEntity() -> FavoriteEntity {
         FavoriteEntity(

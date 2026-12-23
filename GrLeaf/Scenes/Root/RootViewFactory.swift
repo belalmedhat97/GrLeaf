@@ -9,7 +9,6 @@ import SwiftUI
 import NetworkKit
 @MainActor
 struct RootViewFactory {
-    
     private let appContainer: AppContainer
     init(appContainer: AppContainer) {
         self.appContainer = appContainer

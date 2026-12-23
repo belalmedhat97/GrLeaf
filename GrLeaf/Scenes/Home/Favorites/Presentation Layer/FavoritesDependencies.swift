@@ -1,3 +1,10 @@
+//
+//  FavoritesDependencies.swift
+//  GrLeaf
+//
+//  Created by belal medhat.
+//
+
 import NetworkKit
 
 protocol FavoritesDependencies {

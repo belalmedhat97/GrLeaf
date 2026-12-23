@@ -9,7 +9,6 @@ import Foundation
 enum HomeRoutes: Hashable {
     case home
     case explore
-    case scan
     case favorites
     case profile
 }
@@ -29,8 +28,6 @@ final class HomeCoordinator {
         case .explore:
             router.popToRoot()
             router.push(.auth)
-        case .scan:
-            router.push(.forgotPassword)
         case .favorites:
             router.resetPath()
         case .profile:

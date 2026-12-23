@@ -1,3 +1,10 @@
+//
+//  CreateFavoriteDTO.swift
+//  GrLeaf
+//
+//  Created by belal medhat.
+//
+
 nonisolated struct CreateFavoriteDTO: Encodable, Sendable {
     let family: String
     let genus: String

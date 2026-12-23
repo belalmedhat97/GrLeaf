@@ -1,3 +1,10 @@
+//
+//  ProfileIcon.swift
+//  UIComponentsKit
+//
+//  Created by belal medhat.
+//
+
 import SwiftUI
 
 public struct ProfileIcon: View {

@@ -1,3 +1,10 @@
+//
+//  CardLayoutSegmentControl.swift
+//  UIComponentsKit
+//
+//  Created by belal medhat.
+//
+
 import SwiftUI
 
 public enum PlantCardLayout: Hashable {

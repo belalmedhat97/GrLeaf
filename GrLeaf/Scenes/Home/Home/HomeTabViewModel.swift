@@ -13,6 +13,7 @@ final class HomeTabViewModel {
     let feedsUIViewFactory: FeedsUIViewFactory
     let ExploreViewModel: ExploreViewModel
     let exploreUIViewFactory: ExploreUIViewFactory
+    let aiViewModel: AIViewModel
     let favoritesViewModel: FavoritesViewModel
     let profileViewModel: ProfileViewModel
     init(_ dependencies: HomeTabDependencies) {
@@ -21,6 +22,10 @@ final class HomeTabViewModel {
         self.feedsUIViewFactory = dependencies.feedsUIViewFactory
         self.ExploreViewModel = .init(dependencies.exploreDependencies)
         self.exploreUIViewFactory = dependencies.exploreUIViewFactory
+        self.aiViewModel = AIViewModel(
+            chat: PlantChatUseCase(repository: ChatManager(assistant: AIAssistantManager())),
+            alertManager: dependencies.appContainer.alertManager
+        )
         self.favoritesViewModel = .init(dependencies.favoritesDependencies)
         self.profileViewModel = .init(dependencies.profileDependencies)
     }

@@ -1,3 +1,10 @@
+//
+//  FavoritesUseCase.swift
+//  GrLeaf
+//
+//  Created by belal medhat.
+//
+
 protocol FavoritesUseCase {
     func getFavorites(page: Int, pageSize: Int) async throws -> FavoritesPageEntity
     func getFavorite(plantID: String) async throws -> FavoriteEntity?
