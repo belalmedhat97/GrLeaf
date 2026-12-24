@@ -7,19 +7,17 @@
 
 import Foundation
 import ImageIO
-
+enum MessageSender: Sendable {
+    case user
+    case assistant
+}
 nonisolated struct ChatMessage: Identifiable, Sendable {
-    enum Role: Sendable {
-        case user
-        case assistant
-    }
-
     let id = UUID()
     let text: String
     let photo: ChatPhoto?
-    let role: Role
+    let role: MessageSender
 
-    init(text: String, photo: ChatPhoto? = nil, role: Role) {
+    init(text: String, photo: ChatPhoto? = nil, role: MessageSender) {
         self.text = text
         self.photo = photo
         self.role = role

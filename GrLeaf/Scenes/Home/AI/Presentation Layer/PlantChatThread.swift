@@ -18,19 +18,18 @@ struct PlantChatThread: View {
             ScrollView {
                 LazyVStack(spacing: 12) {
                     ForEach(messages) { message in
-                        let isFromUser = message.role == .user
-                        ChatMessageBubble(
-                            text: message.text,
-                            photo: message.photo.map { photo in
-                                Image(
-                                    photo.image,
-                                    scale: 1,
-                                    orientation: photo.orientation.swiftUIOrientation,
-                                    label: Text("Plant photo")
-                                )
-                            },
-                            isFromUser: isFromUser
-                        )
+                            ChatMessageBubble(
+                                text: message.text,
+                                photo: message.photo.map { photo in
+                                    Image(
+                                        photo.image,
+                                        scale: 1,
+                                        orientation: photo.orientation.swiftUIOrientation,
+                                        label: Text("Plant photo")
+                                    )
+                                },
+                                role: message.role == .user ? .user : .assistant
+                            )
                     }
                     if isAnswering {
                         ProgressView("Thinking…")
