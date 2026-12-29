@@ -57,7 +57,7 @@ public final class ToastManager {
 
     private var dismissTask: Task<Void, Never>?
 
-    private init() {}
+    public init() {}
 
     public func show(
         message: String,

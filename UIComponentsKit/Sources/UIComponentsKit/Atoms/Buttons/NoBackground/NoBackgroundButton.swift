@@ -14,7 +14,7 @@ struct NoBackgroundButton: View {
     }
     var body: some View {
         Button(model.title) {
-            model.onTap.send()
+            model.onTap?()
         }
         .foregroundStyle(model.style.foreground)
     }

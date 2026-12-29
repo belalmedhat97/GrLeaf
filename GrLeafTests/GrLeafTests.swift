@@ -6,7 +6,7 @@
 //
 
 import Testing
-@testable import GrLeaf
+@testable import GRLeaf
 
 struct GrLeafTests {
 
