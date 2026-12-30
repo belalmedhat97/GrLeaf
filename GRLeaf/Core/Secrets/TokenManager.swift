@@ -7,9 +7,7 @@
 
 import Foundation
 import NetworkKit
-enum Keys: String {
-    case plant = "usr-X8EzbAGpRSHuiDPrX8yUJL_pGJquo9zEAE8hX8BFu5k"
-}
+
 actor TokenManager: TokenProvider {
     let secrets: SecretsManager
     init(secrets: SecretsManager) {
@@ -21,6 +19,6 @@ actor TokenManager: TokenProvider {
     
     func accessKey() async throws -> String {
         /// note: api required token to be used as query param
-        return Keys.plant.rawValue
+        return try Keys.plant()
     }
 }

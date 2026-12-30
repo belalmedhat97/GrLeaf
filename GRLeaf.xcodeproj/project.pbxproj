@@ -56,14 +56,14 @@
 			path = GRLeaf;
 			sourceTree = "<group>";
 		};
-		57917FFD2EF45554003E85B8 /* GrLeafTests */ = {
+		57917FFD2EF45554003E85B8 /* GRLeafTests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = GrLeafTests;
+			path = GRLeafTests;
 			sourceTree = "<group>";
 		};
-		579180072EF45555003E85B8 /* GrLeafUITests */ = {
+		579180072EF45555003E85B8 /* GRLeafUITests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = GrLeafUITests;
+			path = GRLeafUITests;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -102,8 +102,8 @@
 			children = (
 				57557FC02F69F620000590B2 /* UIComponentsKit */,
 				57917FEF2EF45552003E85B8 /* GRLeaf */,
-				57917FFD2EF45554003E85B8 /* GrLeafTests */,
-				579180072EF45555003E85B8 /* GrLeafUITests */,
+				57917FFD2EF45554003E85B8 /* GRLeafTests */,
+				579180072EF45555003E85B8 /* GRLeafUITests */,
 				57917FEE2EF45552003E85B8 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -161,7 +161,7 @@
 				57917FFC2EF45554003E85B8 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
-				57917FFD2EF45554003E85B8 /* GrLeafTests */,
+				57917FFD2EF45554003E85B8 /* GRLeafTests */,
 			);
 			name = GRLeafTests;
 			packageProductDependencies = (
@@ -184,7 +184,7 @@
 				579180062EF45555003E85B8 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
-				579180072EF45555003E85B8 /* GrLeafUITests */,
+				579180072EF45555003E85B8 /* GRLeafUITests */,
 			);
 			name = GRLeafUITests;
 			packageProductDependencies = (
