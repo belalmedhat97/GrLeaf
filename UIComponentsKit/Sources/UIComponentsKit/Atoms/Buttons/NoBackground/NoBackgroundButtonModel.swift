@@ -6,14 +6,17 @@
 //
 
 import Foundation
-import Combine
+
 public final class NoBackgroundButtonModel {
     let title: String
     let style: noBackgroundButtonStyles
-    public let onTap = PassthroughSubject<Void, Never>()
+    public var onTap: (() -> Void)?
+
     public init(title: String,
-                style: noBackgroundButtonStyles) {
+                style: noBackgroundButtonStyles,
+                onTap: (() -> Void)? = nil) {
         self.title = title
         self.style = style
+        self.onTap = onTap
     }
 }

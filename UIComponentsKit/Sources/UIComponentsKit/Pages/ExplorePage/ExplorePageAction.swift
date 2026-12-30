@@ -1,3 +1,10 @@
+//
+//  ExplorePageAction.swift
+//  UIComponentsKit
+//
+//  Created by belal medhat.
+//
+
 import Foundation
 
 public enum ExploreSelection {

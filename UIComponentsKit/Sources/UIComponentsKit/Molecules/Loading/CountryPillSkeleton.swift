@@ -1,3 +1,10 @@
+//
+//  CountryPillSkeleton.swift
+//  UIComponentsKit
+//
+//  Created by belal medhat.
+//
+
 import SwiftUI
 
 struct CountryPillSkeleton: View {

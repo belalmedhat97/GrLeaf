@@ -1,0 +1,661 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		574F2C642F9C1A780095F44B /* UIComponentsKit in Frameworks */ = {isa = PBXBuildFile; productRef = 57557FB52F6604D1000590B2 /* UIComponentsKit */; };
+		579C3F412F6EC669007D2C90 /* UIComponentsKit in Frameworks */ = {isa = PBXBuildFile; productRef = 578209C92F6444AA0092E2B9 /* UIComponentsKit */; };
+		57D568482FF7C1A000C1577F /* NetworkKit in Frameworks */ = {isa = PBXBuildFile; productRef = 57C2632E2F2198F00026618F /* NetworkKit */; };
+		57D568492FF7C1A000C1577F /* NetworkKit in Frameworks */ = {isa = PBXBuildFile; productRef = 57557FB82F66050C000590B2 /* NetworkKit */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		57917FFB2EF45554003E85B8 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 57917FE52EF45552003E85B8 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 57917FEC2EF45552003E85B8;
+			remoteInfo = GrLeaf;
+		};
+		579180052EF45555003E85B8 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 57917FE52EF45552003E85B8 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 57917FEC2EF45552003E85B8;
+			remoteInfo = GrLeaf;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		57557FC02F69F620000590B2 /* UIComponentsKit */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = UIComponentsKit; sourceTree = "<group>"; };
+		57917FED2EF45552003E85B8 /* GRLeaf.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GRLeaf.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		57917FFA2EF45554003E85B8 /* GRLeafTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = GRLeafTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		579180042EF45555003E85B8 /* GRLeafUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = GRLeafUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		579180262EF4CCA2003E85B8 /* Exceptions for "GRLeaf" folder in "GRLeaf" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 57917FEC2EF45552003E85B8 /* GRLeaf */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		57917FEF2EF45552003E85B8 /* GRLeaf */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				579180262EF4CCA2003E85B8 /* Exceptions for "GRLeaf" folder in "GRLeaf" target */,
+			);
+			path = GRLeaf;
+			sourceTree = "<group>";
+		};
+		57917FFD2EF45554003E85B8 /* GRLeafTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = GRLeafTests;
+			sourceTree = "<group>";
+		};
+		579180072EF45555003E85B8 /* GRLeafUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = GRLeafUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		57917FEA2EF45552003E85B8 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				57D568492FF7C1A000C1577F /* NetworkKit in Frameworks */,
+				57D568482FF7C1A000C1577F /* NetworkKit in Frameworks */,
+				574F2C642F9C1A780095F44B /* UIComponentsKit in Frameworks */,
+				579C3F412F6EC669007D2C90 /* UIComponentsKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		57917FF72EF45554003E85B8 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		579180012EF45555003E85B8 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		57917FE42EF45552003E85B8 = {
+			isa = PBXGroup;
+			children = (
+				57557FC02F69F620000590B2 /* UIComponentsKit */,
+				57917FEF2EF45552003E85B8 /* GRLeaf */,
+				57917FFD2EF45554003E85B8 /* GRLeafTests */,
+				579180072EF45555003E85B8 /* GRLeafUITests */,
+				57917FEE2EF45552003E85B8 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		57917FEE2EF45552003E85B8 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				57917FED2EF45552003E85B8 /* GRLeaf.app */,
+				57917FFA2EF45554003E85B8 /* GRLeafTests.xctest */,
+				579180042EF45555003E85B8 /* GRLeafUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		57917FEC2EF45552003E85B8 /* GRLeaf */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5791800E2EF45555003E85B8 /* Build configuration list for PBXNativeTarget "GRLeaf" */;
+			buildPhases = (
+				57917FE92EF45552003E85B8 /* Sources */,
+				57917FEA2EF45552003E85B8 /* Frameworks */,
+				57917FEB2EF45552003E85B8 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				57917FEF2EF45552003E85B8 /* GRLeaf */,
+			);
+			name = GRLeaf;
+			packageProductDependencies = (
+				57C2632E2F2198F00026618F /* NetworkKit */,
+				578209C92F6444AA0092E2B9 /* UIComponentsKit */,
+				57557FB52F6604D1000590B2 /* UIComponentsKit */,
+				57557FB82F66050C000590B2 /* NetworkKit */,
+			);
+			productName = GrLeaf;
+			productReference = 57917FED2EF45552003E85B8 /* GRLeaf.app */;
+			productType = "com.apple.product-type.application";
+		};
+		57917FF92EF45554003E85B8 /* GRLeafTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 579180112EF45555003E85B8 /* Build configuration list for PBXNativeTarget "GRLeafTests" */;
+			buildPhases = (
+				57917FF62EF45554003E85B8 /* Sources */,
+				57917FF72EF45554003E85B8 /* Frameworks */,
+				57917FF82EF45554003E85B8 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				57917FFC2EF45554003E85B8 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				57917FFD2EF45554003E85B8 /* GRLeafTests */,
+			);
+			name = GRLeafTests;
+			packageProductDependencies = (
+			);
+			productName = GrLeafTests;
+			productReference = 57917FFA2EF45554003E85B8 /* GRLeafTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		579180032EF45555003E85B8 /* GRLeafUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 579180142EF45555003E85B8 /* Build configuration list for PBXNativeTarget "GRLeafUITests" */;
+			buildPhases = (
+				579180002EF45555003E85B8 /* Sources */,
+				579180012EF45555003E85B8 /* Frameworks */,
+				579180022EF45555003E85B8 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				579180062EF45555003E85B8 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				579180072EF45555003E85B8 /* GRLeafUITests */,
+			);
+			name = GRLeafUITests;
+			packageProductDependencies = (
+			);
+			productName = GrLeafUITests;
+			productReference = 579180042EF45555003E85B8 /* GRLeafUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		57917FE52EF45552003E85B8 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2620;
+				LastUpgradeCheck = 2640;
+				TargetAttributes = {
+					57917FEC2EF45552003E85B8 = {
+						CreatedOnToolsVersion = 26.2;
+					};
+					57917FF92EF45554003E85B8 = {
+						CreatedOnToolsVersion = 26.2;
+						TestTargetID = 57917FEC2EF45552003E85B8;
+					};
+					579180032EF45555003E85B8 = {
+						CreatedOnToolsVersion = 26.2;
+						TestTargetID = 57917FEC2EF45552003E85B8;
+					};
+				};
+			};
+			buildConfigurationList = 57917FE82EF45552003E85B8 /* Build configuration list for PBXProject "GRLeaf" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 57917FE42EF45552003E85B8;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				57557FB42F6604D1000590B2 /* XCLocalSwiftPackageReference "UIComponentsKit" */,
+				577F4E092FF6BCE90057DE55 /* XCLocalSwiftPackageReference "../../Documents/NetworkKit" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 57917FEE2EF45552003E85B8 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				57917FEC2EF45552003E85B8 /* GRLeaf */,
+				57917FF92EF45554003E85B8 /* GRLeafTests */,
+				579180032EF45555003E85B8 /* GRLeafUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		57917FEB2EF45552003E85B8 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		57917FF82EF45554003E85B8 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		579180022EF45555003E85B8 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		57917FE92EF45552003E85B8 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		57917FF62EF45554003E85B8 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		579180002EF45555003E85B8 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		57917FFC2EF45554003E85B8 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 57917FEC2EF45552003E85B8 /* GRLeaf */;
+			targetProxy = 57917FFB2EF45554003E85B8 /* PBXContainerItemProxy */;
+		};
+		579180062EF45555003E85B8 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 57917FEC2EF45552003E85B8 /* GRLeaf */;
+			targetProxy = 579180052EF45555003E85B8 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		5791800C2EF45555003E85B8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = G9Q79MB7M4;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		5791800D2EF45555003E85B8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = G9Q79MB7M4;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		5791800F2EF45555003E85B8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = "";
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = G9Q79MB7M4;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = GrLeaf/Info.plist;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.isconfig.GrLeaf;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		579180102EF45555003E85B8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = "";
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = G9Q79MB7M4;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = GrLeaf/Info.plist;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.isconfig.GrLeaf;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		579180122EF45555003E85B8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = G9Q79MB7M4;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.isconfig.GrLeafTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/GRLeaf.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/GRLeaf";
+			};
+			name = Debug;
+		};
+		579180132EF45555003E85B8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = G9Q79MB7M4;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.isconfig.GrLeafTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/GRLeaf.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/GRLeaf";
+			};
+			name = Release;
+		};
+		579180152EF45555003E85B8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = G9Q79MB7M4;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.isconfig.GrLeafUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = GrLeaf;
+			};
+			name = Debug;
+		};
+		579180162EF45555003E85B8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = G9Q79MB7M4;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.isconfig.GrLeafUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = GrLeaf;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		57917FE82EF45552003E85B8 /* Build configuration list for PBXProject "GRLeaf" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5791800C2EF45555003E85B8 /* Debug */,
+				5791800D2EF45555003E85B8 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		5791800E2EF45555003E85B8 /* Build configuration list for PBXNativeTarget "GRLeaf" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5791800F2EF45555003E85B8 /* Debug */,
+				579180102EF45555003E85B8 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		579180112EF45555003E85B8 /* Build configuration list for PBXNativeTarget "GRLeafTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				579180122EF45555003E85B8 /* Debug */,
+				579180132EF45555003E85B8 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		579180142EF45555003E85B8 /* Build configuration list for PBXNativeTarget "GRLeafUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				579180152EF45555003E85B8 /* Debug */,
+				579180162EF45555003E85B8 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		57557FB42F6604D1000590B2 /* XCLocalSwiftPackageReference "UIComponentsKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = UIComponentsKit;
+		};
+		577F4E092FF6BCE90057DE55 /* XCLocalSwiftPackageReference "../../Documents/NetworkKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../../Documents/NetworkKit;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		57557FB52F6604D1000590B2 /* UIComponentsKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = UIComponentsKit;
+		};
+		57557FB82F66050C000590B2 /* NetworkKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = NetworkKit;
+		};
+		578209C92F6444AA0092E2B9 /* UIComponentsKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = UIComponentsKit;
+		};
+		57C2632E2F2198F00026618F /* NetworkKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = NetworkKit;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 57917FE52EF45552003E85B8 /* Project object */;
+}

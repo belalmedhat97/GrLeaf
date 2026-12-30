@@ -1,3 +1,10 @@
+//
+//  FeedPlantPerDayTemplate.swift
+//  UIComponentsKit
+//
+//  Created by belal medhat.
+//
+
 import SwiftUI
 
 struct FeedPlantPerDayTemplate: View {

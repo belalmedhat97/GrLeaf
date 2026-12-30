@@ -1,3 +1,10 @@
+//
+//  FeedsPage.swift
+//  UIComponentsKit
+//
+//  Created by belal medhat.
+//
+
 import SwiftUI
 
 struct FeedsPage: View {

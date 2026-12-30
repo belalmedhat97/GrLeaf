@@ -1,0 +1,338 @@
+{
+  "color": {
+    "$type": "color",
+    "palette": {
+      "grayDarkToast": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.058823529411764705,
+            0.058823529411764705,
+            0.058823529411764705
+          ],
+          "alpha": 1.0
+        }
+      },
+      "greenExtraLight": {
+        "$value": {
+          "colorSpace": "display-p3",
+          "components": [
+            0.9098039215686274,
+            0.9450980392156862,
+            0.9254901960784314
+          ],
+          "alpha": 1.0
+        }
+      },
+      "greenSubtitleDark": {
+        "$value": {
+          "colorSpace": "display-p3",
+          "components": [
+            0.08235294117647059,
+            0.5019607843137255,
+            0.3764705882352941
+          ],
+          "alpha": 1.0
+        }
+      },
+      "grayFontDark": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4196078431372549,
+            0.44313725490196076,
+            0.5019607843137255
+          ],
+          "alpha": 1.0
+        }
+      },
+      "grayLight": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8941176470588236,
+            0.9058823529411765,
+            0.9215686274509803
+          ],
+          "alpha": 1.0
+        }
+      },
+      "greenDark": {
+        "$value": {
+          "colorSpace": "display-p3",
+          "components": [
+            0.09803921568627451,
+            0.5294117647058824,
+            0.39215686274509803
+          ],
+          "alpha": 1.0
+        }
+      },
+      "greenFontDark": {
+        "$value": {
+          "colorSpace": "display-p3",
+          "components": [
+            0.023529411764705882,
+            0.20392156862745098,
+            0.14901960784313725
+          ],
+          "alpha": 1.0
+        }
+      },
+      "greenFontDarkField": {
+        "$value": {
+          "colorSpace": "display-p3",
+          "components": [
+            0.0196078431372549,
+            0.17254901960784313,
+            0.13333333333333333
+          ],
+          "alpha": 1.0
+        }
+      },
+      "greenLight": {
+        "$value": {
+          "colorSpace": "display-p3",
+          "components": [
+            0.8196078431372549,
+            0.9490196078431372,
+            0.8901960784313725
+          ],
+          "alpha": 1.0
+        }
+      },
+      "greenMist": {
+        "$value": {
+          "colorSpace": "display-p3",
+          "components": [
+            0.9411764705882353,
+            0.9921568627450981,
+            0.9529411764705882
+          ],
+          "alpha": 1.0
+        }
+      },
+      "pinkLight": {
+        "$value": {
+          "colorSpace": "display-p3",
+          "components": [
+            0.9137254901960784,
+            0.8666666666666667,
+            0.8745098039215686
+          ],
+          "alpha": 1.0
+        }
+      }
+    },
+    "texts": {
+      "primary": {
+        "$value": "{color.palette.greenFontDark}"
+      },
+      "secondary": {
+        "$value": "{color.palette.grayFontDark}"
+      },
+      "subtitle": {
+        "$value": "{color.palette.greenSubtitleDark}"
+      },
+      "inputFields": {
+        "primary": {
+          "$value": "{color.palette.greenFontDarkField}"
+        }
+      }
+    },
+    "backgrounds": {
+      "lightGreen": {
+        "$value": "{color.palette.greenLight}"
+      },
+      "lightPink": {
+        "$value": "{color.palette.pinkLight}"
+      },
+      "darkGreen": {
+        "$value": "{color.palette.greenDark}"
+      },
+      "extraLightGreen": {
+        "$value": "{color.palette.greenExtraLight}"
+      },
+      "darkGray": {
+        "$value": "{color.palette.grayDarkToast}"
+      }
+    },
+    "borders": {
+      "lightGray": {
+        "$value": "{color.palette.grayLight}"
+      }
+    },
+    "light": {
+      "accent": {
+        "$value": "{color.texts.primary}"
+      },
+      "secondaryText": {
+        "$value": "{color.texts.secondary}"
+      }
+    },
+    "dark": {
+      "accent": {
+        "$value": "{color.backgrounds.lightGreen}"
+      },
+      "secondaryText": {
+        "$value": "{color.borders.lightGray}"
+      }
+    },
+    "outline": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.4196078431372549,
+          0.44313725490196076,
+          0.5019607843137255
+        ],
+        "alpha": 0.85
+      }
+    }
+  },
+  "layout": {
+    "$type": "dimension",
+    "scale": {
+      "two": {
+        "$value": {
+          "value": 2,
+          "unit": "px"
+        }
+      },
+      "four": {
+        "$value": {
+          "value": 4,
+          "unit": "px"
+        }
+      },
+      "eight": {
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        }
+      },
+      "twelve": {
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        }
+      },
+      "sixteen": {
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        }
+      },
+      "twenty": {
+        "$value": {
+          "value": 20,
+          "unit": "px"
+        }
+      },
+      "twentyFour": {
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        }
+      },
+      "thirtyTwo": {
+        "$value": {
+          "value": 32,
+          "unit": "px"
+        }
+      },
+      "fortyEight": {
+        "$value": {
+          "value": 48,
+          "unit": "px"
+        }
+      },
+      "sixtyFour": {
+        "$value": {
+          "value": 64,
+          "unit": "px"
+        }
+      },
+      "eighty": {
+        "$value": {
+          "value": 80,
+          "unit": "px"
+        }
+      },
+      "hundred": {
+        "$value": {
+          "value": 100,
+          "unit": "px"
+        }
+      }
+    },
+    "components": {
+      "appAvatarSize": {
+        "$value": "{layout.scale.eighty}"
+      },
+      "appAvatarCornerRadius": {
+        "$value": "{layout.scale.twentyFour}"
+      },
+      "normalButtonHeight": {
+        "$value": {
+          "value": 60,
+          "unit": "px"
+        }
+      },
+      "normalButtonFontSize": {
+        "$value": "{layout.scale.sixteen}"
+      },
+      "buttonCornerRadius": {
+        "$value": "{layout.scale.sixteen}"
+      },
+      "avatarThumb": {
+        "$value": "{layout.scale.thirtyTwo}"
+      },
+      "avatarProfile": {
+        "$value": "{layout.scale.sixtyFour}"
+      },
+      "basicTextFieldHeaderFontSize": {
+        "$value": "{layout.scale.twelve}"
+      },
+      "basicTextFieldInputFontSize": {
+        "$value": {
+          "value": 14,
+          "unit": "px"
+        }
+      },
+      "basicSegmentItemFontSize": {
+        "$value": {
+          "value": 14,
+          "unit": "px"
+        }
+      }
+    }
+  },
+  "font": {
+    "family": {
+      "$type": "fontFamily",
+      "$value": "Inter"
+    },
+    "weight": {
+      "$type": "fontWeight",
+      "Regular": {
+        "$value": 400
+      },
+      "Medium": {
+        "$value": 500
+      },
+      "SemiBold": {
+        "$value": 600
+      },
+      "Bold": {
+        "$value": 700
+      },
+      "ExtraBold": {
+        "$value": 800
+      },
+      "Black": {
+        "$value": 900
+      }
+    }
+  }
+}

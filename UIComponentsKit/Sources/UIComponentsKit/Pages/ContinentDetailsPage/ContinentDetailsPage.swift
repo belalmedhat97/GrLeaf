@@ -1,3 +1,10 @@
+//
+//  ContinentDetailsPage.swift
+//  UIComponentsKit
+//
+//  Created by belal medhat.
+//
+
 import SwiftUI
 
 struct ContinentDetailsPage: View {

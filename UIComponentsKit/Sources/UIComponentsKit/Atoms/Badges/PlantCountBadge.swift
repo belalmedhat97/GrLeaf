@@ -1,3 +1,10 @@
+//
+//  PlantCountBadge.swift
+//  UIComponentsKit
+//
+//  Created by belal medhat.
+//
+
 import SwiftUI
 
 struct PlantCountBadge: View {

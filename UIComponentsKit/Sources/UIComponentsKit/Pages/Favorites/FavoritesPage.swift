@@ -1,3 +1,10 @@
+//
+//  FavoritesPage.swift
+//  UIComponentsKit
+//
+//  Created by belal medhat.
+//
+
 import SwiftUI
 
 struct FavoritesPage: View {

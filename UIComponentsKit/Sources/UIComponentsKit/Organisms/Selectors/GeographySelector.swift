@@ -1,3 +1,10 @@
+//
+//  GeographySelector.swift
+//  UIComponentsKit
+//
+//  Created by belal medhat.
+//
+
 import SwiftUI
 
 struct ContinentPillSelector: View {

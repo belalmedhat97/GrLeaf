@@ -1,3 +1,10 @@
+//
+//  LoadingModifiers.swift
+//  UIComponentsKit
+//
+//  Created by belal medhat.
+//
+
 import SwiftUI
 
 struct LoaderModifier: ViewModifier {

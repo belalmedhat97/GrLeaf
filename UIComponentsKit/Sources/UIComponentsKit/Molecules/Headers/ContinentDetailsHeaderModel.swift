@@ -1,3 +1,10 @@
+//
+//  ContinentDetailsHeaderModel.swift
+//  UIComponentsKit
+//
+//  Created by belal medhat.
+//
+
 public struct ContinentDetailsHeaderModel {
     let continent: Continent
     let eyebrow: String

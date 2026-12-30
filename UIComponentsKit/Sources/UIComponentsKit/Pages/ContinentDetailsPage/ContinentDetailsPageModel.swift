@@ -1,3 +1,10 @@
+//
+//  ContinentDetailsPageModel.swift
+//  UIComponentsKit
+//
+//  Created by belal medhat.
+//
+
 import Foundation
 
 @MainActor

@@ -1,3 +1,10 @@
+//
+//  Skeleton.swift
+//  UIComponentsKit
+//
+//  Created by belal medhat.
+//
+
 import SwiftUI
 
 enum SkeletonType {

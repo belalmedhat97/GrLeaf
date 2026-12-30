@@ -1,3 +1,10 @@
+//
+//  FeedsPageModel.swift
+//  UIComponentsKit
+//
+//  Created by belal medhat.
+//
+
 import Foundation
 
 @Observable

@@ -1,3 +1,10 @@
+//
+//  FavoritesPageModel.swift
+//  UIComponentsKit
+//
+//  Created by belal medhat.
+//
+
 import Foundation
 import SwiftUI
 

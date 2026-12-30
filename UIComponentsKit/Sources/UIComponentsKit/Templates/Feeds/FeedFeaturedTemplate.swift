@@ -1,3 +1,10 @@
+//
+//  FeedFeaturedTemplate.swift
+//  UIComponentsKit
+//
+//  Created by belal medhat.
+//
+
 import SwiftUI
 
 struct FeedFeaturedTemplate: View {

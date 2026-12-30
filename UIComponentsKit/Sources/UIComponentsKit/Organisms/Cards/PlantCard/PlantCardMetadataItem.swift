@@ -1,3 +1,10 @@
+//
+//  PlantCardMetadataItem.swift
+//  UIComponentsKit
+//
+//  Created by belal medhat.
+//
+
 import SwiftUI
 
 struct PlantCardMetadataItem: View {
