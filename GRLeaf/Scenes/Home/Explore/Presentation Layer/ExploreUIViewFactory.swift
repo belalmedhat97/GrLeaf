@@ -22,22 +22,10 @@ struct ExploreUIViewFactory {
             PlantDetailsView(
                 .init(PlantDetailsDependenciesImpl(appContainer: appContainer, id: id))
             )
-        case .familyDetails(let info):
-            FamilyDetailsView(
-                .init(
-                    FamilyDependenciesImpl(
-                        info: info,
-                        appContainer: appContainer,
-                        openPlant: {
-                            appContainer.tabRouter.pushExplore(.plantDetails(String($0)))
-                        }
-                    )
-                )
-            )
-        case .genusDetails(let genus):
-            SeeAllView(
-                .init(exploreSeeAllDependencies(type: .plantsByGenus(genus)))
-            )
+        case .classifiedPlants(let selection):
+            ClassifiedPlantsView(selection: selection, appContainer: appContainer) { id in
+                appContainer.tabRouter.pushExplore(.plantDetails(String(id)))
+            }
         case .continentDetails(let continent):
             ContinentDetailsView(
                 .init(
@@ -48,39 +36,20 @@ struct ExploreUIViewFactory {
                 )
             )
         case .seeAll(let type):
-            SeeAllView(
-                .init(exploreSeeAllDependencies(type: type))
-            )
+            seeAllFactory(type: type).makeScreen()
         }
     }
 
-    private func exploreSeeAllDependencies(type: SeeAllPageType) -> SeeAllViewDependenciesImpl {
-        SeeAllViewDependenciesImpl(
+    private func seeAllFactory(type: SeeAllPageType) -> SeeAllViewFactory {
+        SeeAllViewFactory(
             type: type,
             appContainer: appContainer,
             navigation: .init(
                 openPlant: {
                     appContainer.tabRouter.pushExplore(.plantDetails(String($0)))
                 },
-                openFamily: { family in
-                    appContainer.tabRouter.pushExplore(
-                        .familyDetails(
-                            .init(
-                                id: String(family.id),
-                                name: family.name,
-                                slug: family.slug,
-                                division: family.division
-                            )
-                        )
-                    )
-                },
-                openGenus: { genus in
-                    appContainer.tabRouter.pushExplore(
-                        .genusDetails(
-                            genus.slug.isEmpty ? genus.genusName : genus.slug
-                        )
-                    )
-                },
+                openFamily: { appContainer.tabRouter.pushExplore(.classifiedPlants(.family($0))) },
+                openGenus: { appContainer.tabRouter.pushExplore(.classifiedPlants(.genus($0))) },
                 openContinent: {
                     appContainer.tabRouter.pushExplore(.continentDetails($0))
                 }

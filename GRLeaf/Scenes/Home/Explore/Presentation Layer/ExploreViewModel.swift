@@ -44,16 +44,9 @@ final class ExploreViewModel {
         case .plant(let plant):
             router.pushExplore(.plantDetails(String(plant.id)))
         case .genus(let genus):
-            let identifier = genus.slug.isEmpty ? genus.genusName : genus.slug
-            router.pushExplore(.genusDetails(identifier))
+            router.pushExplore(.classifiedPlants(.genus(genus)))
         case .family(let family):
-            let info = FamilyInfoScreenModel(
-                id: String(family.id),
-                name: family.name,
-                slug: family.slug,
-                division: family.division
-            )
-            router.pushExplore(.familyDetails(info))
+            router.pushExplore(.classifiedPlants(.family(family)))
         case .continent(let continent):
             router.pushExplore(.continentDetails(continent))
         }
@@ -63,7 +56,7 @@ final class ExploreViewModel {
         let type: SeeAllPageType
         switch section {
         case .plants:
-            type = .plant
+            type = .plants
         case .genera:
             type = .genus
         case .families:

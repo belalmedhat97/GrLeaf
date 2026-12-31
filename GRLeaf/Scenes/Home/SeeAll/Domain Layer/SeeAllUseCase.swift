@@ -8,6 +8,7 @@
 import Foundation
 
 protocol SeeAllUseCase {
+    func getPlantsByGenus(genus: String, query: SearchQuery) async throws -> PlantsFeedEntity
     func getPlants(query: SearchQuery) async throws -> PlantsFeedEntity
     func getFamilies(query: SearchQuery) async throws -> PlantsFamilyEntity
     func getGenuses(query: SearchQuery) async throws -> GenusEntity
@@ -22,6 +23,10 @@ struct SeeAllUseCaseImpl: SeeAllUseCase {
 
     init(repository: SeeAllRepository) {
         self.repository = repository
+    }
+
+    func getPlantsByGenus(genus: String, query: SearchQuery) async throws -> PlantsFeedEntity {
+        try await repository.getPlantsByGenus(genus: genus, query: query)
     }
 
     func getPlants(query: SearchQuery) async throws -> PlantsFeedEntity {

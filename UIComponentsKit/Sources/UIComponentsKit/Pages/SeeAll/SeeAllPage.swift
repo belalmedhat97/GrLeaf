@@ -19,7 +19,87 @@ struct SeeAllPage<Item: Hashable, Content: View>: View {
     var body: some View {
         VStack(spacing: 16) {
             Molecules.Headers.seeAll(model.header)
-            SearchBar(model.searchField)
+            if model.showsSearch && model.showsFilters {
+                SearchBar(model.searchField)
+            } else if model.showsSearch {
+                SearchField(model.searchField)
+            } else if model.showsFilters {
+                HStack {
+                    Spacer()
+                    FilterButton(action: model.searchField.onFilterTap, isActiveFilter: model.searchField.isActiveFilter)
+                }
+            }
+            CollectionListContent(model: model, cell: cell)
+        }
+        .padding(.horizontal, 16)
+        .toolbar {
+            if let plantsCounter = model.header.plantsCounter {
+                ToolbarItem(placement: .topBarTrailing) {
+                    PlantsCounter(plantsCounter)
+                }
+            }
+        }
+    }
+}
+
+public struct ClassifiedPlantsPage<Cell: View>: View {
+    private let title: String
+    private let subtitle: String
+    private let taxonomyHeader: FamilyHeaderModel?
+    private let model: SeeAllPageModel<PlantCardModel>
+    private let cell: (PlantCardModel) -> Cell
+
+    public init(title: String, subtitle: String, taxonomyHeader: FamilyHeaderModel? = nil,
+                model: SeeAllPageModel<PlantCardModel>,
+                @ViewBuilder cell: @escaping (PlantCardModel) -> Cell) {
+        self.title = title
+        self.subtitle = subtitle
+        self.taxonomyHeader = taxonomyHeader
+        self.model = model
+        self.cell = cell
+    }
+
+    public var body: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            if let taxonomyHeader {
+                FamilyHeader(taxonomyHeader)
+                    .padding(.horizontal, -16)
+            } else {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(title)
+                        .font(.largeTitle.bold())
+                        .foregroundStyle(Tokens.Colors.Texts.primary)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Text(subtitle)
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                }
+            }
+            HStack {
+                Text("Plants").font(.headline)
+                Spacer()
+                FilterButton(action: model.searchField.onFilterTap, isActiveFilter: model.searchField.isActiveFilter)
+                    .accessibilityLabel("Filter plants")
+            }
+            CollectionListContent(model: model, cell: cell)
+        }
+        .padding(.horizontal, 16)
+        .toolbar {
+            if let plantsCounter = model.header.plantsCounter {
+                ToolbarItem(placement: .topBarTrailing) {
+                    PlantsCounter(plantsCounter)
+                }
+            }
+        }
+    }
+}
+
+private struct CollectionListContent<Item: Hashable, Cell: View>: View {
+    let model: SeeAllPageModel<Item>
+    let cell: (Item) -> Cell
+
+    var body: some View {
+        Group {
             Divider().padding(.horizontal, -16)
             Group {
                 switch model.listState {
@@ -36,19 +116,13 @@ struct SeeAllPage<Item: Hashable, Content: View>: View {
                     )
                 case .empty(let model):
                     ViewStateCard(model)
-                case .failed:
-                    EmptyView()
+                case .failed(let model):
+                    ViewStateCard(model)
                 }
                 Spacer()
             }
-        }.padding(.horizontal, 16)
-        .toolbar {
-            if let plantsCounter = model.header.plantsCounter {
-                ToolbarItem(placement: .topBarTrailing) {
-                    PlantsCounter(plantsCounter)
-                }
-            }
         }
+
     }
 }
 

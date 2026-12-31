@@ -8,7 +8,7 @@
 import Foundation
 import UIComponentsKit
 enum FeedsRoutes: Hashable {
-    case familyDetails(FamilyInfoScreenModel)
+    case classifiedPlants(PlantClassification)
     case plantDetails(String)
     case seeAll(SeeAllPageType)
     case search

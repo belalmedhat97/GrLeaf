@@ -100,7 +100,7 @@ final class SearchViewModel {
     }
     
     func openFilter() {
-        self.dependencies.router.presentSheet(.filter(searchQuery.filterParams ?? [:], .plant)) { result in
+        self.dependencies.router.presentSheet(.filter(searchQuery.filterParams ?? [:], .plants)) { result in
             switch result {
             case .success(let selectedFilters):
                 guard let newFilters = selectedFilters as? [String:String] else { return }

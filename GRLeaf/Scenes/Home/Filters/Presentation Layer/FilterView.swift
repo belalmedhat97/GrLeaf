@@ -20,7 +20,7 @@ struct FilterView: View {
 }
 
 #Preview {
-    FilterView(.init(screenType: .plant,
+    FilterView(.init(screenType: .plants,
                      selectedFilters: [:],
                      router: MainTabViewRouter()))
 }

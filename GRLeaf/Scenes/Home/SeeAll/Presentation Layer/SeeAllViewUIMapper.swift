@@ -13,31 +13,27 @@ struct SeeAllViewUIMapper {
     init(type: SeeAllPageType) {
         self.type = type
     }
-    func getHeader(_ elementsCount: Int) -> SeeAllHeaderModel {
-        let title: BasicLabelModel = .init(text: type.title,
+    func getHeader(_ elementsCount: Int?) -> SeeAllHeaderModel {
+        let title: BasicLabelModel = .init(text: type.configuration.title,
                                            style: .headline2)
         return SeeAllHeaderModel(
             title: title,
             plantsCounter: type.showsPlantCount
                 ? .init(
-                    count: elementsCount,
-                    isLoading: elementsCount == 0,
-                    accessibilityLabel: "\(elementsCount) plants"
+                    count: elementsCount ?? 0,
+                    isLoading: elementsCount == nil,
+                    accessibilityLabel: String(localized: "\(elementsCount ?? 0) plants")
                 )
                 : nil
         )
     }
     
     
-    func getList<type: Hashable>(from results: [type]) -> SeeAllListModel<type> {
-        let list: SeeAllListModel<type> = .init(items: results,
-                                                rows: [GridItem(.flexible())],
-                                                spacing: Tokens.Layout.size(.sixteen))
-        let seeAll: SeeAllListModel<type> = list
-        return seeAll
+    func getList<Item: Hashable>(from results: [Item]) -> SeeAllListModel<Item> {
+        .init(items: results, rows: [GridItem(.flexible())], spacing: Tokens.Layout.size(.sixteen))
     }
-    
-    func mapPlantsToCard(_ result: [PlantEntity]) -> [PlantCardModel] {
+
+    static func mapPlantsToCard(_ result: [PlantEntity]) -> [PlantCardModel] {
         let plantCards: [PlantCardModel] = result.map { plant in
             let url = URL(string: plant.imageUrl)
             let title = plant.commonName
@@ -62,7 +58,7 @@ struct SeeAllViewUIMapper {
 private extension SeeAllPageType {
     var showsPlantCount: Bool {
         switch self {
-        case .plant, .plantsByGenus, .plantsByContinent, .plantsByDistribution:
+        case .plants:
             true
         case .family, .genus, .continent:
             false
