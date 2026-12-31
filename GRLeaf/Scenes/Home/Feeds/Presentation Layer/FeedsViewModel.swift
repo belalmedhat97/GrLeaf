@@ -239,8 +239,7 @@ final class FeedsViewModel {
                   let family = section.items.first(where: { $0.id == id }) else {
                 return
             }
-            let info = FamilyInfoScreenModel.init(id: String(family.id), name: family.name, slug: family.slug, division: family.division)
-            router.push(.familyDetails(info))
+            router.push(.classifiedPlants(.family(family)))
 
         }
     }
@@ -248,7 +247,7 @@ final class FeedsViewModel {
     func openSeeAll(for type: feedType) {
         switch type {
         case .plant:
-            router.push(.search)
+            router.push(.seeAll(.plants))
         case .family:
             router.push(.seeAll(.family))
         }

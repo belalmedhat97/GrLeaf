@@ -18,20 +18,12 @@ struct FeedsUIViewFactory {
         switch screen {
         case .plantDetails(let id):
             PlantDetailsView(.init(PlantDetailsDependenciesImpl(appContainer: appContainer, id: id)))
-        case .familyDetails(let info):
-            FamilyDetailsView(
-                .init(
-                    FamilyDependenciesImpl(
-                        info: info,
-                        appContainer: appContainer,
-                        openPlant: {
-                            appContainer.tabRouter.push(.plantDetails(String($0)))
-                        }
-                    )
-                )
-            )
+        case .classifiedPlants(let selection):
+            ClassifiedPlantsView(selection: selection, appContainer: appContainer) { id in
+                appContainer.tabRouter.push(.plantDetails(String(id)))
+            }
         case .seeAll(let type):
-            SeeAllView(.init(SeeAllViewDependenciesImpl(type:  type, appContainer: appContainer)))
+            SeeAllViewFactory(type: type, appContainer: appContainer).makeScreen()
         case .search:
             SearchView(.init(SearchViewDependenciesImpl(appContainer: appContainer)))
         }

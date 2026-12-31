@@ -1,308 +1,114 @@
-//
-//  SeeAllViewModel.swift
-//  GrLeaf
-//
-//  Created by belal medhat on 03/08/2026.
-//
-
 import Foundation
+import Observation
 import UIComponentsKit
-import SwiftUI
-enum SeeAllContent {
-    case plants(SeeAllPageModel<PlantCardModel>)
-    case families(SeeAllPageModel<FamilyCardModel>)
-    case genera(SeeAllPageModel<GenusCardModel>)
-    case continents(SeeAllPageModel<Continent>)
-}
+
 @Observable
 @MainActor
-final class SeeAllViewModel {
-    private let dependencies: SeeAllViewDependencies
-    var content: SeeAllContent
-    private var searchField: SearchInputFieldModel
-    private let debouncer = Debouncer(duration: .milliseconds(500))
-    var router: MainTabViewRouter
-    private var plantsCards: [PlantCardModel] = []
-    var familyCards: [FamilyCardModel] = []
-    private var genusCards: [GenusCardModel] = []
-    var canLoadMore = true
-    var searchText: String = ""
-    var searchQuery: SearchQuery = .init()
-    var seeAllInformation: SeeAllPageModel<PlantCardModel>
-    init(_ dependencies: SeeAllViewDependencies) {
-        self.dependencies = dependencies
-        self.searchField = dependencies.searchField
-        self.content = dependencies.content
-        self.router = dependencies.router
-        let info: SeeAllPageModel<PlantCardModel> = .init(header: dependencies.uiMapper.getHeader(0),
-                                                             searchField: dependencies.searchField,
-                                                             listState: .loading)
-        seeAllInformation = info
-        self.searchField.onTextChanged = { [weak self] newText in
-            self?.debouncer.run { [weak self] in
-                await self?.performSearch(newText)
-            }
-        }
-        self.searchField.onFilterTap = { [weak self] in
-            guard let self = self else { return }
-            self.openFilter()
-        }
+final class SeeAllViewModel<Item: Hashable> {
+    typealias PresentFilters = ([String: String], @escaping ([String: String]) -> Void) -> Void
 
-        Task {
-            await loadInformation()
-        }
-        
-    }
-    
-    func loadInformation() async {
-        if canLoadMore {
-            switch dependencies.type {
-            case .plant:
-                await getPlants(by: searchQuery)
-            case .family:
-                await getFamilies(by: searchQuery)
-            case .genus:
-                await getGenera(by: searchQuery)
-            case .continent:
-                loadContinents()
-            case .plantsByGenus(let genus):
-                var query = searchQuery
-                var filters = query.filterParams ?? [:]
-                filters["genus"] = genus
-                query.filterParams = filters
-                await getPlants(by: query)
-            case .plantsByContinent(let continent):
-                await getPlants(in: continent, by: searchQuery)
-            case .plantsByDistribution(_, let codes):
-                await getPlants(in: codes, by: searchQuery)
-            }
+    let page: SeeAllPageModel<Item>
+    private let source: any SeeAllDataSource<Item>
+    private let mapper: SeeAllViewUIMapper
+    private let field: SearchInputFieldModel
+    private var query = SearchQuery()
+    private var debounce = false
+    private var hasNextPage = false
+    private(set) var requestID = 0
+    private(set) var isLoading = true
+    private(set) var paginationFailed = false
+
+    init(source: any SeeAllDataSource<Item>, type: SeeAllPageType, presentFilters: @escaping PresentFilters) {
+        self.source = source
+        let config = type.configuration
+        mapper = SeeAllViewUIMapper(type: type)
+        field = SearchInputFieldModel(placeholder: config.searchPlaceholder ?? "", text: "", style: .primary)
+        page = SeeAllPageModel(header: mapper.getHeader(nil), searchField: field, listState: .loading,
+                               showsSearch: config.searchPlaceholder != nil, showsFilters: config.supportsFilters)
+        field.onTextChanged = { [weak self] in self?.search($0) }
+        field.onFilterTap = { [weak self] in
+            guard let self else { return }
+            presentFilters(self.query.filterParams ?? [:]) { [weak self] in self?.applyFilters($0) }
         }
     }
-    
-    private func getPlants(by query: SearchQuery) async {
+
+    private var items: [Item] {
+        if case .loaded(let list) = page.listState { return list.items }
+        return []
+    }
+
+    func search(_ text: String) {
+        let term = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        let search = term.isEmpty ? nil : term
+        guard query.search != search else { return }
+        query.search = search
+        reload(debounced: true)
+    }
+
+    func applyFilters(_ filters: [String: String]) {
+        query.filterParams = filters
+        field.isActiveFilter = !filters.isEmpty
+        reload(debounced: false)
+    }
+
+    private func reload(debounced: Bool) {
+        query.page = 1
+        debounce = debounced
+        hasNextPage = false
+        page.header = mapper.getHeader(nil)
+        page.listState = .loading
+        schedule()
+    }
+
+    func loadMore(after item: Item) {
+        guard !isLoading, !paginationFailed, hasNextPage, items.last == item else { return }
+        query.page += 1
+        schedule()
+    }
+
+    func retry() {
+        guard !isLoading else { return }
+        if query.page == 1 { page.listState = .loading }
+        schedule()
+    }
+
+    private func schedule() {
+        paginationFailed = false
+        isLoading = true
+        requestID += 1
+    }
+
+    func load() async {
+        guard isLoading else { return }
+        let id = requestID
         do {
-            let result = try await dependencies.seeAllUseCase.getPlants(query: query)
-            guard !result.plants.isEmpty else {
-                let icon = StateImageModel(systemName: "leaf",
-                                           size: 80,
-                                           background: Tokens.Colors.Backgrounds.lightGreen,
-                                           foreground: Tokens.Colors.Texts.subtitle)
-                let model = ViewStateModel(title: "No Plants Found",
-                                           body: "We couldn't find any plants matching your search. Try adjusting your filters or explore our full collection.",
-                                           icon: icon)
-                
-                let info: SeeAllPageModel<PlantCardModel> = .init(header: self.dependencies.uiMapper.getHeader(result.total),
-                                                                     searchField: searchField,
-                                                                     listState: .empty(model))
-                seeAllInformation.listState = .empty(model)
-
-                self.content = .plants(info)
-                return }
-            
-            canLoadMore = result.pagination.current == result.pagination.last ? false : true
-            let plants = self.dependencies.uiMapper.mapPlantsToCard(result.plants)
-            plantsCards.append(contentsOf: plants)
-//            let info: SeeAllPageModel<PlantCardModel> = .init(header: self.dependencies.uiMapper.getHeader(result.total),
-//                                                                 searchField: searchField,
-//                                                                 listState: .loaded(self.dependencies.uiMapper.getList(from: plantsCards)))
-            seeAllInformation.header.plantsCounter = self.dependencies.uiMapper.getHeader(result.total).plantsCounter
-            seeAllInformation.listState = .loaded(self.dependencies.uiMapper.getList(from: plantsCards))
-//            self.content = .plants(info)
-        } catch {
-            print(error)
-        }
-    }
-    
-    private func getFamilies(by query: SearchQuery) async {
-        do {
-            let result = try await dependencies.seeAllUseCase.getFamilies(query: query)
-            canLoadMore = result.pagination.current == result.pagination.last ? false : true
-            let families = result.data.map({ FamilyCardModel(id: $0.id, name: $0.name, commonName: $0.commonName, slug: $0.slug, division: $0.divisionOrder?.name)})
-            familyCards.append(contentsOf: families)
-            let info: SeeAllPageModel<FamilyCardModel> = .init(header: self.dependencies.uiMapper.getHeader(result.total),
-                                                               searchField: searchField,
-                                                               listState: .loaded(self.dependencies.uiMapper.getList(from: familyCards)))
-            self.content = .families(info)
-        } catch {
-            print(error)
-        }
-    }
-
-    private func getGenera(by query: SearchQuery) async {
-        do {
-            let result = try await dependencies.seeAllUseCase.getGenuses(query: query)
-            canLoadMore = result.links.current != result.links.last
-            let genera = result.data.map {
-                GenusCardModel(
-                    id: $0.id,
-                    genusName: $0.name,
-                    familyName: $0.family?.name ?? "",
-                    slug: $0.slug
-                )
+            if debounce { try await Task.sleep(for: .milliseconds(500)) }
+            guard id == requestID, !Task.isCancelled else { return }
+            debounce = false
+            let result = try await source.fetch(query: query)
+            guard id == requestID, !Task.isCancelled else { return }
+            let combined = items + result.items
+            hasNextPage = result.hasNextPage && !result.items.isEmpty
+            page.header = mapper.getHeader(result.total)
+            if result.total == nil { page.header.plantsCounter = nil }
+            if combined.isEmpty {
+                page.listState = .empty(.init(title: String(localized: "No Results"),
+                                               body: String(localized: "Try a different search or change your filters."),
+                                               icon: .empty))
+            } else {
+                page.listState = .loaded(mapper.getList(from: combined))
             }
-            genusCards.append(contentsOf: genera)
-            content = .genera(
-                .init(
-                    header: dependencies.uiMapper.getHeader(result.total),
-                    searchField: searchField,
-                    listState: .loaded(dependencies.uiMapper.getList(from: genusCards))
-                )
-            )
         } catch {
-            print(error)
-        }
-    }
-
-    private func loadContinents() {
-        let continents = Continent.allCases
-        canLoadMore = false
-        content = .continents(
-            .init(
-                header: dependencies.uiMapper.getHeader(continents.count),
-                searchField: searchField,
-                listState: .loaded(dependencies.uiMapper.getList(from: continents))
-            )
-        )
-    }
-
-    private func getPlants(in continent: Continent, by query: SearchQuery) async {
-        await getPlants(in: continent.tdwgLevel1Codes.sorted(), by: query)
-    }
-
-    private func getPlants(in distributionCodes: [String], by query: SearchQuery) async {
-        do {
-            var results: [PlantEntity] = []
-            var total = 0
-            var hasMorePages = false
-
-            for code in distributionCodes {
-                let result = try await dependencies.seeAllUseCase.getPlantsByDistribution(
-                    zone: code,
-                    query: query
-                )
-                results.append(contentsOf: result.plants)
-                total += result.total
-                hasMorePages = hasMorePages || result.pagination.current != result.pagination.last
+            guard id == requestID, !Task.isCancelled else { return }
+            if items.isEmpty {
+                page.header.plantsCounter = nil
+                page.listState = .failed(.init(title: String(localized: "Couldn’t Load Results"),
+                                                body: String(localized: "Please try again."),
+                                                icon: .server))
+            } else {
+                paginationFailed = true
             }
-
-            canLoadMore = hasMorePages
-            let uniquePlants = Dictionary(grouping: results, by: \.id)
-                .compactMap(\.value.first)
-            plantsCards.append(contentsOf: dependencies.uiMapper.mapPlantsToCard(uniquePlants))
-            seeAllInformation.header.plantsCounter = dependencies.uiMapper.getHeader(total).plantsCounter
-            seeAllInformation.listState = .loaded(dependencies.uiMapper.getList(from: plantsCards))
-            content = .plants(seeAllInformation)
-        } catch {
-            print(error)
         }
-    }
-    
-    
-    
-    private func performSearch(_ query: String) async {
-        canLoadMore = true
-        searchText = query
-        searchQuery.search = query
-        switch dependencies.type {
-        case .plant, .plantsByGenus, .plantsByContinent, .plantsByDistribution:
-            plantsCards.removeAll()
-            await loadInformation()
-        case .family:
-            familyCards.removeAll()
-            await getFamilies(by: searchQuery)
-        case .genus:
-            genusCards.removeAll()
-            await getGenera(by: searchQuery)
-        case .continent:
-            loadContinents()
-        }
-    }
-    
-    private func applyFilters(_ query: [String: String]) async {
-        canLoadMore = true
-        searchQuery = .init(
-            search: searchText,
-            filterParams: query)
-        searchField.isActiveFilter = true
-        switch dependencies.type {
-        case .plant, .plantsByGenus, .plantsByContinent, .plantsByDistribution:
-            plantsCards.removeAll()
-            await loadInformation()
-        case .family:
-            familyCards.removeAll()
-            await getFamilies(by: searchQuery)
-        case .genus:
-            genusCards.removeAll()
-            await getGenera(by: searchQuery)
-        case .continent:
-            loadContinents()
-        }
-    }
-    
-    func openDetails(_ type: SeeAllPageType, for id: Int) {
-        switch type {
-        case .plant, .plantsByGenus, .plantsByContinent, .plantsByDistribution:
-            dependencies.navigation.openPlant(id)
-        case .family:
-            let info = FamilyInfoScreenModel.init(id: String(id),
-                                                  name: "family.name",
-                                                  slug: "family.slug",
-                                                  division: "Division")
-            router.push(.familyDetails(info))
-        case .genus, .continent:
-            break
-        }
-    }
-
-    func openFamilyDetails(_ family: FamilyCardModel) {
-        dependencies.navigation.openFamily(family)
-    }
-
-    func openGenusDetails(_ genus: GenusCardModel) {
-        dependencies.navigation.openGenus(genus)
-    }
-
-    func openContinentDetails(_ continent: Continent) {
-        dependencies.navigation.openContinent(continent)
-    }
-    
-    func onLoadMore(_ currentItemId: Int) async {
-        var lastItemId = 0
-        switch dependencies.type {
-        case .plant, .plantsByGenus, .plantsByContinent, .plantsByDistribution:
-            guard let lastCard = plantsCards.last else { return }
-            lastItemId = lastCard.id
-        case .family:
-            guard let lastCard = familyCards.last else { return }
-            lastItemId = lastCard.id
-        case .genus:
-            guard let lastCard = genusCards.last else { return }
-            lastItemId = lastCard.id
-        case .continent:
-            return
-        }
-        if currentItemId == lastItemId {
-            searchQuery.page += 1
-            await loadInformation()
-        }
-    }
-    
-    func openFilter() {
-        router.presentSheet(.filter(searchQuery.filterParams ?? [:], self.dependencies.type)) { result in
-            switch result {
-            case .success(let selectedFilters):
-                guard let newFilters = selectedFilters as? [String:String] else { return }
-                Task {
-                    await self.applyFilters(newFilters)
-                }
-            case .cancelled:
-                break
-            }
-            
-        }
-    }
-    
-    deinit {
-        print("seeAll is deinit")
+        isLoading = false
     }
 }

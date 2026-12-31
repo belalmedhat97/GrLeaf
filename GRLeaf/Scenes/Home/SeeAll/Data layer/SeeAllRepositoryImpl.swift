@@ -14,6 +14,10 @@ class SeeAllRepositoryImpl: SeeAllRepository {
         self.provider = provider
     }
 
+    func getPlantsByGenus(genus: String, query: SearchQuery) async throws -> PlantsFeedEntity {
+        try await provider.getPlantsByGenus(genus: genus, query: query).toEntity()
+    }
+
     func getPlants(query: SearchQuery) async throws -> PlantsFeedEntity {
         try await provider.getPlants(query: query).toEntity()
     }

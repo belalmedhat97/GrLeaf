@@ -1,67 +1,39 @@
-//
-//  SeeAllView.swift
-//  GrLeaf
-//
-//  Created by belal medhat on 03/08/2026.
-//
-
 import SwiftUI
 import UIComponentsKit
-struct SeeAllView: View {
-    @State var viewModel: SeeAllViewModel
 
-    init(_ viewModel: SeeAllViewModel) {
+struct SeeAllView<Item: Hashable, Cell: View>: View {
+    @State private var viewModel: SeeAllViewModel<Item>
+    private let cell: (Item) -> Cell
+
+    init(_ viewModel: SeeAllViewModel<Item>, @ViewBuilder cell: @escaping (Item) -> Cell) {
         _viewModel = State(initialValue: viewModel)
+        self.cell = cell
     }
+
     var body: some View {
-        ZStack {
-            switch viewModel.content {
-            case .plants(let page):
-                Pages.Screens.seeAll(page) { item in
-                    Molecules.Cards.plant(item)
-                        .onTapGesture {
-                            viewModel.openDetails(.plant, for: item.id)
-                        }.onAppear {
-                            Task {
-                                await viewModel.onLoadMore(item.id)
-                            }
-                        }
-                }
-            case .families(let page):
-                Pages.Screens.seeAll(page) { item in
-                    Molecules.Cards.family(item)
-                        .onTapGesture {
-                            viewModel.openFamilyDetails(item)
-                        }.onAppear {
-                            Task {
-                                await viewModel.onLoadMore(item.id)
-                            }
-                        }
-                }
-            case .genera(let page):
-                Pages.Screens.seeAll(page) { item in
-                    Molecules.Cards.genus(item)
-                        .onTapGesture {
-                            viewModel.openGenusDetails(item)
-                        }.onAppear {
-                            Task {
-                                await viewModel.onLoadMore(item.id)
-                            }
-                        }
-                }
-            case .continents(let page):
-                Pages.Screens.seeAll(page) { continent in
-                    Molecules.Cards.continent(continent) {
-                        viewModel.openContinentDetails(continent)
-                    }
-                }
+        PaginatedContent(viewModel: viewModel) {
+            Pages.Screens.seeAll(viewModel.page) { item in
+                cell(item).onAppear { viewModel.loadMore(after: item) }
             }
         }
     }
 }
 
-#Preview {
-    let appContiner = AppContainer()
-    let dependencies: SeeAllViewDependencies = SeeAllViewDependenciesImpl(type: .family, appContainer: appContiner)
-    SeeAllView(.init(dependencies))
+struct PaginatedContent<Item: Hashable, Content: View>: View {
+    let viewModel: SeeAllViewModel<Item>
+    @ViewBuilder let content: () -> Content
+
+    var body: some View {
+        VStack {
+            content()
+            if case .failed = viewModel.page.listState {
+                Button("Try Again", action: viewModel.retry)
+            } else if viewModel.paginationFailed {
+                Button("Retry Loading More", action: viewModel.retry)
+            }
+        }
+        .task(id: viewModel.requestID) {
+            await viewModel.load()
+        }
+    }
 }

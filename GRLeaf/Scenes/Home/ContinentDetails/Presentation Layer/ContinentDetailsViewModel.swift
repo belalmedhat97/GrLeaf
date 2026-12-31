@@ -83,8 +83,8 @@ final class ContinentDetailsViewModel {
         if let countryID = selectedCountryID,
            let country = countriesByID[countryID] {
             dependencies.router.pushExplore(
-                .seeAll(
-                    .plantsByDistribution(
+                .classifiedPlants(
+                    .distribution(
                         title: country.name,
                         codes: country.distributionCodes
                     )
@@ -92,7 +92,7 @@ final class ContinentDetailsViewModel {
             )
         } else {
             dependencies.router.pushExplore(
-                .seeAll(.plantsByContinent(selectedContinent))
+                .classifiedPlants(.continent(selectedContinent))
             )
         }
     }

@@ -10,9 +10,8 @@ import SwiftUI
 import UIComponentsKit
 
 enum ExploreRoutes: Hashable {
-    case familyDetails(FamilyInfoScreenModel)
+    case classifiedPlants(PlantClassification)
     case plantDetails(String)
-    case genusDetails(String)
     case continentDetails(Continent)
     case seeAll(SeeAllPageType)
 }
