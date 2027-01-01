@@ -18,35 +18,20 @@ struct AIView: View {
     }
     
     var body: some View {
-        @Bindable var model = viewModel
-        
-        VStack(spacing: 0) {
-            PlantChatHeader {
-                viewModel.resetConversation()
-            }
-            switch viewModel.messages.isEmpty {
-            case true:
-                ChatWelcomeView { prompt in
-                    viewModel.selectStarter(prompt)
-                }
-            case false:
-                PlantChatThread(messages: viewModel.messages,
-                                isAnswering: viewModel.isAnswering)
-            }
-            ChatComposer(
-                placeholder: "Ask GRLeaf AI…",
-                draft: $model.draft,
-                attachment: viewModel.attachment.map { Image(uiImage: $0) },
-                canSend: viewModel.canSend,
-                tapOptions: $viewModel.tapOptions,
-                onPressCamera: { Task { await viewModel.openCamera() } },
-                onPressPhotoLibrary: { viewModel.presentPhotoPicker = true },
-                onRemovePhoto: { viewModel.attachment = nil },
-                onSend: { viewModel.send() }
-            )
-        }
-        .foregroundStyle(ChatColors.accent)
-        .background(.background)
+        Pages.Screens.chat(
+            messages: viewModel.messages.map(\.presentation),
+            isAnswering: viewModel.isAnswering,
+            draft: $viewModel.draft,
+            attachment: viewModel.attachment.map { Image(uiImage: $0) },
+            canSend: viewModel.canSend,
+            tapOptions: $viewModel.tapOptions,
+            onNewConversation: viewModel.resetConversation,
+            onSelect: viewModel.selectStarter,
+            onPressCamera: { Task { await viewModel.openCamera() } },
+            onPressPhotoLibrary: { viewModel.presentPhotoPicker = true },
+            onRemovePhoto: { viewModel.attachment = nil },
+            onSend: { viewModel.send() }
+        )
         .photosPicker(isPresented: $viewModel.presentPhotoPicker,
                       selection: $viewModel.photoItem,
                       matching: .images)
@@ -54,13 +39,12 @@ struct AIView: View {
             await viewModel.handlePhotoSelection()
         }
         .fullScreenCover(isPresented: $viewModel.presentCamera) {
-            CameraPicker { image in
+            Pages.Sheets.camera { image in
                 viewModel.photoItem = nil
                 viewModel.attachment = image
             } onDismiss: {
                 viewModel.presentCamera = false
             }
-            .ignoresSafeArea()
         }
     }
 }

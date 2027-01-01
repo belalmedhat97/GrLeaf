@@ -23,12 +23,14 @@ struct ClassifiedPlantsView: View {
 
     var body: some View {
         PaginatedContent(viewModel: list) {
-            ClassifiedPlantsPage(title: selection.title, subtitle: selection.subtitle,
-                                 taxonomyHeader: selection.taxonomyHeader, model: list.page) { plant in
-                Molecules.Cards.plant(plant)
-                    .onTapGesture { openPlant(plant.id) }
-                    .onAppear { list.loadMore(after: plant) }
-            }
+            Pages.Screens.classifiedPlants(
+                title: selection.title,
+                subtitle: selection.subtitle,
+                taxonomyHeader: selection.taxonomyHeader,
+                model: list.page,
+                onSelect: openPlant,
+                onLoadMore: list.loadMore
+            )
         }
     }
 }

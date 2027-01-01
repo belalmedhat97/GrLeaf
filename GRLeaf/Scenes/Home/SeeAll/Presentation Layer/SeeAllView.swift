@@ -1,20 +1,22 @@
 import SwiftUI
 import UIComponentsKit
 
-struct SeeAllView<Item: Hashable, Cell: View>: View {
+struct SeeAllView<Item: CollectionCardItem>: View {
     @State private var viewModel: SeeAllViewModel<Item>
-    private let cell: (Item) -> Cell
+    private let onSelect: (Item) -> Void
 
-    init(_ viewModel: SeeAllViewModel<Item>, @ViewBuilder cell: @escaping (Item) -> Cell) {
+    init(_ viewModel: SeeAllViewModel<Item>, onSelect: @escaping (Item) -> Void) {
         _viewModel = State(initialValue: viewModel)
-        self.cell = cell
+        self.onSelect = onSelect
     }
 
     var body: some View {
         PaginatedContent(viewModel: viewModel) {
-            Pages.Screens.seeAll(viewModel.page) { item in
-                cell(item).onAppear { viewModel.loadMore(after: item) }
-            }
+            Pages.Screens.seeAll(
+                viewModel.page,
+                onSelect: onSelect,
+                onLoadMore: viewModel.loadMore
+            )
         }
     }
 }
@@ -24,14 +26,12 @@ struct PaginatedContent<Item: Hashable, Content: View>: View {
     @ViewBuilder let content: () -> Content
 
     var body: some View {
-        VStack {
-            content()
-            if case .failed = viewModel.page.listState {
-                Button("Try Again", action: viewModel.retry)
-            } else if viewModel.paginationFailed {
-                Button("Retry Loading More", action: viewModel.retry)
-            }
-        }
+        Pages.Screens.paginated(
+            state: viewModel.page.listState,
+            paginationFailed: viewModel.paginationFailed,
+            retry: viewModel.retry,
+            content: content
+        )
         .task(id: viewModel.requestID) {
             await viewModel.load()
         }

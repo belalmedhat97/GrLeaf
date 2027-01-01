@@ -8,20 +8,81 @@
 import SwiftUI
 import MapKit
 struct PlantDetailsPage: View {
-    private let model: PlantDetailsPageModel
+    let state: ViewState<PlantDetailsPageModel>
+    let onAskAI: (() -> Void)?
+
     init(_ model: PlantDetailsPageModel) {
-        self.model = model
+        state = .loaded(model)
+        onAskAI = nil
     }
+
+    init(state: ViewState<PlantDetailsPageModel>, onAskAI: (() -> Void)?) {
+        self.state = state
+        self.onAskAI = onAskAI
+    }
+
     var body: some View {
-            ScrollView(.vertical, showsIndicators: false) {
-                VStack(spacing: 0) {
-                    Molecules.Headers.hero(model.header)
-                        .padding(.bottom, -28)
-                    PlantDetailsInformaticTemplate(model.details)
+        ZStack {
+            switch state {
+            case .idle:
+                EmptyView()
+            case .loading:
+                Atoms.Views.loader()
+            case .loaded(let model):
+                ScrollView(.vertical, showsIndicators: false) {
+                    VStack(spacing: 0) {
+                        Molecules.Headers.hero(model.header)
+                            .padding(.bottom, -28)
+                        PlantDetailsInformaticTemplate(model.details)
+                            .padding(.bottom, onAskAI == nil ? 0 : 72)
+                    }
                 }
+                .edgesIgnoringSafeArea(.top)
+                .overlay(alignment: .bottomTrailing) {
+                    if let onAskAI {
+                        AskAIButton(action: onAskAI)
+                            .padding(.trailing, 20)
+                            .padding(.bottom, 16)
+                    }
+                }
+            case .empty(let message), .failed(let message):
+                ViewStateCard(message)
             }
-            .edgesIgnoringSafeArea(.top)
         }
+    }
+}
+
+private struct AskAIButton: View {
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: 8) {
+                Image(systemName: "bubble.left")
+                    .overlay {
+                        Image(systemName: "sparkle")
+                            .font(.caption2)
+                    }
+                    .font(.title3)
+                    .foregroundStyle(Tokens.Colors.Backgrounds.lightGreen)
+                    .accessibilityHidden(true)
+                Text("Ask AI")
+                    .font(.headline)
+                    .foregroundStyle(.white)
+            }
+            .padding(.horizontal, 18)
+            .frame(minHeight: 48)
+            .background(
+                LinearGradient(colors: [Color(red: 0.13, green: 0.22, blue: 0.26),
+                                        Color(red: 0.02, green: 0.40, blue: 0.37)],
+                               startPoint: .leading, endPoint: .trailing),
+                in: Capsule()
+            )
+            .contentShape(Capsule())
+            .shadow(color: .black.opacity(0.22), radius: 8, y: 4)
+        }
+        .buttonStyle(.plain)
+    }
 }
 
 #Preview {
@@ -65,11 +126,14 @@ struct PlantDetailsPage: View {
                                                                    aboutInfoSection: aboutSection,
                                                                    distributionsSection: distributions,
                                                                    taxonomySection: taxonomy)
-    PlantDetailsPage(.init(header: HeroHeaderModel(
+    let plant = PlantDetailsPageModel(header: HeroHeaderModel(
         imageURL: URL(string: "https://storage.googleapis.com/banani-generated-images/generated-images/2df8a47b-8684-4f45-86e3-60f7980e4c2f.jpg"),
         placeholder: .init(.leafWhite),
         title: "Monstera Deliciosa",
         scientificName: "Monstera deliciosa Liebm.",
         description: "Described by F.M. Liebmann, 1849"
-    ), details: detailsOfPlant))
+    ), details: detailsOfPlant)
+    NavigationStack {
+        PlantDetailsPage(state: .loaded(plant), onAskAI: {})
+    }
 }

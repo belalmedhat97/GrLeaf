@@ -13,20 +13,13 @@ struct ForgotPassword: View {
         self.viewModel = viewModel
     }
     var body: some View {
-        VStack() {
-            Molecules.Headers.basic(viewModel.header)
-                .padding(.bottom, Tokens.Layout.padding(.thirtyTwo))
-            VStack(spacing: Tokens.Layout.padding(.thirtyTwo)) {
-                Molecules.FormInput.primary(viewModel.emailField)
-                Atoms.Buttons.primary(viewModel.sendButton) {
-                    Task {
-                        await viewModel.requestPasswordReset()
-                    }
-                }
-            }.padding(.top, Tokens.Layout.padding(.thirtyTwo))
-            Spacer()
+        Pages.Screens.forgotPassword(
+            header: viewModel.header,
+            emailField: viewModel.emailField,
+            sendButton: viewModel.sendButton
+        ) {
+            Task { await viewModel.requestPasswordReset() }
         }
-        .padding(Tokens.Layout.padding(.sixteen))
         .toast(viewModel.toast)
         .loader(viewModel.isLoading)
     }

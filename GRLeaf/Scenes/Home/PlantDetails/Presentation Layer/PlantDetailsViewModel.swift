@@ -25,6 +25,11 @@ final class PlantDetailsViewModel {
         self.dependencies = dependencies
     }
 
+    var showsPlantActions: Bool {
+        if case .loaded = state { return true }
+        return false
+    }
+
     var shareText: String {
         guard let plant = uiMapper.details?.plant else { return "" }
         return "\(plant.scientificName) — \(plant.slug)"

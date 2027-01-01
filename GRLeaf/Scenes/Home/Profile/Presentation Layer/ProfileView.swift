@@ -11,7 +11,6 @@ import UIComponentsKit
 struct ProfileView: View {
     @State private var viewModel: ProfileViewModel
     @State private var path: [ProfileEditorKind] = []
-    @State private var confirmation: Confirmation?
 
     init(_ viewModel: ProfileViewModel) {
         self.viewModel = viewModel
@@ -40,28 +39,6 @@ struct ProfileView: View {
                     }
                 }
             }
-            .alert(item: $confirmation) { item in
-                switch item {
-                case .deleteAccount:
-                    Alert(
-                        title: Text("Delete Account?"),
-                        message: Text("This permanently deletes your account and cannot be undone."),
-                        primaryButton: .destructive(Text("Delete Account")) {
-                            Task { await viewModel.deleteAccount() }
-                        },
-                        secondaryButton: .cancel()
-                    )
-                case .logOut:
-                    Alert(
-                        title: Text("Log Out?"),
-                        message: Text("You will need to sign in again to access your account."),
-                        primaryButton: .destructive(Text("Log Out")) {
-                            Task { await viewModel.logOut() }
-                        },
-                        secondaryButton: .cancel()
-                    )
-                }
-            }
         }
     }
 
@@ -74,9 +51,9 @@ struct ProfileView: View {
         case .password:
             path.append(.password)
         case .deleteAccount:
-            confirmation = .deleteAccount
+            Task { await viewModel.deleteAccount() }
         case .logOut:
-            confirmation = .logOut
+            Task { await viewModel.logOut() }
         }
     }
 
@@ -88,11 +65,4 @@ struct ProfileView: View {
         case .password: ""
         }
     }
-}
-
-private enum Confirmation: String, Identifiable {
-    case deleteAccount
-    case logOut
-
-    var id: String { rawValue }
 }

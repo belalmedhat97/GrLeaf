@@ -8,43 +8,48 @@
 import SwiftUI
 import UIComponentsKit
 struct PlantDetailsView: View {
+    @State private var chatSession: PlantChatSession?
     private let viewModel: PlantDetailsViewModel
     init(_ viewModel: PlantDetailsViewModel) {
         self.viewModel = viewModel
     }
     var body: some View {
-        ZStack {
-            switch viewModel.state {
-            case .idle:
-                EmptyView()
-            case .loading:
-                Atoms.Views.loader()
-            case .loaded(let information):
-                Pages.Screens.plant(information)
-            case .failed:
-                EmptyView()
-            case .empty(_):
-                EmptyView()
+        Pages.Screens.plant(
+            viewModel.state,
+            showsActions: viewModel.showsPlantActions,
+            isSaved: viewModel.isSaved,
+            isUpdating: viewModel.isUpdatingFavorite,
+            shareText: viewModel.shareText,
+            onToggleFavorite: { Task { await viewModel.toggleFavorite() } }
+        ) {
+            if let name = viewModel.uiMapper.details?.plant.scientificName {
+                chatSession = PlantChatSession(plantName: name)
             }
+        }
+        .sheet(item: $chatSession) { session in
+            AIView(session.viewModel)
+                .alertHost(session.alertManager)
+                .presentationDragIndicator(.visible)
         }
         .task {
             await viewModel.getDetails()
         }
         .toast(viewModel.toast)
-        .toolbar {
-            if case .loaded = viewModel.state {
-                PlantDetailActions(
-                    isSaved: viewModel.isSaved,
-                    isUpdating: viewModel.isUpdatingFavorite,
-                    shareText: viewModel.shareText,
-                    onToggleFavorite: {
-                        Task {
-                            await viewModel.toggleFavorite()
-                        }
-                    }
-                )
-            }
-        }
+    }
+}
+
+@MainActor
+private struct PlantChatSession: Identifiable {
+    let id = UUID()
+    let alertManager = AlertManager()
+    let viewModel: AIViewModel
+
+    init(plantName: String) {
+        viewModel = AIViewModel(
+            chat: PlantChatUseCase(repository: ChatManager(assistant: AIAssistantManager())),
+            alertManager: alertManager
+        )
+        viewModel.draft = String(localized: "What can you tell me about \(plantName)?")
     }
 }
 

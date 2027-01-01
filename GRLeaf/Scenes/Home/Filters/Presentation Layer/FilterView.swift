@@ -13,9 +13,7 @@ struct FilterView: View {
         self._viewModel = .init(initialValue: viewModel)
     }
     var body: some View {
-        ZStack() {
-            Pages.Sheets.filter(viewModel.filterPageInformation)
-        }
+        Pages.Sheets.filter(viewModel.filterPageInformation)
     }
 }
 

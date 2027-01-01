@@ -1,12 +1,11 @@
 //
 //  PlantChatHeader.swift
-//  GrLeaf
+//  UIComponentsKit
 //
 //  Created by belal medhat.
 //
 
 import SwiftUI
-import UIComponentsKit
 
 struct PlantChatHeader: View {
     let onNewConversation: () -> Void

@@ -7,37 +7,33 @@
 
 import SwiftUI
 import UIComponentsKit
+
 struct HomeTabView: View {
+    @State private var selectedTab: HomeTab = .home
     @State private var viewModel: HomeTabViewModel
 
     init(_ viewModel: HomeTabViewModel) {
         self.viewModel = viewModel
     }
     var body: some View {
-            TabView {
-                Tab("Home", systemImage: "house") {
-                    FeedsView(viewModel.feedsViewModel,
-                              factory: viewModel.feedsUIViewFactory)
-                }
-                Tab("Explore", systemImage: "magnifyingglass") {
-                    ExploreView(
-                        viewModel.ExploreViewModel,
-                        factory: viewModel.exploreUIViewFactory
-                    )
-                }
-                Tab("AI", systemImage: "sparkles") {
-                    AIView(viewModel.aiViewModel)
-                }
-                Tab("Favorites", systemImage: "heart") {
-                    FavoritesView(
-                        viewModel.favoritesViewModel,
-                        factory: viewModel.feedsUIViewFactory
-                    )
-                }
-                Tab("Profile", systemImage: "person.fill") {
-                    ProfileView(viewModel.profileViewModel)
-                }
-            }.tint(Tokens.Colors.Backgrounds.darkGreen)
+        Pages.Screens.homeTabs(selection: $selectedTab) {
+            FeedsView(viewModel.feedsViewModel,
+                      factory: viewModel.feedsUIViewFactory)
+        } explore: {
+            ExploreView(
+                viewModel.ExploreViewModel,
+                factory: viewModel.exploreUIViewFactory
+            )
+        } ai: {
+            AIView(viewModel.aiViewModel)
+        } favorites: {
+            FavoritesView(
+                viewModel.favoritesViewModel,
+                factory: viewModel.feedsUIViewFactory
+            )
+        } profile: {
+            ProfileView(viewModel.profileViewModel)
+        }
     }
 }
 

@@ -1,16 +1,15 @@
 //
 //  PlantChatThread.swift
-//  GrLeaf
+//  UIComponentsKit
 //
 //  Created by belal medhat.
 //
 
 import ImageIO
 import SwiftUI
-import UIComponentsKit
 
 struct PlantChatThread: View {
-    let messages: [ChatMessage]
+    let messages: [ChatMessageModel]
     let isAnswering: Bool
 
     var body: some View {
@@ -21,18 +20,18 @@ struct PlantChatThread: View {
                         ChatMessageBubble(
                             text: message.text,
                             photo: message.photo.flatMap { photo -> Image? in
-                                guard let source = CGImageSourceCreateWithData(photo.data as CFData, nil),
+                                guard let source = CGImageSourceCreateWithData(photo as CFData, nil),
                                       let cgImage = CGImageSourceCreateImageAtIndex(source, 0, nil) else {
                                     return nil
                                 }
                                 return Image(
                                     cgImage,
                                     scale: 1,
-                                    orientation: photo.orientation.swiftUIOrientation,
+                                    orientation: message.orientation,
                                     label: Text("Plant photo")
                                 )
                             },
-                            role: message.role == .user ? .user : .assistant
+                            role: message.role
                         )
                     }
                     if isAnswering {
@@ -47,21 +46,6 @@ struct PlantChatThread: View {
             .onChange(of: messages.count, initial: true) {
                 proxy.scrollTo("conversationEnd", anchor: .bottom)
             }
-        }
-    }
-}
-
-private extension ChatPhotoOrientation {
-    var swiftUIOrientation: Image.Orientation {
-        switch self {
-        case .up: .up
-        case .upMirrored: .upMirrored
-        case .down: .down
-        case .downMirrored: .downMirrored
-        case .left: .left
-        case .leftMirrored: .leftMirrored
-        case .right: .right
-        case .rightMirrored: .rightMirrored
         }
     }
 }

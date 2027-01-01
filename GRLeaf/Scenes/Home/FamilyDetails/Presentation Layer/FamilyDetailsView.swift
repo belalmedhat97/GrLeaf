@@ -13,16 +13,11 @@ struct FamilyDetailsView: View {
         self.viewModel = viewModel
     }
     var body: some View {
-        VStack(spacing: 32) {
-            Pages.Screens.familyDetails(
-                viewModel.familyInformation,
-                onSelectPlant: viewModel.openPlant
-            )
-        }.padding(.horizontal, Tokens.Layout.padding(.sixteen))
-            .task {
-            await viewModel.getDetails()
-        }
-        
+        Pages.Screens.familyDetails(
+            viewModel.familyInformation,
+            onSelectPlant: viewModel.openPlant
+        )
+        .task { await viewModel.getDetails() }
     }
 }
 

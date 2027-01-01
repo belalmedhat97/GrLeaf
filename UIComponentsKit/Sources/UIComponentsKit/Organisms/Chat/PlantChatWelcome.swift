@@ -1,17 +1,16 @@
 //
 //  PlantChatWelcome.swift
-//  GrLeaf
+//  UIComponentsKit
 //
 //  Created by belal medhat.
 //
 
 import SwiftUI
-import UIComponentsKit
 
-enum ChatPredefnedPrompt: CaseIterable, Identifiable {
+public enum ChatStarter: CaseIterable, Identifiable {
     case identify, diagnosis, care, question
 
-    var id: Self { self }
+    public var id: Self { self }
 
     var title: LocalizedStringResource {
         switch self {
@@ -40,7 +39,7 @@ enum ChatPredefnedPrompt: CaseIterable, Identifiable {
         }
     }
 
-    var prompt: String {
+    public var prompt: String {
         switch self {
         case .identify: String(localized: "What plant is in this photo?")
         case .diagnosis: String(localized: "What could be causing these symptoms in my plant?")
@@ -52,7 +51,7 @@ enum ChatPredefnedPrompt: CaseIterable, Identifiable {
 
 struct PlantChatWelcome: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-    let onSelect: (ChatPredefnedPrompt) -> Void
+    let onSelect: (ChatStarter) -> Void
 
     var body: some View {
         VStack(spacing: 28) {
@@ -77,7 +76,7 @@ struct PlantChatWelcome: View {
                 columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: dynamicTypeSize.isAccessibilitySize ? 1 : 2),
                 spacing: 10
             ) {
-                ForEach(ChatPredefnedPrompt.allCases) { starter in
+                ForEach(ChatStarter.allCases) { starter in
                     ChatStarterCard(icon: starter.icon, title: starter.title, subtitle: starter.subtitle) {
                         onSelect(starter)
                     }

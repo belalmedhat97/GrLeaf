@@ -8,6 +8,56 @@
 import SwiftUI
 public enum Pages {
     public enum Screens {
+        @MainActor public static func plant(
+            _ state: ViewState<PlantDetailsPageModel>,
+            showsActions: Bool,
+            isSaved: Bool,
+            isUpdating: Bool,
+            shareText: String,
+            onToggleFavorite: @escaping () -> Void,
+            onAskAI: @escaping () -> Void
+        ) -> some View {
+            PlantDetailsPage(state: state, onAskAI: onAskAI)
+                .toolbar {
+                    if showsActions {
+                        PlantDetailActions(
+                            isSaved: isSaved,
+                            isUpdating: isUpdating,
+                            shareText: shareText,
+                            onToggleFavorite: onToggleFavorite
+                        )
+                    }
+                }
+        }
+
+        @MainActor public static func paginated<Value, Content: View>(
+            state: ViewState<Value>,
+            paginationFailed: Bool,
+            retry: @escaping () -> Void,
+            @ViewBuilder content: () -> Content
+        ) -> some View {
+            VStack {
+                content()
+                if case .failed = state {
+                    Button("Try Again", action: retry)
+                } else if paginationFailed {
+                    Button("Retry Loading More", action: retry)
+                }
+            }
+        }
+
+        @MainActor public static func register(
+            header: BasicHeaderModel,
+            segments: SegmentControlModel<RegisterSegmentTypes>,
+            signIn: SigninFormModel,
+            signUp: SignupFormModel,
+            onSignIn: @escaping () -> Void,
+            onSignUp: @escaping () -> Void
+        ) -> some View {
+            RegisterPage(header: header, segments: segments, signIn: signIn, signUp: signUp,
+                         onSignIn: onSignIn, onSignUp: onSignUp)
+        }
+
         @MainActor public static func plant(_ model: PlantDetailsPageModel) -> some View {
             PlantDetailsPage(model)
         }
@@ -22,6 +72,7 @@ public enum Pages {
             onSelectPlant: @escaping (PlantCardModel) -> Void
         ) -> some View {
             FamilyDetailsPage(model, onSelectPlant: onSelectPlant)
+                .padding(.horizontal, Tokens.Layout.padding(.sixteen))
         }
 
         @MainActor public static func favorites(

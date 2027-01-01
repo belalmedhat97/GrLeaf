@@ -16,28 +16,15 @@ struct EmailVerificationView: View {
         self.viewModel = viewModel
     }
     var body: some View {
-        ScrollView {
-            VStack(spacing: Tokens.Layout.size(.twentyFour)) {
-                Molecules.Headers.basic(EmailVerificationViewUIFactory.getViewHeader())
-                Atoms.Labels.primary(.init(text: viewModel.email, style: .body))
-                    .padding()
-                    .background(Tokens.Colors.Backgrounds.lightGreen).clipShape(Capsule())
-                Molecules.Lists.info(EmailVerificationViewUIFactory.getInfoList())
-                    .padding()
-                    .background(RoundedRectangle(cornerRadius: Tokens.Layout.radius(.sixteen))
-                        .stroke(Color(Tokens.Colors.Borders.lightGray), lineWidth: 1))
-                VStack(spacing: Tokens.Layout.size(.twelve)) {
-                    Atoms.Buttons.primary(viewModel.openEmailButton) {
-                        viewModel.openEmailApp()
-                    }
-                    Atoms.Buttons.primary(viewModel.resendButton) {
-                        viewModel.resendVerification()
-                    }
-                }
-                .padding(.bottom)
-            }
-            .padding(.all, Tokens.Layout.size(.twentyFour))
-        }
+        Pages.Screens.emailVerification(
+            header: EmailVerificationViewUIFactory.getViewHeader(),
+            email: viewModel.email,
+            info: EmailVerificationViewUIFactory.getInfoList(),
+            openEmailButton: viewModel.openEmailButton,
+            resendButton: viewModel.resendButton,
+            openEmailApp: viewModel.openEmailApp,
+            resendVerification: viewModel.resendVerification
+        )
         .toast(viewModel.toast)
         .loader(viewModel.isLoading)
         .onChange(of: scenePhase) { _, newPhase in

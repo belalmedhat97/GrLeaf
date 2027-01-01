@@ -153,7 +153,7 @@ final class AIViewModel {
         presentCamera = true
     }
 
-    func selectStarter(_ starter: ChatPredefnedPrompt) {
+    func selectStarter(_ starter: ChatStarter) {
         draft = starter.prompt
         if starter == .identify && attachment == nil {
             tapOptions = true

@@ -13,16 +13,13 @@ struct SearchView: View {
         _viewModel = State(initialValue: viewModel)
     }
     var body: some View {
-        Pages.Screens.seeAll(viewModel.screenItems) { item in
-            Molecules.Cards.plant(item)
-                .onTapGesture {
-                    viewModel.openDetails(for: item.id)
-                }.onAppear {
-                    Task {
-                        await viewModel.onLoadMore(item.id)
-                    }
-                }
-        }
+        Pages.Screens.seeAll(
+            viewModel.screenItems,
+            onSelect: { viewModel.openDetails(for: $0.id) },
+            onLoadMore: { item in
+                Task { await viewModel.onLoadMore(item.id) }
+            }
+        )
     }
 }
 

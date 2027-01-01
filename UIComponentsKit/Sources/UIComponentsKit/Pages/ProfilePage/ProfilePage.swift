@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct ProfilePage: View {
+    @State private var confirmation: Confirmation?
     private let model: ProfilePageModel
     private let onAction: (ProfilePageAction) -> Void
     private let onRetry: () -> Void
@@ -24,7 +25,13 @@ struct ProfilePage: View {
             case .idle, .loading:
                 ProfilePageSkeleton()
             case .loaded(let content):
-                ProfilePageContentView(content: content, onAction: onAction)
+                ProfilePageContentView(content: content) { action in
+                    switch action {
+                    case .deleteAccount: confirmation = .deleteAccount
+                    case .logOut: confirmation = .logOut
+                    default: onAction(action)
+                    }
+                }
             case .empty(let state), .failed(let state):
                 VStack(spacing: 16) {
                     ViewStateCard(state)
@@ -34,6 +41,28 @@ struct ProfilePage: View {
             }
         }
         .navigationTitle("Profile")
+        .alert(item: $confirmation) { item in
+            switch item {
+            case .deleteAccount:
+                Alert(
+                    title: Text("Delete Account?"),
+                    message: Text("This permanently deletes your account and cannot be undone."),
+                    primaryButton: .destructive(Text("Delete Account")) {
+                        onAction(.deleteAccount)
+                    },
+                    secondaryButton: .cancel()
+                )
+            case .logOut:
+                Alert(
+                    title: Text("Log Out?"),
+                    message: Text("You will need to sign in again to access your account."),
+                    primaryButton: .destructive(Text("Log Out")) {
+                        onAction(.logOut)
+                    },
+                    secondaryButton: .cancel()
+                )
+            }
+        }
         .background(Color(uiColor: .systemGroupedBackground))
     }
 }
@@ -98,4 +127,11 @@ private struct ProfilePageSkeleton: View {
         .padding(16)
         .redacted(reason: .placeholder)
     }
+}
+
+private enum Confirmation: String, Identifiable {
+    case deleteAccount
+    case logOut
+
+    var id: String { rawValue }
 }

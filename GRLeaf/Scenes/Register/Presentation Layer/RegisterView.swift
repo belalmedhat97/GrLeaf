@@ -18,22 +18,14 @@ struct RegisterView: View {
     }
     var body: some View {
         NavigationStack(path: $viewModel.coordinator.router.path) {
-            VStack() {
-                Molecules.Headers.basic(viewModel.header)
-                    .padding(.bottom, Tokens.Layout.padding(.thirtyTwo))
-                Molecules.SegmentControls.primary(viewModel.segmentControls)
-                    .padding(.bottom, Tokens.Layout.padding(.thirtyTwo))
-                switch viewModel.segmentControls.selected {
-                case .signIn:
-                    Organisms.Forms.signIn(viewModel.signInForm, onTapSignIn: {
-                        viewModel.handleTap(for: .signIn)
-                    })
-                case .signUp:
-                    Organisms.Forms.signUp(viewModel.signUpForm, onTapSignUp: {
-                        viewModel.handleTap(for: .signUp)
-                    })
-                }
-            }.padding(Tokens.Layout.padding(.sixteen))
+            Pages.Screens.register(
+                header: viewModel.header,
+                segments: viewModel.segmentControls,
+                signIn: viewModel.signInForm,
+                signUp: viewModel.signUpForm,
+                onSignIn: { viewModel.handleTap(for: .signIn) },
+                onSignUp: { viewModel.handleTap(for: .signUp) }
+            )
                 .navigationDestination(for: Screens.self) { screen in
                     factory.makeScreen(screen)
                 }

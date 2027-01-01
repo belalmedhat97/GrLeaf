@@ -1,6 +1,6 @@
 //
-//  PlantChatWelcomeView.swift
-//  GrLeaf
+//  ChatWelcomeTemplate.swift
+//  UIComponentsKit
 //
 //  Created by belal medhat on 22/12/2026.
 //
@@ -8,11 +8,11 @@
 
 import SwiftUI
 
-struct ChatWelcomeView: View {
+struct ChatWelcomeTemplate: View {
 
-    private let onSelect: (ChatPredefnedPrompt) -> Void
+    private let onSelect: (ChatStarter) -> Void
 
-    init(onSelect: @escaping (ChatPredefnedPrompt) -> Void) {
+    init(onSelect: @escaping (ChatStarter) -> Void) {
         self.onSelect = onSelect
     }
 
@@ -29,7 +29,7 @@ struct ChatWelcomeView: View {
 }
 
 #Preview {
-    ChatWelcomeView { starter in
+    ChatWelcomeTemplate { starter in
         print(starter)
     }
 }

@@ -61,19 +61,19 @@ struct SeeAllViewFactory {
         switch type {
         case .plants:
             SeeAllView(model(PlantsDataSource(useCase: useCase))) { item in
-                Molecules.Cards.plant(item).onTapGesture { navigation.openPlant(item.id) }
+                navigation.openPlant(item.id)
             }
         case .family:
             SeeAllView(model(FamiliesDataSource(useCase: useCase))) { item in
-                Molecules.Cards.family(item).onTapGesture { navigation.openFamily(item) }
+                navigation.openFamily(item)
             }
         case .genus:
             SeeAllView(model(GeneraDataSource(useCase: useCase))) { item in
-                Molecules.Cards.genus(item).onTapGesture { navigation.openGenus(item) }
+                navigation.openGenus(item)
             }
         case .continent:
             SeeAllView(model(ContinentsDataSource())) { item in
-                Molecules.Cards.continent(item) { navigation.openContinent(item) }
+                navigation.openContinent(item)
             }
         }
     }
